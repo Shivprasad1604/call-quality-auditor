@@ -1,0 +1,3 @@
+Live-model tests (pytest -m live), 31 Dec 2026, qwen3:4b-instruct, frozen code v1-frozen
+FAILED tests/test_no_predetermined_answers.py::test_changes_with_real_model[all disclosures pass]
+1 failed, 8 passed, 90 deselected, 1 warning in 256.22s (0:04:16)

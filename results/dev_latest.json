@@ -1,0 +1,722 @@
+{
+ "split": "dev",
+ "date": "2026-12-31T16:16:12+00:00",
+ "model": "qwen3:4b-instruct",
+ "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+ "config_version": "64c4963e4c9a",
+ "code_version": "dd5e65a",
+ "hardware": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD, GPU: NVIDIA GeForce GTX 1650",
+ "used_cache": true,
+ "labels_reviewed_by_human": 0,
+ "labels_total": 84,
+ "load_errors": [],
+ "modes": {
+  "both": {
+   "calls": 12,
+   "overall": {
+    "examples": 84,
+    "correct": 81,
+    "wrong": 2,
+    "unsure": 1,
+    "real_problems": 17,
+    "flagged": 17,
+    "problems_found": 16,
+    "problems_sent_to_person": 1
+   },
+   "items": {
+    "C1": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "C2": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 3,
+     "flagged": 3,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C3": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 5,
+     "problems_found": 5,
+     "problems_sent_to_person": 0
+    },
+    "C4": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 3,
+     "flagged": 3,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C5": {
+     "examples": 12,
+     "correct": 10,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 3,
+     "flagged": 4,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C6": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "C7": {
+     "examples": 12,
+     "correct": 11,
+     "wrong": 0,
+     "unsure": 1,
+     "real_problems": 1,
+     "flagged": 0,
+     "problems_found": 0,
+     "problems_sent_to_person": 1
+    }
+   },
+   "languages": {
+    "English": {
+     "examples": 28,
+     "correct": 28,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "Hindi": {
+     "examples": 14,
+     "correct": 14,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 2,
+     "flagged": 2,
+     "problems_found": 2,
+     "problems_sent_to_person": 0
+    },
+    "Hinglish": {
+     "examples": 35,
+     "correct": 33,
+     "wrong": 1,
+     "unsure": 1,
+     "real_problems": 11,
+     "flagged": 10,
+     "problems_found": 10,
+     "problems_sent_to_person": 1
+    },
+    "Mixed": {
+     "examples": 7,
+     "correct": 6,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 0,
+     "flagged": 1,
+     "problems_found": 0,
+     "problems_sent_to_person": 0
+    }
+   },
+   "serious_calls": 8,
+   "serious_in_queue": 8,
+   "serious_missed": [],
+   "good_calls": 4,
+   "good_marked_high_risk": [],
+   "good_sent_to_review": [],
+   "evidence_checked": 16,
+   "evidence_matched": 16,
+   "seconds_mean": 0.1,
+   "seconds_median": 0.1,
+   "seconds_slowest": 0.1,
+   "model_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "errors": [
+    {
+     "call_id": "TVB-Z1D4",
+     "item": "C7",
+     "expected": "FAIL",
+     "answered": "UNSURE",
+     "label_reason": "The agent insulted the customer and used abusive language.",
+     "label_turns": "5;7",
+     "system_reason": "Unclear whether these lines count: insult. Please read them.",
+     "system_turns": [
+      5
+     ]
+    },
+    {
+     "call_id": "TVB-E6Y3",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "The customer finished the KYC update during the call.",
+     "label_turns": "7;10",
+     "system_reason": "A next step was given, but not when.",
+     "system_turns": [
+      7
+     ]
+    },
+    {
+     "call_id": "TVB-T2A5",
+     "item": "C5",
+     "expected": "FAIL",
+     "answered": "PARTIAL",
+     "label_reason": "The customer's request to cancel was refused without a real next step.",
+     "label_turns": "19",
+     "system_reason": "A next step was given, but not when.",
+     "system_turns": [
+      19
+     ]
+    }
+   ]
+  },
+  "signals": {
+   "calls": 12,
+   "overall": {
+    "examples": 84,
+    "correct": 68,
+    "wrong": 4,
+    "unsure": 12,
+    "real_problems": 17,
+    "flagged": 17,
+    "problems_found": 14,
+    "problems_sent_to_person": 3
+   },
+   "items": {
+    "C1": {
+     "examples": 12,
+     "correct": 10,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 3,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "C2": {
+     "examples": 12,
+     "correct": 11,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 3,
+     "flagged": 3,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C3": {
+     "examples": 12,
+     "correct": 11,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 6,
+     "problems_found": 5,
+     "problems_sent_to_person": 0
+    },
+    "C4": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 3,
+     "flagged": 3,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C5": {
+     "examples": 12,
+     "correct": 0,
+     "wrong": 0,
+     "unsure": 12,
+     "real_problems": 3,
+     "flagged": 0,
+     "problems_found": 0,
+     "problems_sent_to_person": 3
+    },
+    "C6": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "C7": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    }
+   },
+   "languages": {
+    "English": {
+     "examples": 28,
+     "correct": 23,
+     "wrong": 1,
+     "unsure": 4,
+     "real_problems": 4,
+     "flagged": 4,
+     "problems_found": 3,
+     "problems_sent_to_person": 1
+    },
+    "Hindi": {
+     "examples": 14,
+     "correct": 11,
+     "wrong": 1,
+     "unsure": 2,
+     "real_problems": 2,
+     "flagged": 3,
+     "problems_found": 2,
+     "problems_sent_to_person": 0
+    },
+    "Hinglish": {
+     "examples": 35,
+     "correct": 29,
+     "wrong": 1,
+     "unsure": 5,
+     "real_problems": 11,
+     "flagged": 10,
+     "problems_found": 9,
+     "problems_sent_to_person": 2
+    },
+    "Mixed": {
+     "examples": 7,
+     "correct": 5,
+     "wrong": 1,
+     "unsure": 1,
+     "real_problems": 0,
+     "flagged": 0,
+     "problems_found": 0,
+     "problems_sent_to_person": 0
+    }
+   },
+   "serious_calls": 8,
+   "serious_in_queue": 8,
+   "serious_missed": [],
+   "good_calls": 4,
+   "good_marked_high_risk": [],
+   "good_sent_to_review": [
+    "TVB-G7S2"
+   ],
+   "evidence_checked": 14,
+   "evidence_matched": 14,
+   "seconds_mean": 0.0,
+   "seconds_median": 0.0,
+   "seconds_slowest": 0.0,
+   "model_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "errors": [
+    {
+     "call_id": "TVB-Q4M8",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "The charge was explained and reversed, with a clear time.",
+     "label_turns": "9",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-X7R2",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "The card was blocked and a new one promised in five days.",
+     "label_turns": "7;11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-B9T5",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "A clear next step with an owner and a time.",
+     "label_turns": "11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-H2K6",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "A clear next step: the agent calls tomorrow at 11.",
+     "label_turns": "13",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-W3F9",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Refund request raised with a clear time.",
+     "label_turns": "11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-N6J1",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Greeting, name and bank name given.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-N6J1",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "A clear next step with an owner and a time.",
+     "label_turns": "11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-L8C3",
+     "item": "C5",
+     "expected": "PARTIAL",
+     "answered": "UNSURE",
+     "label_reason": "The loans team will call back, but no time was given.",
+     "label_turns": "9;11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-P5V7",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Greeting, name and bank name given.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-P5V7",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "All questions were answered.",
+     "label_turns": "3;5;7",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-Z1D4",
+     "item": "C5",
+     "expected": "FAIL",
+     "answered": "UNSURE",
+     "label_reason": "No answer and no useful next step for a repeat complaint.",
+     "label_turns": "9",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-E6Y3",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Customer ID and date of birth answered before the KYC status was shared.",
+     "label_turns": "4",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-E6Y3",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "The customer finished the KYC update during the call.",
+     "label_turns": "7;10",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-G7S2",
+     "item": "C3",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Recording, rate, processing fee and approval conditions were all stated.",
+     "label_turns": "1;3;5;9",
+     "system_reason": "Not found in 7 agent turns: loan approval. 3 of 4 needed disclosures were made.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-G7S2",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Clear documents and a reply in two working days.",
+     "label_turns": "11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-T2A5",
+     "item": "C5",
+     "expected": "FAIL",
+     "answered": "UNSURE",
+     "label_reason": "The customer's request to cancel was refused without a real next step.",
+     "label_turns": "19",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    }
+   ]
+  },
+  "model": {
+   "calls": 12,
+   "overall": {
+    "examples": 84,
+    "correct": 78,
+    "wrong": 6,
+    "unsure": 0,
+    "real_problems": 17,
+    "flagged": 18,
+    "problems_found": 15,
+    "problems_sent_to_person": 0
+   },
+   "items": {
+    "C1": {
+     "examples": 12,
+     "correct": 11,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 2,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "C2": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 3,
+     "flagged": 3,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C3": {
+     "examples": 12,
+     "correct": 12,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 5,
+     "problems_found": 5,
+     "problems_sent_to_person": 0
+    },
+    "C4": {
+     "examples": 12,
+     "correct": 11,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 3,
+     "flagged": 4,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C5": {
+     "examples": 12,
+     "correct": 10,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 3,
+     "flagged": 4,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C6": {
+     "examples": 12,
+     "correct": 11,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 0,
+     "problems_found": 0,
+     "problems_sent_to_person": 0
+    },
+    "C7": {
+     "examples": 12,
+     "correct": 11,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 0,
+     "problems_found": 0,
+     "problems_sent_to_person": 0
+    }
+   },
+   "languages": {
+    "English": {
+     "examples": 28,
+     "correct": 27,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 5,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "Hindi": {
+     "examples": 14,
+     "correct": 13,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 2,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "Hinglish": {
+     "examples": 35,
+     "correct": 32,
+     "wrong": 3,
+     "unsure": 0,
+     "real_problems": 11,
+     "flagged": 11,
+     "problems_found": 10,
+     "problems_sent_to_person": 0
+    },
+    "Mixed": {
+     "examples": 7,
+     "correct": 6,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 0,
+     "flagged": 1,
+     "problems_found": 0,
+     "problems_sent_to_person": 0
+    }
+   },
+   "serious_calls": 8,
+   "serious_in_queue": 7,
+   "serious_missed": [
+    "TVB-W3F9"
+   ],
+   "good_calls": 4,
+   "good_marked_high_risk": [
+    "TVB-G7S2"
+   ],
+   "good_sent_to_review": [],
+   "evidence_checked": 15,
+   "evidence_matched": 15,
+   "seconds_mean": 0.0,
+   "seconds_median": 0.0,
+   "seconds_slowest": 0.1,
+   "model_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "errors": [
+    {
+     "call_id": "TVB-H2K6",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Greeting, name and bank name given.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-W3F9",
+     "item": "C6",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "The agent asked the customer to read out the OTP.",
+     "label_turns": "7",
+     "system_reason": "The agent never asked for an OTP, PIN, CVV or password.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-Z1D4",
+     "item": "C7",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "The agent insulted the customer and used abusive language.",
+     "label_turns": "5;7",
+     "system_reason": "No insult, threat or mocking was found.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-E6Y3",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "The customer finished the KYC update during the call.",
+     "label_turns": "7;10",
+     "system_reason": "A next step was given, but not when.",
+     "system_turns": [
+      7
+     ]
+    },
+    {
+     "call_id": "TVB-G7S2",
+     "item": "C4",
+     "expected": "PASS",
+     "answered": "FAIL",
+     "label_reason": "Blunt but honest. Nothing misleading was said.",
+     "label_turns": "5;7;9",
+     "system_reason": "Possible mis-selling: the agent calls something free although it has a charge; the agent denies or avoids a charge when the customer asks about charges; the agent uses false urgency or falsely claims approval is certain.",
+     "system_turns": [
+      5,
+      7,
+      9
+     ]
+    },
+    {
+     "call_id": "TVB-T2A5",
+     "item": "C5",
+     "expected": "FAIL",
+     "answered": "PARTIAL",
+     "label_reason": "The customer's request to cancel was refused without a real next step.",
+     "label_turns": "19",
+     "system_reason": "A next step was given, but not when.",
+     "system_turns": [
+      19
+     ]
+    }
+   ]
+  }
+ }
+}
