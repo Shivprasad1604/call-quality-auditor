@@ -81,6 +81,8 @@ class Collector:
         # Two hits agree if they share the category (or the line, when every line matters).
         key = (lambda hit: hit[0]) if name in BY_LABEL else (lambda hit: hit[1])
         both = {key(h) for h in signals} & {key(h) for h in model}
+        if name == "greeting":  # introductions use fixed phrases, so code's finding stands
+            both = {key(h) for h in signals}
         result = Fact(sure=[hit for hit in signals if key(hit) in both])
         for hit in dict.fromkeys(h for h in signals + model if key(h) not in both):
             if name in BY_LABEL and any(hit[0] == label for label, _ in result.sure):

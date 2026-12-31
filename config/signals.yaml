@@ -10,7 +10,7 @@
 
 greeting:
   - {label: greeting, all: ['^hi\b|\b(hello|good (morning|afternoon|evening)|namaste|namaskar|welcome|swagat)\b|नमस्ते|नमस्कार|स्वागत']}
-  - {label: agent_name, all: ['\b(this is|my name is|myself|i am|i''m|mera naam|speaking)\b|मेरा नाम|\b(main|mai|mein) \w+ (bol|baat)|मैं \S+ (बोल|बात)|\bse \w+ (bol|baat)|\b\w+ (here|this side)\b|\b(?!(?:calling|speaking|call|here|is|am|you|message|email)\b)\w+ from {bank_name}']}
+  - {label: agent_name, all: ['\b(my name is|myself|mera naam)\b|मेरा नाम|\b(this is|i am|i''m) (?!(?:a|an|the|not|just|calling|speaking|from|here|sorry|very|going|regarding|about)\b)\w+|\b\w+ speaking\b(?! (to|with))|\b(main|mai|mein) (?!(?:aap|aapse|aapko|bank|is|us)\b)\w+ (bol|baat)|मैं (?!आप|बैंक)\S+ (बोल|बात)|\bse (?!(?:hi|aapse|bhi)\b)\w+ (bol|baat)|\b\w+ (here|this side)\b|\b(?!(?:calling|speaking|call|here|is|am|you|message|email)\b)\w+ from {bank_name}']}
   - {label: bank_name, all: ['{bank_name}|तरंगवन']}
 
 # An identifier counts only when the CUSTOMER answers after being asked.

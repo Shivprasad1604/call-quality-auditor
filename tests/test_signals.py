@@ -57,8 +57,10 @@ def test_customer_lines_are_never_agent_failures(config):
 
 
 @pytest.mark.parametrize("text,named", [
-    ("Good morning, I am calling from Tarangvan Bank", True),   # "I am" is loose; the model double-checks it
+    ("Good morning, I am calling from Tarangvan Bank", False),
     ("Good morning, calling from Tarangvan Bank", False),
+    ("Am I speaking with Mr Das?", False),
+    ("Namaste, main Zubeda bol rahi hoon", True),
     ("Hello, Zubeda from Tarangvan Bank", True),
 ])
 def test_agent_name(config, text, named):
