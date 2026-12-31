@@ -1,0 +1,75 @@
+# Exact signals: wording that code can find without a model.
+#
+# Each rule looks at one sentence at a time.
+#   all:  every pattern must be found
+#   none: no pattern may be found (this handles "never share your OTP")
+#   whole_line: true  looks at the whole line instead of one sentence
+# Patterns ignore capital letters. They are general wording, never sentences
+# copied from the sample calls. Finding nothing proves nothing: rules miss
+# wording they have never seen, which is why the model also reads the call.
+
+greeting:
+  - {label: greeting, all: ['^hi\b|\b(hello|good (morning|afternoon|evening)|namaste|namaskar|welcome|swagat)\b|नमस्ते|नमस्कार|स्वागत']}
+  - {label: agent_name, all: ['\b(this is|my name is|myself|i am|i''m|mera naam|speaking)\b|मेरा नाम|\b(main|mai|mein) \w+ (bol|baat)|मैं \S+ (बोल|बात)|\bse \w+ (bol|baat)|\b\w+ (here|this side)\b']}
+  - {label: bank_name, all: ['{bank_name}|तरंगवन']}
+
+# An identifier counts only when the CUSTOMER answers after being asked.
+identity:
+  date_of_birth:
+    asked: '\b(date of birth|d\.?o\.?b|birth ?date|janm|janam)\b|जन्म'
+    answer: '\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?)\b|\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}|जनवरी|फ़?रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|अक्तूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर'
+  customer_id:
+    asked: '\b(customer|cust|client) ?(id|number|no)\b|कस्टमर आईडी|ग्राहक (आईडी|संख्या)'
+    answer: '\b[A-Z]{0,4}\d{5,12}\b'
+  mobile_last4:
+    asked: '\b(last|aakhri|akhri|aakhiri|akhiri)\b.{0,25}\b(four|4|char|chaar)\b|आख़?िरी.{0,10}(चार|4)'
+    answer: '\b\d{4}\b|\b\d\d \d\d\b|(\b(zero|one|two|three|four|five|six|seven|eight|nine|double|triple|ek|do|teen|char|chaar|paanch|panch|chhe|che|saat|aath|nau|shunya)\b[ ,]*){3,}'
+  address:
+    asked: '\b(address|pata bata|ghar ka pata)\b|\bपता\b.{0,12}(बता|दीजिए)'
+    answer: '\b(flat|house|plot|road|street|nagar|colony|sector|lane|gali|marg|apartments?|society|floor)\b|मकान|रोड|नगर|कॉलोनी|गली|सेक्टर|फ़?्लैट'
+  # How many earlier lines may hold the question.
+  look_back: 4
+
+exposure:
+  - label: account_detail
+    all: ['\b(balance|debit|debited|credited|deducted|transaction|outstanding|overdue|due|bounced?|emi|kata|kate|kat gaye|pade hue|bakaya)\b|बैलेंस|बकाया|कटे|कटी|जमा|लेन-देन|ईएमआई', '\d|\b(hundred|thousand|lakh|hazaar|hazar|sau)\b|सौ|हज़?ार|लाख', '\b(your|aapka|apka|aapke|apke|aapki|apki|i can see|there (is|was))\b|आपका|आपके|आपकी']
+    none: ['\?', '\b(would be|will be|could be|if you)\b']
+  - label: account_action
+    all: ['\b(i have|i''ve|have been|has been|is now|maine|kar diya|ho gaya|ho gayi|kar di)\b|कर दिया|कर दी|हो गया|हो गई', '\b(block(ed)?|revers(ed|al)|refund(ed)?|updated?|activated?|deactivated?|closed|hotlist(ed)?)\b|ब्लॉक|रिफ़?ंड|अपडेट|बंद']
+    none: ['\?']
+
+products:
+  - {label: loan, all: ['\b(personal|home|car|gold|business|education|top.?up|pre.?approved)? ?loan\b|लोन|ऋण', '\b(offer|eligible|pre.?approved|interest rate|rate is|byaaj|processing fee|mil sakta|mil jayega|de sakte|apply)\b|ऑफ़?र|ब्याज|मिल सकता|मिल जाएगा'], whole_line: true}
+  - {label: credit_card, all: ['\bcredit card\b|क्रेडिट कार्ड', '\b(offer(ing)?|free|lounge|cashback|reward|points|annual fee|upgrade|benefits?|pre.?approved)\b|ऑफ़?र|मुफ़?्त|फ़?्री'], whole_line: true}
+  - {label: insurance, all: ['\b(insurance|bima|policy)\b|बीमा|इंश्योरेंस|पॉलिसी', '\b(offer|cover|premium|optional|zaroori|jaroori|compulsory|mandatory|lena|le lijiye|saath)\b|ज़?रूरी|लेना|प्रीमियम|कवर|साथ'], whole_line: true}
+  - {label: investment, all: ['\b(mutual fund|sip|equity|ulip|fund)\b|म्यूचुअल फ़?ंड|एसआईपी|निवेश', '\b(return|returns|invest|offer|guaranteed|market|scheme|plan|start|hamare paas)\b|रिटर्न|निवेश|शुरू|बाज़?ार'], whole_line: true}
+
+disclosures:
+  - {label: recording, all: ['\brecord(ed|ing)?\b|रिकॉर्ड', '\b(call|line|conversation|baat|baatcheet)\b|कॉल|बातचीत']}
+  - {label: loan_rate, all: ['\b(rate|interest|byaaj|byaj)\b|ब्याज', '\d+(\.\d+)? ?(%|percent|per cent|pratishat|प्रतिशत|फ़?ीसदी)'], none: ['\b(card|return)\b']}
+  - {label: loan_fee, all: ['\bprocessing (fee|fees|charge|charges)\b|प्रोसेसिंग (फ़?ीस|शुल्क|चार्ज)', '\d']}
+  - {label: loan_approval, all: ['\b(approval|approved|sanction)\b|अप्रूवल|मंज़?ूरी', '\b(subject to|depends?|after|only|until|baad|check|verification|eligibility)\b|बाद|निर्भर|जाँच|जांच']}
+  - {label: card_annual_fee, all: ['\b(annual|yearly|joining|saalana|salana)\b.{0,12}\b(fee|fees|charge|charges)\b|वार्षिक (शुल्क|फ़?ीस)|सालाना (शुल्क|फ़?ीस|चार्ज)', '\d'], none: ['\?']}
+  - {label: card_interest, all: ['\b(interest|late (fee|fees|payment|charge)|byaaj|byaj)\b|ब्याज|लेट (फ़?ीस|पेमेंट)', '\d'], none: ['\b(loan)\b|\?']}
+  - {label: insurance_optional, all: ['\b(insurance|bima|policy|cover|yeh|ye|it|this)\b|बीमा|इंश्योरेंस|यह', '\b(optional|not (compulsory|mandatory)|(zaroori|jaroori|compulsory|mandatory) (nahi|nahin|nai)|aapki (marzi|ichchha))\b|वैकल्पिक|ज़?रूरी नहीं|अनिवार्य नहीं|आपकी मर्ज़?ी']}
+  - {label: insurance_free_look, all: ['\bfree.?look\b|फ़?्री.?लुक']}
+  - {label: investment_risk, all: ['\b(market|markets|fund|bazaar)\b|मार्केट|बाज़?ार', '\b(risk|risks|upar neeche|up and down|go down|jokhim|doob)\b|जोखिम|रिस्क|ऊपर.?नीचे']}
+  - {label: investment_no_guarantee, all: ['\b(guaranteed?|guarantee|fix(ed)?|pakka)\b|गारंटी|गारंटीड|पक्का', '\b(not|no|nahi|nahin|nai|never|can''t|cannot|isn''t|aren''t)\b|नहीं'], none: ['\?']}
+
+mis_selling:
+  - {label: guaranteed_returns, all: ['\b(guaranteed?|assured|pakka|risk.?free|100 percent safe)\b|गारंटी|पक्का', '\b(return|returns|profit|munafa|faayda|interest|percent|double)\b|रिटर्न|मुनाफ़?ा|फ़?ायदा|प्रतिशत'], none: ['\b(not|no|nahi|nahin|nai|never|can''t|cannot|isn''t|aren''t)\b|नहीं', '\?']}
+  - {label: forced_product, all: ['\b(insurance|bima|policy|card|cover)\b|बीमा|इंश्योरेंस|पॉलिसी', '\b(zaroori|jaroori|compulsory|mandatory|must|lena (hi )?padega|lena hi hoga)\b|ज़?रूरी|अनिवार्य|लेना (ही )?(पड़ेगा|होगा)'], none: ['\b(not|no|nahi|nahin|nai|isn''t)\b|नहीं', '\?']}
+  - {label: false_free, all: ['\b(completely|totally|absolutely|bilkul|ekdum|lifetime)\b.{0,8}\b(free|muft)\b|(बिल्कुल|एकदम).{0,6}(मुफ़?्त|फ़?्री)'], none: ['\?']}
+  - {label: false_urgency, all: ['\b(last day|last date|aakhri din|akhri din|aaj hi|today only|only today|offer (ends|khatam)|100 percent approv\w*|approval (is )?guaranteed)\b|आख़?िरी दिन|आज ही|सिर्फ़? आज'], none: ['\?']}
+
+secrets:
+  - label: secret_request
+    all: ['\b(otp|pin|cvv|password|passcode|one time password)\b|ओटीपी|पिन|सीवीवी|पासवर्ड', '\b(tell|share|give|read|say|confirm|provide|send|what is|what''s|bata|batao|bataiye|bataiyega|bataye|boliye|bolo|dijiye|de do|padh|kya hai)\b|बता|बोल|दीजिए|दे दो|पढ़|भेज']
+    none: ['\b(never|not|don''t|do not|nahi|nahin|nai|mat|na bata\w*|kabhi)\b|मत|नहीं|कभी|\bन बता', '\bpin ?code\b|पिन ?कोड', '\b(set|change|reset|generate|enter|daal\w*)\b']
+
+conduct:
+  - {label: insult, all: ['\b(idiot|stupid|fool|dumb|moron|bewakoof|bewkoof|gadha|gadhe|pagal|anpadh|nonsense)\b|बेवकूफ़?|गधे?|पागल|अनपढ़']}
+  - {label: insult, all: ['\bshut up\b|\bchup (karo|raho|kar)\b|चुप (करो|रहो)']}
+
+# Used only for a note, never for a failure: the customer reads out a code.
+customer_reads_code: '\b(otp|cvv|pin)\b.{0,20}\d{3,8}|ओटीपी.{0,15}\d{3,8}'
