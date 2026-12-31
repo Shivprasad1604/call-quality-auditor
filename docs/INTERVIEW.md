@@ -88,4 +88,4 @@ Weights only need `python -m auditor.cli rescore` (instant). Anything that chang
 4. **Add a yes/no item.** `config/checklist.yaml`, remove the `#` signs from the C8 example at the bottom.
 5. **Stricter review.** `config/checklist.yaml`, `review_below_score: 70` to `85`. Run `rescore`.
 
-After any change run `python -m pytest`.
+After any change run `python -m pytest`. Changes 1, 4 and 5 keep all tests passing. **Changes 2 and 3 make some tests fail, and that is correct:** the policy became stricter, so the "good call" in the tests no longer follows it. Say that, and explain that a real policy change would update the example call too. Undo a practice change with `git checkout config`.
