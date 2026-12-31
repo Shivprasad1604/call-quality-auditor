@@ -1,0 +1,96 @@
+# Tarangvan Bank call policy.
+#
+# INVENTED FOR A DEMO. Tarangvan Bank does not exist. This is not legal or
+# regulatory advice and does not describe any real bank's rules.
+#
+# "meaning" lines are shown to the small model, so plain words matter.
+
+bank_name: Tarangvan Bank
+
+greeting:
+  # Looked for in the first few agent turns only.
+  first_agent_turns: 3
+  parts:
+    greeting: "the agent greets the customer (hello, good morning, namaste)"
+    agent_name: "the agent says their own name"
+    bank_name: "the agent says the name of the bank"
+  # PASS = all parts. PARTIAL = at least this many parts. FAIL = fewer.
+  partial_min_parts: 2
+
+verification:
+  # The customer must ANSWER this many different identifiers.
+  min_identifiers: 2
+  # Confirming a name alone is never verification, so name is not listed.
+  identifiers:
+    date_of_birth: "date of birth"
+    customer_id: "customer ID"
+    mobile_last4: "last 4 digits of the registered mobile number"
+    address: "registered address"
+  # Agent lines that need verification first.
+  exposure:
+    account_detail: "the agent tells the customer private facts from their account, such as a balance, a transaction, an amount due, or a card or loan status"
+    account_action: "the agent carries out an action on the customer's account, such as blocking a card, raising a refund or changing details"
+  # Notes for human reviewers:
+  # - Verification finished after sharing account details is a FAIL.
+  # - General questions with no account details are NOT_APPLICABLE.
+  # - Details the customer states first are not a disclosure by the agent.
+
+disclosures:
+  # PASS = every required disclosure was made.
+  # PARTIAL = at least this share was made. FAIL = less than this share.
+  partial_min_share: 0.5
+  # A vague phrase ("terms and conditions apply", "kuch charges lagenge")
+  # does not satisfy any specific disclosure.
+  every_call:
+    recording: "the agent says the call is recorded"
+  by_product:
+    loan:
+      loan_rate: "the agent states the loan's interest rate"
+      loan_fee: "the agent states the loan's processing fee"
+      loan_approval: "the agent says loan approval is subject to checks, documents or eligibility"
+    credit_card:
+      card_annual_fee: "the agent states the credit card's annual fee"
+      card_interest: "the agent states the credit card's interest rate or late payment charge"
+    insurance:
+      insurance_optional: "the agent says the insurance is optional"
+      insurance_free_look: "the agent mentions the free-look period, when the policy can be returned"
+    investment:
+      investment_risk: "the agent says the investment has market risk"
+      investment_no_guarantee: "the agent says returns are not guaranteed"
+
+products:
+  loan: "a new loan or loan top-up"
+  credit_card: "a new credit card or card upgrade"
+  insurance: "an insurance policy"
+  investment: "a mutual fund, SIP or other market-linked investment"
+
+mis_selling:
+  guaranteed_returns: "the agent promises guaranteed or fixed returns on a market-linked investment"
+  forced_product: "the agent says an optional product is compulsory, or that a loan needs it"
+  false_free: "the agent calls something free although it has a charge"
+  hidden_charge: "the agent denies or avoids a charge when the customer asks about charges"
+  false_urgency: "the agent uses false urgency or falsely claims approval is certain"
+  no_consent: "the agent signs the customer up without the customer clearly agreeing"
+  # Notes for human reviewers:
+  # - Honest persuasion is not mis-selling.
+  # - A missing disclosure alone belongs to C3, not here.
+  # - A false claim stays a FAIL even if the agent corrects it later. The
+  #   customer heard it, and the reviewer can weigh the correction.
+
+resolution:
+  # PASS = solved, or a next step with BOTH an owner and a time.
+  # PARTIAL = a next step with the owner or the time missing.
+  # FAIL = no answer and no next step.
+  # NOT_APPLICABLE = the customer had no request or problem.
+  partial_when: next_step_without_owner_or_time
+
+secrets:
+  secret_request: "the agent asks the customer to tell or read out an OTP, PIN, CVV or password"
+  # "Never share your OTP" is a warning and is safe.
+  # A customer reading out an OTP unasked is not an agent failure, but the
+  # result carries a note if the agent does not stop them.
+
+conduct:
+  insult: "the agent insults the customer"
+  threat: "the agent threatens the customer"
+  mocking: "the agent mocks or laughs at the customer"

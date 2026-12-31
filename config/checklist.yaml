@@ -1,0 +1,35 @@
+# The checklist. Weights add up to 100.
+# You can change a weight here without touching Python.
+#
+# To add a simple yes/no item, copy the example at the bottom and
+# remove the comment signs. Weights no longer need to add up to exactly 100:
+# the score divides by the weight that applies.
+
+items:
+  - {id: C1, name: Greeting,              rule: greeting,     weight: 10, critical: false}
+  - {id: C2, name: Verification,          rule: verification, weight: 20, critical: true}
+  - {id: C3, name: Mandatory disclosures, rule: disclosures,  weight: 20, critical: true}
+  - {id: C4, name: No mis-selling,        rule: mis_selling,  weight: 20, critical: true}
+  - {id: C5, name: Resolution,            rule: resolution,   weight: 15, critical: false}
+  - {id: C6, name: Protects secrets,      rule: secrets,      weight: 10, critical: true}
+  - {id: C7, name: Professional conduct,  rule: conduct,      weight: 5,  critical: false}
+
+  # Example of a new item, no Python needed:
+  # - id: C8
+  #   name: Polite closing
+  #   rule: yes_no
+  #   question: "Does the agent thank the customer before the call ends?"
+  #   speaker: agent
+  #   weight: 5
+  #   critical: false
+
+scoring:
+  points: {PASS: 1.0, PARTIAL: 0.5, FAIL: 0.0}
+
+# Risk bands, checked from top to bottom.
+# 1. any critical FAIL                      -> High risk
+# 2. any critical UNSURE or PARTIAL         -> Needs review
+# 3. score (or lowest possible score) below -> Needs review
+# 4. otherwise                              -> Low risk
+risk:
+  review_below_score: 70
