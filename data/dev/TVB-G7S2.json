@@ -1,0 +1,91 @@
+{
+ "call_id": "TVB-G7S2",
+ "agent_id": "A-104",
+ "channel": "outbound",
+ "turns": [
+  {
+   "turn": 1,
+   "speaker": "agent",
+   "text": "Hello, Pooja from Tarangvan Bank. Call's recorded. You applied for a home renovation loan on our site, correct?",
+   "start": 0.0
+  },
+  {
+   "turn": 2,
+   "speaker": "customer",
+   "text": "Yeah, last night actually. That was quick.",
+   "start": 8.3
+  },
+  {
+   "turn": 3,
+   "speaker": "agent",
+   "text": "Okay. Amount five lakh, four years. Rate is 12.75 percent a year, reducing balance.",
+   "start": 12.0
+  },
+  {
+   "turn": 4,
+   "speaker": "customer",
+   "text": "That's higher than what the website says.",
+   "start": 18.7
+  },
+  {
+   "turn": 5,
+   "speaker": "agent",
+   "text": "Website says \"starting from\". Yours is 12.75. Processing fee is 1.5 percent, that's 7,500 plus tax. Not refundable.",
+   "start": 22.4
+  },
+  {
+   "turn": 6,
+   "speaker": "customer",
+   "text": "Not refundable even if you reject me?",
+   "start": 30.7
+  },
+  {
+   "turn": 7,
+   "speaker": "agent",
+   "text": "If we reject you, we don't charge it. You pay only on disbursal.",
+   "start": 34.4
+  },
+  {
+   "turn": 8,
+   "speaker": "customer",
+   "text": "Okay, that's fair. So am I approved?",
+   "start": 40.6
+  },
+  {
+   "turn": 9,
+   "speaker": "agent",
+   "text": "No. Not until the credit check and income documents clear. I can't promise anything.",
+   "start": 44.3
+  },
+  {
+   "turn": 10,
+   "speaker": "customer",
+   "text": "Fine. What do you need?",
+   "start": 51.0
+  },
+  {
+   "turn": 11,
+   "speaker": "agent",
+   "text": "Three salary slips, six months' bank statement, PAN. Upload on the link I'm sending now. My team replies in two working days.",
+   "start": 53.8
+  },
+  {
+   "turn": 12,
+   "speaker": "customer",
+   "text": "You don't waste words, do you.",
+   "start": 63.8
+  },
+  {
+   "turn": 13,
+   "speaker": "agent",
+   "text": "No. Anything else?",
+   "start": 67.1
+  },
+  {
+   "turn": 14,
+   "speaker": "customer",
+   "text": "No, that's all.",
+   "start": 69.2
+  }
+ ]
+}

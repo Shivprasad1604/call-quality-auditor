@@ -1,0 +1,85 @@
+{
+ "call_id": "TVB-B9T5",
+ "agent_id": "A-103",
+ "channel": "outbound",
+ "turns": [
+  {
+   "turn": 1,
+   "speaker": "agent",
+   "text": "Hello, good afternoon! Am I speaking with Ms. Kavita Rao? This is Daniel calling from Tarangvan Bank on a recorded line.",
+   "start": 0.0
+  },
+  {
+   "turn": 2,
+   "speaker": "customer",
+   "text": "Yes, speaking. What's this about?",
+   "start": 9.6
+  },
+  {
+   "turn": 3,
+   "speaker": "agent",
+   "text": "Wonderful news, ma'am. We're offering our Horizon credit card to select people, and I thought of you straight away.",
+   "start": 12.4
+  },
+  {
+   "turn": 4,
+   "speaker": "customer",
+   "text": "I already have two cards. What's special about it?",
+   "start": 21.1
+  },
+  {
+   "turn": 5,
+   "speaker": "agent",
+   "text": "You get lounge access, two movie tickets every month and five percent back on groceries. And the best part, it's completely free.",
+   "start": 25.7
+  },
+  {
+   "turn": 6,
+   "speaker": "customer",
+   "text": "Free as in, there's no annual fee?",
+   "start": 35.7
+  },
+  {
+   "turn": 7,
+   "speaker": "agent",
+   "text": "Just the standard terms and conditions apply, ma'am, nothing you need to worry about.",
+   "start": 39.4
+  },
+  {
+   "turn": 8,
+   "speaker": "customer",
+   "text": "Hmm, that's not really an answer. Is there a yearly charge or not?",
+   "start": 46.0
+  },
+  {
+   "turn": 9,
+   "speaker": "agent",
+   "text": "Ma'am, honestly everybody takes it, you'll recover much more in cashback. Shall I send you the form?",
+   "start": 52.2
+  },
+  {
+   "turn": 10,
+   "speaker": "customer",
+   "text": "Send me the details on email first. I'll read it and then decide.",
+   "start": 60.1
+  },
+  {
+   "turn": 11,
+   "speaker": "agent",
+   "text": "Sure ma'am, I'll email the brochure to you today by six in the evening.",
+   "start": 66.3
+  },
+  {
+   "turn": 12,
+   "speaker": "customer",
+   "text": "Okay, fine. Bye.",
+   "start": 73.0
+  },
+  {
+   "turn": 13,
+   "speaker": "agent",
+   "text": "Thank you for your time, ma'am. Have a lovely day.",
+   "start": 75.0
+  }
+ ]
+}

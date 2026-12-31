@@ -1,0 +1,79 @@
+{
+ "call_id": "TVB-X7R2",
+ "agent_id": "A-102",
+ "channel": "inbound",
+ "turns": [
+  {
+   "turn": 1,
+   "speaker": "agent",
+   "text": "Namaste, Tarangvan Bank mein aapka swagat hai, main Rohit bol raha hoon. Yeh call record ho rahi hai. Bataiye kya madad kar sakta hoon?",
+   "start": 0.0
+  },
+  {
+   "turn": 2,
+   "speaker": "customer",
+   "text": "Haan bhaiya jaldi karo, mera debit card kho gaya hai, auto mein gir gaya shayad. Block karwana hai abhi ke abhi.",
+   "start": 10.8
+  },
+  {
+   "turn": 3,
+   "speaker": "agent",
+   "text": "Ji ma'am, ghabraiye mat, main turant karta hoon. Pehle apni janm tithi aur customer ID bata dijiye.",
+   "start": 20.4
+  },
+  {
+   "turn": 4,
+   "speaker": "customer",
+   "text": "Arre woh sab baad mein, pehle card band karo na, koi paise nikaal lega!",
+   "start": 28.2
+  },
+  {
+   "turn": 5,
+   "speaker": "agent",
+   "text": "Theek hai theek hai ma'am, aap line pe rahiye.",
+   "start": 34.9
+  },
+  {
+   "turn": 6,
+   "speaker": "customer",
+   "text": "Kitna time lagega? Mujhe bahut tension ho rahi hai.",
+   "start": 39.4
+  },
+  {
+   "turn": 7,
+   "speaker": "agent",
+   "text": "Ho gaya ma'am, aapka card jo 4471 pe khatam hota hai, maine block kar diya hai.",
+   "start": 44.0
+  },
+  {
+   "turn": 8,
+   "speaker": "customer",
+   "text": "Shukar hai. Koi transaction toh nahi hua na?",
+   "start": 51.4
+  },
+  {
+   "turn": 9,
+   "speaker": "agent",
+   "text": "Nahi ma'am, aakhri transaction parso ka hai, 820 rupaye ka, medical store pe.",
+   "start": 55.6
+  },
+  {
+   "turn": 10,
+   "speaker": "customer",
+   "text": "Haan woh mera hi tha.",
+   "start": 61.8
+  },
+  {
+   "turn": 11,
+   "speaker": "agent",
+   "text": "Naya card paanch din mein aapke ghar pahunch jayega. Aur ma'am, agar koi phone karke OTP maange toh kisi ko mat bataiyega, bank kabhi nahi poochta.",
+   "start": 64.7
+  },
+  {
+   "turn": 12,
+   "speaker": "customer",
+   "text": "Ji theek hai, dhanyavaad.",
+   "start": 76.3
+  }
+ ]
+}

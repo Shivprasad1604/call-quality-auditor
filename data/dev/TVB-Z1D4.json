@@ -1,0 +1,67 @@
+{
+ "call_id": "TVB-Z1D4",
+ "agent_id": "A-102",
+ "channel": "inbound",
+ "turns": [
+  {
+   "turn": 1,
+   "speaker": "agent",
+   "text": "Haan boliye.",
+   "start": 0.0
+  },
+  {
+   "turn": 2,
+   "speaker": "customer",
+   "text": "Hello, main teesri baar call kar rahi hoon. Mera cheque book wala complaint abhi tak solve nahin hua.",
+   "start": 1.6
+  },
+  {
+   "turn": 3,
+   "speaker": "agent",
+   "text": "Toh? Complaint kiya hai na, wait kijiye.",
+   "start": 9.9
+  },
+  {
+   "turn": 4,
+   "speaker": "customer",
+   "text": "Bhai pandrah din ho gaye. Aap log bolte ho saat din mein aa jayega.",
+   "start": 13.7
+  },
+  {
+   "turn": 5,
+   "speaker": "agent",
+   "text": "Madam aapko samajh nahi aata kya? Ek baar bol diya wait karo. Anpadh jaisi baat mat karo.",
+   "start": 20.3
+  },
+  {
+   "turn": 6,
+   "speaker": "customer",
+   "text": "Yeh kya tareeka hai baat karne ka? Aapka naam kya hai?",
+   "start": 28.2
+  },
+  {
+   "turn": 7,
+   "speaker": "agent",
+   "text": "Naam se kya karogi. Jo ukhaadna hai ukhaad lo.",
+   "start": 33.6
+  },
+  {
+   "turn": 8,
+   "speaker": "customer",
+   "text": "Main aapki shikayat karungi. Kam se kam yeh toh bata do cheque book kab aayegi?",
+   "start": 38.1
+  },
+  {
+   "turn": 9,
+   "speaker": "agent",
+   "text": "Mujhe nahi pata. Branch jao, yahan time waste mat karo.",
+   "start": 45.1
+  },
+  {
+   "turn": 10,
+   "speaker": "customer",
+   "text": "Had hai. Rakhti hoon.",
+   "start": 50.1
+  }
+ ]
+}

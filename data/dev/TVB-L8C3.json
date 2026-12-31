@@ -1,0 +1,85 @@
+{
+ "call_id": "TVB-L8C3",
+ "agent_id": "A-101",
+ "channel": "inbound",
+ "turns": [
+  {
+   "turn": 1,
+   "speaker": "agent",
+   "text": "Tarangvan Bank, good afternoon, Meera here. This call may be recorded. What can I do for you?",
+   "start": 0.0
+  },
+  {
+   "turn": 2,
+   "speaker": "customer",
+   "text": "Hi, I got a message saying my EMI bounced but I'm sure there was money in the account. My name is Arvind Menon.",
+   "start": 7.9
+  },
+  {
+   "turn": 3,
+   "speaker": "agent",
+   "text": "Okay Mr. Menon, let me look. Right, so your car loan EMI is 11,240 and on the 5th your balance was only 9,860, that's why it bounced.",
+   "start": 18.3
+  },
+  {
+   "turn": 4,
+   "speaker": "customer",
+   "text": "Oh. The salary must have come late then. Is there a penalty?",
+   "start": 30.3
+  },
+  {
+   "turn": 5,
+   "speaker": "agent",
+   "text": "Yes, there's a bounce charge of 500 rupees. Before I go further, can I have your date of birth and customer ID?",
+   "start": 36.1
+  },
+  {
+   "turn": 6,
+   "speaker": "customer",
+   "text": "21st November 1982. Customer ID is 70418825.",
+   "start": 46.1
+  },
+  {
+   "turn": 7,
+   "speaker": "agent",
+   "text": "Thank you, verified.",
+   "start": 49.8
+  },
+  {
+   "turn": 8,
+   "speaker": "customer",
+   "text": "Can you remove the penalty? It's the first time this has happened.",
+   "start": 51.9
+  },
+  {
+   "turn": 9,
+   "speaker": "agent",
+   "text": "I can't do that myself, sir, it needs approval from the loans team. Somebody will get back to you.",
+   "start": 57.6
+  },
+  {
+   "turn": 10,
+   "speaker": "customer",
+   "text": "Okay. When?",
+   "start": 66.4
+  },
+  {
+   "turn": 11,
+   "speaker": "agent",
+   "text": "They'll call you, sir. It depends on their queue.",
+   "start": 68.0
+  },
+  {
+   "turn": 12,
+   "speaker": "customer",
+   "text": "Alright then.",
+   "start": 72.5
+  },
+  {
+   "turn": 13,
+   "speaker": "agent",
+   "text": "Thank you for calling, sir.",
+   "start": 74.2
+  }
+ ]
+}

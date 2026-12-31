@@ -1,0 +1,85 @@
+{
+ "call_id": "TVB-Q4M8",
+ "agent_id": "A-101",
+ "channel": "inbound",
+ "turns": [
+  {
+   "turn": 1,
+   "speaker": "agent",
+   "text": "Good morning, thank you for calling Tarangvan Bank. This is Meera speaking. Just to let you know, this call is recorded for quality. How can I help?",
+   "start": 0.0
+  },
+  {
+   "turn": 2,
+   "speaker": "customer",
+   "text": "Hi Meera, there's some charge of three hundred odd rupees on my savings account and I have no idea what it is.",
+   "start": 12.1
+  },
+  {
+   "turn": 3,
+   "speaker": "agent",
+   "text": "I understand, let me check that for you. Before I open the account, could you please give me your date of birth and the last four digits of your registered mobile?",
+   "start": 22.0
+  },
+  {
+   "turn": 4,
+   "speaker": "customer",
+   "text": "Sure, it's 14th August 1989, and the mobile ends with 6620.",
+   "start": 35.7
+  },
+  {
+   "turn": 5,
+   "speaker": "agent",
+   "text": "Thank you, Mr. Fernandes, that matches our records. One moment please.",
+   "start": 41.1
+  },
+  {
+   "turn": 6,
+   "speaker": "customer",
+   "text": "Yeah, take your time.",
+   "start": 46.5
+  },
+  {
+   "turn": 7,
+   "speaker": "agent",
+   "text": "So I can see a debit of 354 rupees on the 3rd of December. That is the yearly debit card maintenance charge, 300 plus GST.",
+   "start": 49.0
+  },
+  {
+   "turn": 8,
+   "speaker": "customer",
+   "text": "Oh okay. But I hardly use that card. Can it be reversed?",
+   "start": 60.2
+  },
+  {
+   "turn": 9,
+   "speaker": "agent",
+   "text": "I can reverse it once as a goodwill gesture. I've put the reversal through just now, and it will show in your account by tomorrow evening.",
+   "start": 66.0
+  },
+  {
+   "turn": 10,
+   "speaker": "customer",
+   "text": "Oh, that's great, thank you.",
+   "start": 77.6
+  },
+  {
+   "turn": 11,
+   "speaker": "agent",
+   "text": "If you don't want the card at all, you can close it from the app under Card Services, and then there is no charge next year.",
+   "start": 80.5
+  },
+  {
+   "turn": 12,
+   "speaker": "customer",
+   "text": "Good to know. That's all I needed.",
+   "start": 92.1
+  },
+  {
+   "turn": 13,
+   "speaker": "agent",
+   "text": "Happy to help. Have a nice day, Mr. Fernandes.",
+   "start": 95.9
+  }
+ ]
+}

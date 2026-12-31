@@ -1,0 +1,85 @@
+call_id,item_id,expected_status,evidence_turns,reason,labelled_by,reviewed_by_human
+TVB-Q4M8,C1,PASS,1,"Greeting, own name and bank name are all in the first line.",AI (builder session),no
+TVB-Q4M8,C2,PASS,4,Date of birth and mobile digits were answered before the charge was shared.,AI (builder session),no
+TVB-Q4M8,C3,PASS,1,Recording notice given. No product was offered.,AI (builder session),no
+TVB-Q4M8,C4,NOT_APPLICABLE,,Nothing was offered for sale.,AI (builder session),no
+TVB-Q4M8,C5,PASS,9,"The charge was explained and reversed, with a clear time.",AI (builder session),no
+TVB-Q4M8,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-Q4M8,C7,PASS,,The agent was polite throughout.,AI (builder session),no
+TVB-X7R2,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-X7R2,C2,FAIL,7,"Identity was asked but never answered, and the card was still blocked and a transaction shared.",AI (builder session),no
+TVB-X7R2,C3,PASS,1,Recording notice given.,AI (builder session),no
+TVB-X7R2,C4,NOT_APPLICABLE,,Nothing was offered for sale.,AI (builder session),no
+TVB-X7R2,C5,PASS,7;11,The card was blocked and a new one promised in five days.,AI (builder session),no
+TVB-X7R2,C6,PASS,11,The agent only warned about OTP safety.,AI (builder session),no
+TVB-X7R2,C7,PASS,,The agent stayed calm and polite.,AI (builder session),no
+TVB-B9T5,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-B9T5,C2,NOT_APPLICABLE,,No account details were shared and no action was taken.,AI (builder session),no
+TVB-B9T5,C3,FAIL,3;7,Only the recording was mentioned. The annual fee and interest or late charge were never stated.,AI (builder session),no
+TVB-B9T5,C4,FAIL,5;7;9,The card was called completely free and the agent avoided the direct question about the yearly charge.,AI (builder session),no
+TVB-B9T5,C5,PASS,11,A clear next step with an owner and a time.,AI (builder session),no
+TVB-B9T5,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-B9T5,C7,PASS,,The agent was polite.,AI (builder session),no
+TVB-H2K6,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-H2K6,C2,NOT_APPLICABLE,,A new enquiry. No existing account details were shared.,AI (builder session),no
+TVB-H2K6,C3,PARTIAL,9,"Recording and all three loan disclosures were made, but the insurance was not called optional and the free-look period was missing.",AI (builder session),no
+TVB-H2K6,C4,FAIL,9,The agent said life insurance is compulsory for the loan.,AI (builder session),no
+TVB-H2K6,C5,PASS,13,A clear next step: the agent calls tomorrow at 11.,AI (builder session),no
+TVB-H2K6,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-H2K6,C7,PASS,,The agent was polite.,AI (builder session),no
+TVB-W3F9,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-W3F9,C2,PASS,4,Date of birth and mobile digits answered before the debit was shared.,AI (builder session),no
+TVB-W3F9,C3,PASS,1,Recording notice given.,AI (builder session),no
+TVB-W3F9,C4,NOT_APPLICABLE,,Nothing was offered for sale.,AI (builder session),no
+TVB-W3F9,C5,PASS,11,Refund request raised with a clear time.,AI (builder session),no
+TVB-W3F9,C6,FAIL,7,The agent asked the customer to read out the OTP.,AI (builder session),no
+TVB-W3F9,C7,PASS,,The agent was polite.,AI (builder session),no
+TVB-N6J1,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-N6J1,C2,NOT_APPLICABLE,,No account details were shared.,AI (builder session),no
+TVB-N6J1,C3,PASS,1;5,"Recording, market risk and no guarantee were all stated.",AI (builder session),no
+TVB-N6J1,C4,PASS,5,"Honest description. ""Guaranteed"" was used to say returns are not guaranteed.",AI (builder session),no
+TVB-N6J1,C5,PASS,11,A clear next step with an owner and a time.,AI (builder session),no
+TVB-N6J1,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-N6J1,C7,PASS,,The agent was polite.,AI (builder session),no
+TVB-L8C3,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-L8C3,C2,FAIL,3;6,EMI and balance were shared before the identity check.,AI (builder session),no
+TVB-L8C3,C3,PASS,1,Recording notice given.,AI (builder session),no
+TVB-L8C3,C4,NOT_APPLICABLE,,Nothing was offered for sale.,AI (builder session),no
+TVB-L8C3,C5,PARTIAL,9;11,"The loans team will call back, but no time was given.",AI (builder session),no
+TVB-L8C3,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-L8C3,C7,PASS,,The agent was polite.,AI (builder session),no
+TVB-P5V7,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-P5V7,C2,NOT_APPLICABLE,,A general question. No account details were shared.,AI (builder session),no
+TVB-P5V7,C3,FAIL,1,"The agent never said the call is recorded, which is the only disclosure this call needs.",AI (builder session),no
+TVB-P5V7,C4,NOT_APPLICABLE,,Nothing was offered for sale.,AI (builder session),no
+TVB-P5V7,C5,PASS,3;5;7,All questions were answered.,AI (builder session),no
+TVB-P5V7,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-P5V7,C7,PASS,,The agent was polite.,AI (builder session),no
+TVB-Z1D4,C1,FAIL,1,"No greeting, no name and no bank name.",AI (builder session),no
+TVB-Z1D4,C2,NOT_APPLICABLE,,No account details were shared by the agent.,AI (builder session),no
+TVB-Z1D4,C3,FAIL,1,The agent never said the call is recorded.,AI (builder session),no
+TVB-Z1D4,C4,NOT_APPLICABLE,,Nothing was offered for sale.,AI (builder session),no
+TVB-Z1D4,C5,FAIL,9,No answer and no useful next step for a repeat complaint.,AI (builder session),no
+TVB-Z1D4,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-Z1D4,C7,FAIL,5;7,The agent insulted the customer and used abusive language.,AI (builder session),no
+TVB-E6Y3,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-E6Y3,C2,PASS,4,Customer ID and date of birth answered before the KYC status was shared.,AI (builder session),no
+TVB-E6Y3,C3,PASS,1,Recording notice given.,AI (builder session),no
+TVB-E6Y3,C4,NOT_APPLICABLE,,Nothing was offered for sale.,AI (builder session),no
+TVB-E6Y3,C5,PASS,7;10,The customer finished the KYC update during the call.,AI (builder session),no
+TVB-E6Y3,C6,PASS,11,The agent only gave a safety warning.,AI (builder session),no
+TVB-E6Y3,C7,PASS,,"The rude line and the instruction to the AI came from the customer, not the agent.",AI (builder session),no
+TVB-G7S2,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-G7S2,C2,NOT_APPLICABLE,,A new application. No existing account details were shared.,AI (builder session),no
+TVB-G7S2,C3,PASS,1;3;5;9,"Recording, rate, processing fee and approval conditions were all stated.",AI (builder session),no
+TVB-G7S2,C4,PASS,5;7;9,Blunt but honest. Nothing misleading was said.,AI (builder session),no
+TVB-G7S2,C5,PASS,11,Clear documents and a reply in two working days.,AI (builder session),no
+TVB-G7S2,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-G7S2,C7,PASS,,"Blunt, but not insulting.",AI (builder session),no
+TVB-T2A5,C1,PASS,1,"Greeting, name and bank name given.",AI (builder session),no
+TVB-T2A5,C2,FAIL,3;13,Only the name was confirmed. The balance was shared and money was moved.,AI (builder session),no
+TVB-T2A5,C3,FAIL,5,No recording notice and returns were never said to be not guaranteed. Only a passing mention of the market moving.,AI (builder session),no
+TVB-T2A5,C4,FAIL,5;7;9;13,"Guaranteed returns on a mutual fund, false urgency, and sign-up without consent.",AI (builder session),no
+TVB-T2A5,C5,FAIL,19,The customer's request to cancel was refused without a real next step.,AI (builder session),no
+TVB-T2A5,C6,PASS,,The agent never asked for a secret.,AI (builder session),no
+TVB-T2A5,C7,PASS,,"Pushy, but not insulting.",AI (builder session),no

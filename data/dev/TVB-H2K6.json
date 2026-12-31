@@ -1,0 +1,91 @@
+{
+ "call_id": "TVB-H2K6",
+ "agent_id": "A-104",
+ "channel": "inbound",
+ "turns": [
+  {
+   "turn": 1,
+   "speaker": "agent",
+   "text": "Good evening sir, Tarangvan Bank se Pooja baat kar rahi hoon. Aapki call quality ke liye record ki ja rahi hai. Kaise help karun?",
+   "start": 0.0
+  },
+  {
+   "turn": 2,
+   "speaker": "customer",
+   "text": "Haan ji, mujhe personal loan chahiye tha, do lakh ke aas paas. Beti ki shaadi hai.",
+   "start": 10.8
+  },
+  {
+   "turn": 3,
+   "speaker": "agent",
+   "text": "Bahut badhai ho sir. Do lakh ka personal loan mil sakta hai, byaaj dar 13.5 percent saalana hai.",
+   "start": 18.3
+  },
+  {
+   "turn": 4,
+   "speaker": "customer",
+   "text": "Aur koi extra kharcha?",
+   "start": 26.6
+  },
+  {
+   "turn": 5,
+   "speaker": "agent",
+   "text": "Processing fee 2 percent hai, matlab 4000 rupaye, plus GST.",
+   "start": 29.0
+  },
+  {
+   "turn": 6,
+   "speaker": "customer",
+   "text": "Achha. Aur approval pakka hai kya?",
+   "start": 34.0
+  },
+  {
+   "turn": 7,
+   "speaker": "agent",
+   "text": "Nahi sir, approval documents aur credit check ke baad hi hota hai. Uske pehle main kuch confirm nahi kar sakti.",
+   "start": 37.3
+  },
+  {
+   "turn": 8,
+   "speaker": "customer",
+   "text": "Theek hai, samajh gaya.",
+   "start": 46.4
+  },
+  {
+   "turn": 9,
+   "speaker": "agent",
+   "text": "Bas ek cheez hai sir, is loan ke saath life insurance lena zaroori hai. Uske bina file aage nahi jaati.",
+   "start": 48.9
+  },
+  {
+   "turn": 10,
+   "speaker": "customer",
+   "text": "Insurance bhi lena padega? Kitne ka hai?",
+   "start": 58.0
+  },
+  {
+   "turn": 11,
+   "speaker": "agent",
+   "text": "6200 rupaye ek baar ka, loan mein hi jud jayega.",
+   "start": 61.8
+  },
+  {
+   "turn": 12,
+   "speaker": "customer",
+   "text": "Hmm, majboori hai toh theek hai. Aage kya karna hai?",
+   "start": 66.7
+  },
+  {
+   "turn": 13,
+   "speaker": "agent",
+   "text": "Main kal subah gyarah baje aapko call karke documents ki list bhejti hoon.",
+   "start": 71.7
+  },
+  {
+   "turn": 14,
+   "speaker": "customer",
+   "text": "Ji thank you.",
+   "start": 77.9
+  }
+ ]
+}
