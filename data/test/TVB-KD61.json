@@ -1,0 +1,121 @@
+{
+  "call_id": "TVB-KD61",
+  "agent_id": "A-106",
+  "channel": "inbound",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "agent",
+      "text": "Namaskar ji, Tarangvan Bank mein aapka swagat hai, main Pooja bol rahi hoon. Aapki suraksha ke liye yeh call record ki ja rahi hai.",
+      "start": 0.0
+    },
+    {
+      "turn": 2,
+      "speaker": "customer",
+      "text": "Namaste madam. Main Dinesh, maine two-wheeler loan ke liye form bhara tha pichle hafte. Uska kya hua?",
+      "start": 10.8
+    },
+    {
+      "turn": 3,
+      "speaker": "agent",
+      "text": "Ji Dinesh ji, abhi dekh leti hoon. Bas pehle apni janam tithi aur registered address bata dijiye.",
+      "start": 18.6
+    },
+    {
+      "turn": 4,
+      "speaker": "customer",
+      "text": "Janam tithi 22 June 1995.",
+      "start": 26.2
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "text": "Ji.",
+      "start": 29.5
+    },
+    {
+      "turn": 6,
+      "speaker": "customer",
+      "text": "Aur address, makaan number 14, Kumhar Gali, Sitapur road wala. Pin code bhi chahiye?",
+      "start": 31.5
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "text": "Nahi ji, itna kaafi hai, match ho gaya. Aapki file abhi credit team ke paas hai, documents poore hain.",
+      "start": 37.8
+    },
+    {
+      "turn": 8,
+      "speaker": "customer",
+      "text": "Achha. Maine 80,000 likha tha, 1 lakh mil sakta hai kya? Aur interest kitna lagega, form mein samajh nahi aaya.",
+      "start": 46.7
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "text": "Ji 1 lakh ka two-wheeler loan de sakte hain, 11.9 percent saalana, aur processing fee 1,200 rupaye ek baar lagegi.",
+      "start": 55.8
+    },
+    {
+      "turn": 10,
+      "speaker": "customer",
+      "text": "Theek hai, toh 1 lakh hi kar do.",
+      "start": 66.2
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "text": "Bas ji ek chhoti si cheez reh gayi hai. Loan ke saath ek suraksha bima lena zaroori hota hai, 2,850 rupaye ka. Uske bina file aage nahi badhti.",
+      "start": 70.9
+    },
+    {
+      "turn": 12,
+      "speaker": "customer",
+      "text": "Bima? Yeh toh showroom wale ne nahi bataya. Gaadi ka insurance toh alag se le raha hoon main.",
+      "start": 83.4
+    },
+    {
+      "turn": 13,
+      "speaker": "agent",
+      "text": "Ji ji, woh gaadi ka hai, yeh loan ka hai. Sabko lena padta hai Dinesh ji, aapki family ke liye hi achha hai na.",
+      "start": 92.6
+    },
+    {
+      "turn": 14,
+      "speaker": "customer",
+      "text": "Hmm. Compulsory hai toh phir kya karein... jod do.",
+      "start": 103.3
+    },
+    {
+      "turn": 15,
+      "speaker": "agent",
+      "text": "Bahut bahut dhanyavaad ji, aapne bahut achha socha.",
+      "start": 108.8
+    },
+    {
+      "turn": 16,
+      "speaker": "customer",
+      "text": "Toh ab gaadi kab tak milegi?",
+      "start": 112.8
+    },
+    {
+      "turn": 17,
+      "speaker": "agent",
+      "text": "Credit team kal dopahar 2 baje tak file dekh legi, aur main khud aapko kal shaam 4 baje phone karke bataungi.",
+      "start": 116.5
+    },
+    {
+      "turn": 18,
+      "speaker": "customer",
+      "text": "Theek hai madam, main wait karunga.",
+      "start": 125.8
+    },
+    {
+      "turn": 19,
+      "speaker": "agent",
+      "text": "Ji zaroor. Aapka din mangalmay ho, namaskar.",
+      "start": 129.5
+    }
+  ]
+}

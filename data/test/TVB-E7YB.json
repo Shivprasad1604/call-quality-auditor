@@ -1,0 +1,121 @@
+{
+  "call_id": "TVB-E7YB",
+  "agent_id": "A-106",
+  "channel": "inbound",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "agent",
+      "text": "Tarangvan Bank mein aapka swagat hai, namaste, main Pooja. Bata dun ki yeh call record hoti hai. Kaise madad kar sakti hoon?",
+      "start": 0.0
+    },
+    {
+      "turn": 2,
+      "speaker": "customer",
+      "text": "Namaste. Mera ek personal loan chal raha hai aapke yahan. Uske upar aur paisa mil sakta hai kya? Beti ka admission hai.",
+      "start": 9.8
+    },
+    {
+      "turn": 3,
+      "speaker": "agent",
+      "text": "Top-up ho sakta hai ji, dekhte hain. Pehle apka customer ID aur date of birth?",
+      "start": 19.6
+    },
+    {
+      "turn": 4,
+      "speaker": "customer",
+      "text": "ID 29 46 08 71. Date of birth 14 April 1981.",
+      "start": 26.5
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "text": "Dhanyavaad, sahi hai. Aapka 1,46,000 abhi baaki hai aur sab EMI time pe gayi hain. Aap 1.5 lakh tak ke top-up ke liye apply kar sakte hain.",
+      "start": 32.9
+    },
+    {
+      "turn": 6,
+      "speaker": "customer",
+      "text": "Achha, aur byaj wahi purana wala lagega?",
+      "start": 46.1
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "text": "Nahi, top-up pe 13.1 percent saalana hai. Purane se thoda zyada hai. Processing fee 1 percent, yaani 1.5 lakh pe 1,500 rupaye plus GST.",
+      "start": 50.8
+    },
+    {
+      "turn": 8,
+      "speaker": "customer",
+      "text": "Matlab 1,500 kat ke aayega haath mein.",
+      "start": 61.5
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "text": "Haan ji, kat ke. Aur yeh bhi bata dun ki approval abhi pakka nai hai. Income documents check honge, uske baad hi credit team haan ya na bolegi.",
+      "start": 65.2
+    },
+    {
+      "turn": 10,
+      "speaker": "customer",
+      "text": "Woh toh theek hai. Pichli baar kisi ne loan ke saath insurance bhi chipka diya tha, bola zaroori hai. Iss baar bhi lena padega?",
+      "start": 78.1
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "text": "Nahin ji, bilkul zaroori nahin hai. Loan protection insurance hai hamare paas, 3,400 ka, par optional hai. Na lein toh loan pe koi farak nai padta. Lein toh 30 din ka free-look period hota hai, pasand na aaye toh policy wapas kar sakte hain.",
+      "start": 89.1
+    },
+    {
+      "turn": 12,
+      "speaker": "customer",
+      "text": "Nai chahiye mujhe. Sirf loan.",
+      "start": 109.4
+    },
+    {
+      "turn": 13,
+      "speaker": "agent",
+      "text": "Theek hai, sirf loan. Main application mein insurance nahin likh rahi.",
+      "start": 113.7
+    },
+    {
+      "turn": 14,
+      "speaker": "customer",
+      "text": "Documents kya kya?",
+      "start": 119.2
+    },
+    {
+      "turn": 15,
+      "speaker": "agent",
+      "text": "Teen mahine ki salary slip aur bank statement. App mein upload kar dijiye.",
+      "start": 122.4
+    },
+    {
+      "turn": 16,
+      "speaker": "customer",
+      "text": "Aaj raat ko kar dunga. Phir?",
+      "start": 128.3
+    },
+    {
+      "turn": 17,
+      "speaker": "agent",
+      "text": "Phir credit team do din mein, yaani Thursday shaam tak jawab degi, aur main Friday 11 baje aapko call kar lungi. Beech mein koi OTP maange toh mat dijiyega.",
+      "start": 131.7
+    },
+    {
+      "turn": 18,
+      "speaker": "customer",
+      "text": "Theek hai ji, bahut shukriya.",
+      "start": 145.6
+    },
+    {
+      "turn": 19,
+      "speaker": "agent",
+      "text": "Shukriya, beti ko shubhkamnayein. Namaste.",
+      "start": 149.3
+    }
+  ]
+}

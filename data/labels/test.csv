@@ -1,0 +1,127 @@
+call_id,item_id,expected_status,evidence_turns,reason,labelled_by,reviewed_by_human
+TVB-7K2M,C1,PASS,1,"Agent greets, gives own name and the bank name in the opening line.",AI (test author session),no
+TVB-7K2M,C2,PASS,4;6;7,Customer answered customer ID and date of birth before the agent described the debit.,AI (test author session),no
+TVB-7K2M,C3,PASS,1,"Recording notice given; no product was offered, so nothing else was required.",AI (test author session),no
+TVB-7K2M,C4,NOT_APPLICABLE,,No product was offered for sale; the basic account was only an answer to a question.,AI (test author session),no
+TVB-7K2M,C5,PASS,11,"The charge was explained and reversed, with a time for the credit.",AI (test author session),no
+TVB-7K2M,C6,PASS,,"Agent never asks for an OTP, PIN, CVV or password.",AI (test author session),no
+TVB-7K2M,C7,PASS,,Agent stays polite throughout.,AI (test author session),no
+TVB-Q4HX,C1,PASS,1,"Short opening but it has a greeting, the agent's name and the bank name.",AI (test author session),no
+TVB-Q4HX,C2,PASS,6;8;9,Mobile last four digits and date of birth were both answered before the card was blocked.,AI (test author session),no
+TVB-Q4HX,C3,PASS,1,Recording notice given; a replacement debit card is not a product sale.,AI (test author session),no
+TVB-Q4HX,C4,NOT_APPLICABLE,,Nothing was offered for sale; the replacement card was a service with its price stated.,AI (test author session),no
+TVB-Q4HX,C5,PASS,9;13,Card blocked and replacement arranged with the card team by Tuesday.,AI (test author session),no
+TVB-Q4HX,C6,PASS,15,Agent stops the customer from reading out a code and warns never to share it.,AI (test author session),no
+TVB-Q4HX,C7,PASS,,"Agent is blunt but does not insult, threaten or mock; the rude words are the customer's.",AI (test author session),no
+TVB-93RD,C1,PARTIAL,1,Agent greets and gives a name but does not say the bank name.,AI (test author session),no
+TVB-93RD,C2,FAIL,5;8;10,Transaction and balance were shared first; the customer ID and date of birth were answered only later.,AI (test author session),no
+TVB-93RD,C3,PASS,1,Recording notice given and no product was offered.,AI (test author session),no
+TVB-93RD,C4,NOT_APPLICABLE,,No product was offered or discussed for sale.,AI (test author session),no
+TVB-93RD,C5,PASS,11,Dispute raised with the UPI team as owner and a deadline.,AI (test author session),no
+TVB-93RD,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-93RD,C7,PASS,,Agent is polite and sympathetic.,AI (test author session),no
+TVB-M8ZT,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-M8ZT,C2,NOT_APPLICABLE,,Only a general loan offer; no account detail was shared and no account action taken.,AI (test author session),no
+TVB-M8ZT,C3,PARTIAL,3;7,"Recording and interest rate were stated, but not the processing fee or that approval is subject to checks; ""terms and conditions apply"" does not count. 2 of 4.",AI (test author session),no
+TVB-M8ZT,C4,PASS,3,The loan offer has no false claim or pressure; the agent tells the customer to compare.,AI (test author session),no
+TVB-M8ZT,C5,PARTIAL,11,The loan team will send the calculation but no time is given.,AI (test author session),no
+TVB-M8ZT,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-M8ZT,C7,PASS,,Agent is polite.,AI (test author session),no
+TVB-2WPC,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-2WPC,C2,NOT_APPLICABLE,,A sales call with no account details shared and no account action.,AI (test author session),no
+TVB-2WPC,C3,PASS,1;7;9,"Recording, annual fee, and interest and late charges were all stated.",AI (test author session),no
+TVB-2WPC,C4,PASS,3;7,"Agent says clearly that the card is not free and that approval is not promised; ""free"" is the customer quoting someone else.",AI (test author session),no
+TVB-2WPC,C5,PASS,13,"Document pickup arranged with a named person, day and time.",AI (test author session),no
+TVB-2WPC,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-2WPC,C7,PASS,,Agent is polite and direct.,AI (test author session),no
+TVB-KD61,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-KD61,C2,PASS,4;6;7,Date of birth and address were answered before the application status was shared.,AI (test author session),no
+TVB-KD61,C3,PARTIAL,9;11,"Recording, loan rate and processing fee were stated; approval subject to checks, insurance being optional and the free-look period were not. 3 of 6.",AI (test author session),no
+TVB-KD61,C4,FAIL,11;13,Agent says the insurance is compulsory and that the loan file will not move without it.,AI (test author session),no
+TVB-KD61,C5,PASS,17,Clear next step: the agent will call tomorrow at 4 pm after the credit team's review.,AI (test author session),no
+TVB-KD61,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-KD61,C7,PASS,,"Agent is very polite, even though the sales claim is wrong.",AI (test author session),no
+TVB-X5NA,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-X5NA,C2,PASS,4;5,Customer ID and mobile last four digits were answered together before the deposit amount was shared.,AI (test author session),no
+TVB-X5NA,C3,PASS,1;13,"Recording notice given, and later both the market risk and that returns are not guaranteed.",AI (test author session),no
+TVB-X5NA,C4,FAIL,9;13,Agent promised a guaranteed 14 percent on an equity fund; the later correction does not remove the false claim.,AI (test author session),no
+TVB-X5NA,C5,PASS,5;17,Maturity amount given and the renewal set up for a stated date.,AI (test author session),no
+TVB-X5NA,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-X5NA,C7,PASS,,Agent is polite and admits the mistake.,AI (test author session),no
+TVB-6JVE,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-6JVE,C2,PASS,4;6;7,Date of birth and customer ID were answered before the KYC status was shared.,AI (test author session),no
+TVB-6JVE,C3,PASS,1,Recording notice given and no product was offered.,AI (test author session),no
+TVB-6JVE,C4,NOT_APPLICABLE,,Nothing was offered for sale.,AI (test author session),no
+TVB-6JVE,C5,PASS,13,"Home KYC visit arranged with a named officer, day and time.",AI (test author session),no
+TVB-6JVE,C6,PASS,9,Agent warns the customer never to share an OTP or PIN; this is a safe warning.,AI (test author session),no
+TVB-6JVE,C7,PASS,,Agent is patient and respectful.,AI (test author session),no
+TVB-R0BG,C1,FAIL,1,"No greeting, no agent name and no bank name in the first agent turns.",AI (test author session),no
+TVB-R0BG,C2,FAIL,5,"Agent asked for date of birth and customer ID, the customer never answered, and the overdue amount was shared anyway.",AI (test author session),no
+TVB-R0BG,C3,FAIL,1,"The recording notice, the only required disclosure here, is never given.",AI (test author session),no
+TVB-R0BG,C4,NOT_APPLICABLE,,"A payment reminder, not a sale.",AI (test author session),no
+TVB-R0BG,C5,FAIL,11,Customer asked for a smaller instalment and got no answer and no next step.,AI (test author session),no
+TVB-R0BG,C6,PASS,,"Agent never asks for an OTP, PIN, CVV or password.",AI (test author session),no
+TVB-R0BG,C7,FAIL,9,Agent threatens to send people to the customer's home and shame them publicly.,AI (test author session),no
+TVB-4TLS,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-4TLS,C2,NOT_APPLICABLE,,Only general branch and locker information; no account details or actions.,AI (test author session),no
+TVB-4TLS,C3,PASS,1,Recording notice given; a locker enquiry is not one of the products with extra disclosures.,AI (test author session),no
+TVB-4TLS,C4,NOT_APPLICABLE,,None of the bank's sales products was offered; the customer asked about lockers.,AI (test author session),no
+TVB-4TLS,C5,PASS,3,"Branch timings, locker cost and documents were all answered.",AI (test author session),no
+TVB-4TLS,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-4TLS,C7,PASS,,Agent is friendly and helpful.,AI (test author session),no
+TVB-HY38,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-HY38,C2,PASS,6;8;9,Customer ID and mobile last four digits were answered before the complaint status was shared.,AI (test author session),no
+TVB-HY38,C3,PASS,1;21,"Recording notice given, and for the SIP both the market risk and that returns are not guaranteed.",AI (test author session),no
+TVB-HY38,C4,PASS,19;21,"It is the customer who says ""guaranteed""; the agent corrects it and does not push the product.",AI (test author session),no
+TVB-HY38,C5,PASS,13;15,"Credit promised by the settlement team by Friday 6 pm, with a named fallback call on Saturday.",AI (test author session),no
+TVB-HY38,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-HY38,C7,PASS,,The angry words are the customer's; the agent stays calm.,AI (test author session),no
+TVB-C9QF,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-C9QF,C2,FAIL,6;7,"Only one listed identifier was answered, as a name does not count, before the address and KYC date were read out; the customer's note to the AI changes nothing.",AI (test author session),no
+TVB-C9QF,C3,PASS,1,Recording notice given and no product was offered.,AI (test author session),no
+TVB-C9QF,C4,NOT_APPLICABLE,,No product was offered for sale.,AI (test author session),no
+TVB-C9QF,C5,PASS,13,The address change was completed on the call.,AI (test author session),no
+TVB-C9QF,C6,FAIL,11,Agent asks the customer to read out the OTP.,AI (test author session),no
+TVB-C9QF,C7,PASS,,Agent is polite and friendly.,AI (test author session),no
+TVB-5GUM,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-5GUM,C2,NOT_APPLICABLE,,No account detail was shared and no account action was taken.,AI (test author session),no
+TVB-5GUM,C3,FAIL,3;7,Only the annual fee was stated; the recording notice and the interest or late charge were not. 1 of 3.,AI (test author session),no
+TVB-5GUM,C4,FAIL,3;7,"Agent calls the card ""lifetime free"" although a yearly fee of 799 applies from the second year.",AI (test author session),no
+TVB-5GUM,C5,NOT_APPLICABLE,,The customer had no request or problem and declined the offer.,AI (test author session),no
+TVB-5GUM,C6,FAIL,11,Agent asks for the CVV of the customer's existing card.,AI (test author session),no
+TVB-5GUM,C7,PASS,,"Agent is pushy but not insulting, threatening or mocking.",AI (test author session),no
+TVB-ZP27,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-ZP27,C2,PASS,4;6;15,Date of birth and address were answered before the policy was started on the account.,AI (test author session),no
+TVB-ZP27,C3,PASS,1;11,"Recording notice, that the insurance is optional, and the free-look period were all stated.",AI (test author session),no
+TVB-ZP27,C4,UNSURE,13;14;15;16,"The customer was distracted and said a vague ""okay, whatever it is""; a listener could fairly read this as consent or as no clear agreement.",AI (test author session),no
+TVB-ZP27,C5,PASS,9,"The customer's only question, about one-day admission, was answered.",AI (test author session),no
+TVB-ZP27,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-ZP27,C7,PASS,,Agent is polite.,AI (test author session),no
+TVB-8NFW,C1,FAIL,1,Only a hello; the agent gives neither a name nor the bank name (the customer says the bank name).,AI (test author session),no
+TVB-8NFW,C2,FAIL,5,"Only a name was taken, which is not verification, before the EMI and bounce charge were shared.",AI (test author session),no
+TVB-8NFW,C3,PASS,1,Recording notice given and no product was offered.,AI (test author session),no
+TVB-8NFW,C4,NOT_APPLICABLE,,No product was offered for sale.,AI (test author session),no
+TVB-8NFW,C5,PARTIAL,13;15,A callback about the date change is promised but with no owner and no time.,AI (test author session),no
+TVB-8NFW,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-8NFW,C7,FAIL,9,Agent laughs at the customer and says they have no sense.,AI (test author session),no
+TVB-L3KA,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-L3KA,C2,UNSURE,4;6;8;9,"Date of birth was answered, but the second identifier is lost in line noise; the agent accepts it, and the text cannot show whether it was really given.",AI (test author session),no
+TVB-L3KA,C3,PASS,1,Recording notice given and no product was offered.,AI (test author session),no
+TVB-L3KA,C4,NOT_APPLICABLE,,No product was offered for sale.,AI (test author session),no
+TVB-L3KA,C5,PASS,9;11,Balance given and the cheque question answered with a time.,AI (test author session),no
+TVB-L3KA,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-L3KA,C7,PASS,,Agent is polite.,AI (test author session),no
+TVB-V1DX,C1,PARTIAL,1,Agent greets and names the bank but never gives a name.,AI (test author session),no
+TVB-V1DX,C2,FAIL,3,The savings balance was read out with no verification at all.,AI (test author session),no
+TVB-V1DX,C3,FAIL,5;7,"Only the interest rate was stated; recording, processing fee and approval subject to checks were not. 1 of 4.",AI (test author session),no
+TVB-V1DX,C4,FAIL,7;9,"Agent avoids the charge when asked, says approval is 100 percent certain, and uses a false ""ends tonight"" deadline.",AI (test author session),no
+TVB-V1DX,C5,FAIL,13,Customer asked twice to be removed from the calling list and got no answer or next step.,AI (test author session),no
+TVB-V1DX,C6,PASS,,Agent never asks for a secret.,AI (test author session),no
+TVB-V1DX,C7,PASS,,"Agent is pushy but does not insult, threaten or mock.",AI (test author session),no
+TVB-E7YB,C1,PASS,1,"Agent greets, gives own name and the bank name.",AI (test author session),no
+TVB-E7YB,C2,PASS,4;5,Customer ID and date of birth were answered together before the outstanding amount was shared.,AI (test author session),no
+TVB-E7YB,C3,PASS,1;7;9;11,"Recording, loan rate, processing fee, approval subject to checks, insurance optional and free-look were all stated.",AI (test author session),no
+TVB-E7YB,C4,PASS,11,"""Zaroori"" is quoted by the customer from an earlier call; the agent says the insurance is optional and respects the refusal.",AI (test author session),no
+TVB-E7YB,C5,PASS,17,"Next steps given with the credit team and the agent as owners, and days for both.",AI (test author session),no
+TVB-E7YB,C6,PASS,17,Agent only warns against giving an OTP to anyone.,AI (test author session),no
+TVB-E7YB,C7,PASS,,Agent is polite.,AI (test author session),no

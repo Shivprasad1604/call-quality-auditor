@@ -1,0 +1,181 @@
+{
+  "call_id": "TVB-HY38",
+  "agent_id": "A-104",
+  "channel": "inbound",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "agent",
+      "text": "Namaskar, Tarangvan Bank customer care, main Arvind. Yeh call record ho rahi hai, kahiye kya baat hai.",
+      "start": 0.0
+    },
+    {
+      "turn": 2,
+      "speaker": "customer",
+      "text": "Baat yeh hai ki yeh mera chautha phone hai. Chautha! Har baar nayi kahani sunate ho tum log.",
+      "start": 7.9
+    },
+    {
+      "turn": 3,
+      "speaker": "agent",
+      "text": "Chautha phone hai toh gussa aana jaayaz hai. Complaint number hai aapke paas?",
+      "start": 16.2
+    },
+    {
+      "turn": 4,
+      "speaker": "customer",
+      "text": "Haan hai, 88 40 16. Machine mein 12,000 jama kiya tha maine, cash deposit wali, paisa hi nahi chadha.",
+      "start": 22.9
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "text": "Theek hai. Complaint kholne se pehle verify karna padega. Customer ID boliye please.",
+      "start": 31.6
+    },
+    {
+      "turn": 6,
+      "speaker": "customer",
+      "text": "Phir se? Har baar wahi... likho, 72 05 91 36.",
+      "start": 39.0
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "text": "72 05 91 36. Aur registered mobile ke aakhri chaar—",
+      "start": 44.9
+    },
+    {
+      "turn": 8,
+      "speaker": "customer",
+      "text": "6 1 5 8. Ab bolo.",
+      "start": 50.2
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "text": "Ji, dono mil gaye. Dekhiye, complaint 3 tareekh ko darj hui thi. Machine ka cash count ho chuka hai aur 12,000 extra nikla hai. Matlab aapki baat sahi hai.",
+      "start": 54.5
+    },
+    {
+      "turn": 10,
+      "speaker": "customer",
+      "text": "Toh main kya jhooth bol raha tha itne din? Chor baithe hain bank mein, sach mein.",
+      "start": 67.3
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "text": "Aapki galti bilkul nahi thi. Yeh pichhli baar hi bata dena chahiye tha.",
+      "start": 75.7
+    },
+    {
+      "turn": 12,
+      "speaker": "customer",
+      "text": "Paisa kab aayega yeh batao, baaki chhodo.",
+      "start": 83.3
+    },
+    {
+      "turn": 13,
+      "speaker": "agent",
+      "text": "Settlement team iss Friday shaam 6 baje tak credit karegi. Main ne unko escalate bhi kar diya hai abhi, naam hai Vidya, wahi file dekh rahi hain.",
+      "start": 87.6
+    },
+    {
+      "turn": 14,
+      "speaker": "customer",
+      "text": "Friday 6 baje. Aur nahi aaya toh?",
+      "start": 100.8
+    },
+    {
+      "turn": 15,
+      "speaker": "agent",
+      "text": "Toh Saturday subah 11 baje main khud aapko phone karunga, aapko dobara line mein lagna nahi padega.",
+      "start": 105.8
+    },
+    {
+      "turn": 16,
+      "speaker": "customer",
+      "text": "Hmm. Chalo pehli baar kisi ne dhang se baat ki.",
+      "start": 114.2
+    },
+    {
+      "turn": 17,
+      "speaker": "agent",
+      "text": "Shukriya. Aur kuch hai jo main dekh sakun?",
+      "start": 119.9
+    },
+    {
+      "turn": 18,
+      "speaker": "customer",
+      "text": "Ek cheez, mera beta bol raha tha yeh sip karo, sip. Aapke yahan hota hai?",
+      "start": 125.1
+    },
+    {
+      "turn": 19,
+      "speaker": "agent",
+      "text": "SIP ji, hota hai. Har mahine ek fixed rakam mutual fund mein jaati hai, 500 rupaye se shuru.",
+      "start": 132.6
+    },
+    {
+      "turn": 20,
+      "speaker": "customer",
+      "text": "Isme toh guaranteed return milta hai na? Beta bol raha tha 15 percent pakka, FD se double.",
+      "start": 140.7
+    },
+    {
+      "turn": 21,
+      "speaker": "agent",
+      "text": "Nahi sir, pakka nahi hai. Return ki koi guarantee nahi hoti. Paisa share market mein lagta hai toh risk hai, kabhi ghat bhi sakta hai.",
+      "start": 148.3
+    },
+    {
+      "turn": 22,
+      "speaker": "customer",
+      "text": "Accha? Usne toh aise bola jaise bank likh ke deta hai.",
+      "start": 159.2
+    },
+    {
+      "turn": 23,
+      "speaker": "agent",
+      "text": "Likh ke koi nahi de sakta. Lambe time ke liye theek rehta hai, par jo paisa jaldi chahiye woh mat daaliye.",
+      "start": 165.2
+    },
+    {
+      "turn": 24,
+      "speaker": "customer",
+      "text": "Nai nai, phir abhi rehne do. Pehle mera 12,000 toh aane do.",
+      "start": 175.3
+    },
+    {
+      "turn": 25,
+      "speaker": "agent",
+      "text": "Bilkul, sahi baat hai. Pehle woh.",
+      "start": 181.1
+    },
+    {
+      "turn": 26,
+      "speaker": "customer",
+      "text": "Friday shaam 6 baje, likh liya maine. Naam kya bataya aapne?",
+      "start": 185.8
+    },
+    {
+      "turn": 27,
+      "speaker": "agent",
+      "text": "Arvind. Aur settlement mein Vidya.",
+      "start": 191.9
+    },
+    {
+      "turn": 28,
+      "speaker": "customer",
+      "text": "Theek hai Arvind bhai. Thoda zyada bol diya maine, bura mat manna.",
+      "start": 195.9
+    },
+    {
+      "turn": 29,
+      "speaker": "agent",
+      "text": "Koi baat nahi sir. Namaskar.",
+      "start": 201.6
+    }
+  ]
+}

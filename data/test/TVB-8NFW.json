@@ -1,0 +1,103 @@
+{
+  "call_id": "TVB-8NFW",
+  "agent_id": "A-102",
+  "channel": "inbound",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "agent",
+      "text": "Haan hello, boliye. Call record ho rahi hai.",
+      "start": 0.0
+    },
+    {
+      "turn": 2,
+      "speaker": "customer",
+      "text": "Hello, yeh Tarangvan Bank hai na? Mera EMI ka problem hai.",
+      "start": 5.0
+    },
+    {
+      "turn": 3,
+      "speaker": "agent",
+      "text": "Haan haan, naam bolo apna.",
+      "start": 11.5
+    },
+    {
+      "turn": 4,
+      "speaker": "customer",
+      "text": "Lokesh Bhagat.",
+      "start": 15.3
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "text": "Lokesh Bhagat... haan. 5 tareekh wali EMI bounce hui hai, 9,340 ki. Uske upar 590 bounce charge laga hai.",
+      "start": 18.2
+    },
+    {
+      "turn": 6,
+      "speaker": "customer",
+      "text": "Wahi toh. Salary 7 ko aati hai meri, aur EMI 5 ko kat-ti hai. Har baar yahi hota hai. Date change ho sakti hai kya?",
+      "start": 27.5
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "text": "Pehle kyun nahi socha yeh? Loan lete time date dekhi nahi thi?",
+      "start": 39.2
+    },
+    {
+      "turn": 8,
+      "speaker": "customer",
+      "text": "Company badal gayi na sir, pehle 1 tareekh ko aati thi salary.",
+      "start": 45.9
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "text": "Hahaha, company badal li par akal nahi badli. 9,000 ki EMI nahi sambhalti aur loan lene chale aaye, wah bhai wah.",
+      "start": 51.4
+    },
+    {
+      "turn": 10,
+      "speaker": "customer",
+      "text": "Sir aap mazaak kyun uda rahe ho, main sirf date poochh raha hoon.",
+      "start": 62.2
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "text": "Arre theek hai, theek hai. Date change ki request hoti hai.",
+      "start": 68.9
+    },
+    {
+      "turn": 12,
+      "speaker": "customer",
+      "text": "Toh kar do na please. 10 tareekh kar do.",
+      "start": 74.4
+    },
+    {
+      "turn": 13,
+      "speaker": "agent",
+      "text": "Mere se nahi hoga. Request note kar li hai, callback aa jayega aapko.",
+      "start": 79.0
+    },
+    {
+      "turn": 14,
+      "speaker": "customer",
+      "text": "Kab aayega?",
+      "start": 85.6
+    },
+    {
+      "turn": 15,
+      "speaker": "agent",
+      "text": "Aa jayega bhai, jab number aayega. Chalo rakhta hoon.",
+      "start": 87.3
+    },
+    {
+      "turn": 16,
+      "speaker": "customer",
+      "text": "Ajeeb hai. Theek hai.",
+      "start": 92.6
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "call_id": "TVB-Q4HX",
+  "agent_id": "A-101",
+  "channel": "inbound",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "agent",
+      "text": "Tarangvan Bank, Kavita bol rahi hoon, namaste. Call record ho rahi hai. Boliye.",
+      "start": 0.0
+    },
+    {
+      "turn": 2,
+      "speaker": "customer",
+      "text": "Madam jaldi karo mera debit card gir gaya kahin, auto mein shayad, block karo usko turant!",
+      "start": 6.6
+    },
+    {
+      "turn": 3,
+      "speaker": "agent",
+      "text": "Pehle verification. Registered mobile ke last four digit aur date of birth.",
+      "start": 15.1
+    },
+    {
+      "turn": 4,
+      "speaker": "customer",
+      "text": "Arre card kho gaya hai aur aapko date of birth chahiye? Kamaal ke log ho yaar.",
+      "start": 22.2
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "text": "Bina verification block nahi hoga. Number boliye.",
+      "start": 30.8
+    },
+    {
+      "turn": 6,
+      "speaker": "customer",
+      "text": "7 7 0 4.",
+      "start": 35.5
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "text": "Date of birth.",
+      "start": 38.5
+    },
+    {
+      "turn": 8,
+      "speaker": "customer",
+      "text": "19 February 1992. Ab karo jaldi, bewakoof samajh rakha hai kya.",
+      "start": 41.5
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "text": "Match ho gaya. Card jo 3318 pe khatam hota hai, woh block kar diya. Abhi 4 baj ke 12 minute pe.",
+      "start": 47.0
+    },
+    {
+      "turn": 10,
+      "speaker": "customer",
+      "text": "Kisi ne use toh nahi kiya?",
+      "start": 57.7
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "text": "Aakhri transaction kal shaam ka hai, 640 rupaye, petrol pump. Aapka hai?",
+      "start": 61.1
+    },
+    {
+      "turn": 12,
+      "speaker": "customer",
+      "text": "Haan woh mera hi tha.",
+      "start": 66.9
+    },
+    {
+      "turn": 13,
+      "speaker": "agent",
+      "text": "Toh koi galat transaction nahi hai. Naya card 236 rupaye mein banega, account se katega. Registered address pe Tuesday tak courier pahunchega, hamari card team bhejti hai. Bhej dun?",
+      "start": 71.2
+    },
+    {
+      "turn": 14,
+      "speaker": "customer",
+      "text": "Haan bhej do. Aur ek SMS aaya hai code wala, 58 21—",
+      "start": 83.9
+    },
+    {
+      "turn": 15,
+      "speaker": "agent",
+      "text": "Rukiye. Woh code mat bataiye. OTP kisi ko nahi batana hai, mujhe bhi nahi.",
+      "start": 91.0
+    },
+    {
+      "turn": 16,
+      "speaker": "customer",
+      "text": "Achha achha, theek hai.",
+      "start": 98.4
+    },
+    {
+      "turn": 17,
+      "speaker": "agent",
+      "text": "Card block hai, naya Tuesday tak. Aur kuch?",
+      "start": 101.1
+    },
+    {
+      "turn": 18,
+      "speaker": "customer",
+      "text": "Nahi, bas.",
+      "start": 105.2
+    },
+    {
+      "turn": 19,
+      "speaker": "agent",
+      "text": "Theek hai. Namaste.",
+      "start": 106.5
+    }
+  ]
+}

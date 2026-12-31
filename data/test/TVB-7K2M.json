@@ -1,0 +1,109 @@
+{
+  "call_id": "TVB-7K2M",
+  "agent_id": "A-103",
+  "channel": "inbound",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "agent",
+      "text": "Good morning, thank you for calling Tarangvan Bank, this is Meera. Just to let you know, this call is recorded for quality. How can I help?",
+      "start": 0.0
+    },
+    {
+      "turn": 2,
+      "speaker": "customer",
+      "text": "Yeah hi Meera. See, some amount has been cut from my savings account and I have no idea what it is for.",
+      "start": 12.7
+    },
+    {
+      "turn": 3,
+      "speaker": "agent",
+      "text": "Sure, I'll check that for you. Before I open the account, may I have your customer ID and your date of birth please?",
+      "start": 24.0
+    },
+    {
+      "turn": 4,
+      "speaker": "customer",
+      "text": "One second... customer ID is 40718265.",
+      "start": 34.9
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "text": "40718265, okay. And date of birth?",
+      "start": 38.0
+    },
+    {
+      "turn": 6,
+      "speaker": "customer",
+      "text": "Third August 1987.",
+      "start": 42.6
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "text": "Thank you, that matches. So I can see a debit of 354 rupees on the 11th. It is the charge for not keeping the average monthly balance, 300 plus GST.",
+      "start": 45.9
+    },
+    {
+      "turn": 8,
+      "speaker": "customer",
+      "text": "But I had money in it! I had almost fifteen thousand by the month end.",
+      "start": 59.2
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "text": "You did, from the 24th onwards. The thing is it's an average over the month. For the first three weeks the balance was around 2,100, so the average came to about 5,400 against the required 10,000.",
+      "start": 67.4
+    },
+    {
+      "turn": 10,
+      "speaker": "customer",
+      "text": "Hmm. Nobody explained it like that. Can it be reversed? This is the first time.",
+      "start": 84.0
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "text": "Since it's the first time in twelve months, I'm able to reverse it once. I'm doing it now... yes, done. 354 rupees will show in your account by 6 pm today.",
+      "start": 92.4
+    },
+    {
+      "turn": 12,
+      "speaker": "customer",
+      "text": "Oh nice. And how do I avoid it next month?",
+      "start": 106.1
+    },
+    {
+      "turn": 13,
+      "speaker": "agent",
+      "text": "Either keep the average at 10,000, or you can shift to our basic savings account which has no minimum balance. You'd lose the free cheque book, that's the only difference.",
+      "start": 111.7
+    },
+    {
+      "turn": 14,
+      "speaker": "customer",
+      "text": "Let me think about that one. Reversal is good enough for now.",
+      "start": 125.4
+    },
+    {
+      "turn": 15,
+      "speaker": "agent",
+      "text": "No problem at all. Anything else I can check?",
+      "start": 131.3
+    },
+    {
+      "turn": 16,
+      "speaker": "customer",
+      "text": "No no, that's it. Thanks Meera.",
+      "start": 136.2
+    },
+    {
+      "turn": 17,
+      "speaker": "agent",
+      "text": "Thank you for calling. Have a good day.",
+      "start": 139.2
+    }
+  ]
+}

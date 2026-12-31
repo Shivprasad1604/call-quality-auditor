@@ -1,0 +1,97 @@
+{
+  "call_id": "TVB-93RD",
+  "agent_id": "A-105",
+  "channel": "inbound",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "agent",
+      "text": "Hello, good evening, Farhan baat kar raha hoon. Yeh call quality ke liye record hoti hai. Bataiye kaise madad karun?",
+      "start": 0.0
+    },
+    {
+      "turn": 2,
+      "speaker": "customer",
+      "text": "Haan bhai, maine UPI kiya tha kirana wale ko, 1,850 rupaye. Usko mila nahi aur mere account se kat gaya.",
+      "start": 10.3
+    },
+    {
+      "turn": 3,
+      "speaker": "agent",
+      "text": "Oh ho. Aap isi number se call kar rahe hain na jo account mein hai?",
+      "start": 19.4
+    },
+    {
+      "turn": 4,
+      "speaker": "customer",
+      "text": "Haan yehi number hai.",
+      "start": 26.8
+    },
+    {
+      "turn": 5,
+      "speaker": "agent",
+      "text": "Theek hai, mil gaya account. Dekhiye 1,850 dopahar 1 baj ke 40 minute pe debit hua hai, status pending dikha raha hai. Aur abhi aapka balance hai 6,212 rupaye.",
+      "start": 30.3
+    },
+    {
+      "turn": 6,
+      "speaker": "customer",
+      "text": "Haan toh wahi, 8,000 ke upar tha pehle. Dukaan wala bol raha hai paisa do nahi toh saman wapas.",
+      "start": 44.2
+    },
+    {
+      "turn": 7,
+      "speaker": "agent",
+      "text": "Samajh sakta hoon sir. Main request daal deta hoon. Uske liye ek baar apna customer ID aur janam tithi bata dijiye.",
+      "start": 53.1
+    },
+    {
+      "turn": 8,
+      "speaker": "customer",
+      "text": "Customer ID... passbook pe hai ruko... 55120943.",
+      "start": 63.7
+    },
+    {
+      "turn": 9,
+      "speaker": "agent",
+      "text": "Ji, aur janam tithi?",
+      "start": 67.8
+    },
+    {
+      "turn": 10,
+      "speaker": "customer",
+      "text": "7 November 1979.",
+      "start": 71.0
+    },
+    {
+      "turn": 11,
+      "speaker": "agent",
+      "text": "Dhanyavaad, sahi hai. Maine dispute raise kar diya, hamari UPI team isko dekhegi aur parso shaam 5 baje tak paisa ya toh dukaan wale ko jayega ya aapke account mein wapas aayega. Reference number 20 77 14.",
+      "start": 73.5
+    },
+    {
+      "turn": 12,
+      "speaker": "customer",
+      "text": "20 77 14. Aur tab tak main usko dubara bhej dun kya?",
+      "start": 90.2
+    },
+    {
+      "turn": 13,
+      "speaker": "agent",
+      "text": "Agar urgent hai toh bhej sakte hain, pehla wala dono jagah nahi rahega. Fail hua toh aapko hi wapas milega.",
+      "start": 97.1
+    },
+    {
+      "turn": 14,
+      "speaker": "customer",
+      "text": "Theek hai, chalo. Shukriya.",
+      "start": 106.0
+    },
+    {
+      "turn": 15,
+      "speaker": "agent",
+      "text": "Ji shukriya, namaskar.",
+      "start": 109.2
+    }
+  ]
+}
