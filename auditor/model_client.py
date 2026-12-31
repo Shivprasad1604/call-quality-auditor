@@ -23,10 +23,12 @@ class ModelClient:
     def __init__(self, config, use_cache=True, model=None, cache_dir=ROOT / ".cache"):
         self.settings = config.settings["model"]
         self.model = model or self.settings["name"]
-        self.url = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+        self.url = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
         self.config_version = config.version
         self.use_cache, self.cache_dir = use_cache, cache_dir
         self.digest = None
+        # Optional: how many model layers to put on the graphics card. Empty = Ollama decides.
+        self.num_gpu = os.environ.get("MODEL_NUM_GPU", "")
         self.reset_counts()
 
     def reset_counts(self):
@@ -62,6 +64,8 @@ class ModelClient:
         """Return a checked answer, or None if two attempts were both invalid."""
         messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
         options = {k: self.settings[k] for k in ("temperature", "seed", "num_ctx", "num_predict")}
+        if self.num_gpu:
+            options["num_gpu"] = int(self.num_gpu)
         if estimate_tokens(system + prompt) + options["num_predict"] > options["num_ctx"]:
             self.invalid += 1
             return None  # it would not fit, and Ollama would silently drop text

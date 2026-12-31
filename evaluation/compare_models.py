@@ -14,7 +14,8 @@ from evaluation.evaluate import hardware
 from evaluation.metrics import compare, ratio
 from evaluation.review_labels import read_labels
 
-MODELS = ["qwen3:4b-instruct", "gemma3:4b-it-qat", "llama3.2:3b"]
+# Model -> layers on the graphics card. Gemma does not fit in 4 GB, so Ollama decides for it.
+MODELS = {"qwen3:4b-instruct": "99", "gemma3:4b-it-qat": "", "llama3.2:3b": "99"}
 CALLS_PER_LANGUAGE = {"English": 1, "Hinglish": 3, "Hindi": 1}
 
 
@@ -31,7 +32,7 @@ def pick_calls():
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--models", nargs="+", default=MODELS)
+    parser.add_argument("--models", nargs="+", default=list(MODELS), choices=list(MODELS))
     args = parser.parse_args()
     config, calls = Config(), pick_calls()
     ids = {c.call_id for c in calls}
@@ -43,9 +44,11 @@ def main():
         if problem:
             print(problem)
             continue
+        client.num_gpu = MODELS[model]
         client.send({"model": model, "messages": [{"role": "user", "content": "hi"}], "stream": False,
-                     "options": {"num_ctx": config.settings["model"]["num_ctx"], "num_predict": 1}})  # load it first
-        entry = {"digest": client.digest}
+                     "options": {"num_ctx": config.settings["model"]["num_ctx"], "num_predict": 1,
+                                 **({"num_gpu": 99} if client.num_gpu else {})}})  # load it first
+        entry = {"digest": client.digest, "gpu_layers": client.num_gpu or "chosen by Ollama"}
         for mode in ("model", "both"):
             results, invalid, asked = [], 0, 0
             for call in calls:

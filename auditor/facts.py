@@ -62,11 +62,11 @@ class Collector:
             return None
         return sorted({hit for answer in answers for hit in answer}, key=lambda hit: hit[1])
 
-    def fact(self, name, meanings):
+    def combine(self, name, meanings, model):
+        """Join what the signals found with the model's answer for one group of facts."""
         signals = [hit for hit in self.signals[name] if hit[0] in meanings]
         if self.mode == "signals":
             return Fact(sure=signals)
-        model = self.model_hits(name, meanings)
         if self.mode == "model":
             return Fact(sure=model or [], complete=model is not None)
         if model is None:  # keep what code found, but remember that we could not look properly
@@ -89,16 +89,22 @@ class Collector:
         return result
 
     def collect(self):
-        policy = self.config.policy
-        facts = {name: self.fact(name, meanings_for(name, policy))
-                 for name in ("greeting", "identity", "exposure", "products", "mis_selling", "secrets", "conduct")}
-        # Only ask about the disclosures this call needs.
-        products = {label for label, _ in facts["products"].sure + facts["products"].doubtful}
-        facts["disclosures"] = self.fact("disclosures", self.config.disclosure_meanings(sorted(products)))
-        facts["outcome"] = self.ask(questions.ask_outcome, self.windows[-1])
+        # 1. Ask every question about the whole call first. Ollama reuses its reading of the
+        #    transcript between them, so this order is several times faster.
+        meanings = {name: meanings_for(name, self.config.policy) for name in
+                    ("greeting", "identity", "exposure", "products", "mis_selling", "secrets", "conduct")}
+        model = {name: self.model_hits(name, meaning) for name, meaning in meanings.items()}
+        # Only ask about the disclosures this call might need.
+        products = {label for label, _ in self.signals["products"] + (model["products"] or [])}
+        meanings["disclosures"] = self.config.disclosure_meanings(sorted(products))
+        model["disclosures"] = self.model_hits("disclosures", meanings["disclosures"])
+        facts = {"outcome": self.ask(questions.ask_outcome, self.windows[-1])}
         for item in self.config.items:
             if item["rule"] == "yes_no":
                 facts[item["id"]] = self.yes_no(item)
+        # 2. Then settle disagreements with short, focused questions.
+        for name, meaning in meanings.items():
+            facts[name] = self.combine(name, meaning, model[name])
         return facts
 
     def yes_no(self, item):

@@ -6,7 +6,7 @@ model:
   # default can silently drop text. Code checks that each prompt fits.
   num_ctx: 4096
   num_predict: 300        # longest answer allowed
-  timeout_seconds: 120
+  timeout_seconds: 300    # the very first answer can be slow while the model loads
   keep_alive: 10m
 windows:
   # Rough token budget for transcript lines in one request. Longer calls are

@@ -1,5 +1,6 @@
 """Loads the YAML files. Change behaviour there, not in Python."""
 import hashlib
+import os
 from pathlib import Path
 
 import yaml
@@ -7,6 +8,18 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ["policy", "checklist", "signals", "settings"]
 RULES = ["greeting", "verification", "disclosures", "mis_selling", "resolution", "secrets", "conduct", "yes_no"]
+
+
+def load_env(path=ROOT / ".env"):
+    """Read simple NAME=value lines from .env. Real environment variables win."""
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            name, equals, value = line.partition("=")
+            if equals and not name.strip().startswith("#"):
+                os.environ.setdefault(name.strip(), value.strip())
+
+
+load_env()
 
 
 class Config:
