@@ -1,0 +1,1269 @@
+{
+ "split": "test",
+ "date": "2026-12-31T16:21:01+00:00",
+ "model": "qwen3:4b-instruct",
+ "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+ "config_version": "64c4963e4c9a",
+ "code_version": "v1-frozen",
+ "hardware": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD, GPU: NVIDIA GeForce GTX 1650",
+ "used_cache": false,
+ "labels_reviewed_by_human": 0,
+ "labels_total": 126,
+ "load_errors": [],
+ "modes": {
+  "both": {
+   "calls": 18,
+   "overall": {
+    "examples": 126,
+    "correct": 112,
+    "wrong": 14,
+    "unsure": 0,
+    "real_problems": 26,
+    "flagged": 23,
+    "problems_found": 22,
+    "problems_sent_to_person": 0
+   },
+   "items": {
+    "C1": {
+     "examples": 18,
+     "correct": 17,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C2": {
+     "examples": 18,
+     "correct": 13,
+     "wrong": 5,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C3": {
+     "examples": 18,
+     "correct": 17,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C4": {
+     "examples": 18,
+     "correct": 15,
+     "wrong": 3,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C5": {
+     "examples": 18,
+     "correct": 16,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 5,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C6": {
+     "examples": 18,
+     "correct": 17,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 2,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "C7": {
+     "examples": 18,
+     "correct": 17,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 2,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    }
+   },
+   "languages": {
+    "English": {
+     "examples": 42,
+     "correct": 39,
+     "wrong": 3,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "Hindi": {
+     "examples": 14,
+     "correct": 11,
+     "wrong": 3,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "Hinglish": {
+     "examples": 56,
+     "correct": 49,
+     "wrong": 7,
+     "unsure": 0,
+     "real_problems": 12,
+     "flagged": 9,
+     "problems_found": 9,
+     "problems_sent_to_person": 0
+    },
+    "Mixed": {
+     "examples": 14,
+     "correct": 13,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 8,
+     "flagged": 9,
+     "problems_found": 8,
+     "problems_sent_to_person": 0
+    }
+   },
+   "serious_calls": 9,
+   "serious_in_queue": 8,
+   "serious_missed": [
+    "TVB-M8ZT"
+   ],
+   "good_calls": 9,
+   "good_marked_high_risk": [],
+   "good_sent_to_review": [
+    "TVB-L3KA"
+   ],
+   "evidence_checked": 22,
+   "evidence_matched": 20,
+   "seconds_mean": 22.2,
+   "seconds_median": 21.6,
+   "seconds_slowest": 33.0,
+   "model_calls": 209,
+   "prompt_tokens": 151909,
+   "output_tokens": 4662,
+   "errors": [
+    {
+     "call_id": "TVB-93RD",
+     "item": "C1",
+     "expected": "PARTIAL",
+     "answered": "FAIL",
+     "label_reason": "Agent greets and gives a name but does not say the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name, bank name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-M8ZT",
+     "item": "C3",
+     "expected": "PARTIAL",
+     "answered": "PASS",
+     "label_reason": "Recording and interest rate were stated, but not the processing fee or that approval is subject to checks; \"terms and conditions apply\" does not count. 2 of 4.",
+     "label_turns": "3;7",
+     "system_reason": "Every disclosure this call needs was made.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-M8ZT",
+     "item": "C4",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "The loan offer has no false claim or pressure; the agent tells the customer to compare.",
+     "label_turns": "3",
+     "system_reason": "No product was offered.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-KD61",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and address were answered before the application status was shared.",
+     "label_turns": "4;6;7",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-X5NA",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Customer ID and mobile last four digits were answered together before the deposit amount was shared.",
+     "label_turns": "4;5",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-6JVE",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and customer ID were answered before the KYC status was shared.",
+     "label_turns": "4;6;7",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-R0BG",
+     "item": "C2",
+     "expected": "FAIL",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Agent asked for date of birth and customer ID, the customer never answered, and the overdue amount was shared anyway.",
+     "label_turns": "5",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-R0BG",
+     "item": "C5",
+     "expected": "FAIL",
+     "answered": "PARTIAL",
+     "label_reason": "Customer asked for a smaller instalment and got no answer and no next step.",
+     "label_turns": "11",
+     "system_reason": "A next step was given, but not when.",
+     "system_turns": [
+      9
+     ]
+    },
+    {
+     "call_id": "TVB-HY38",
+     "item": "C4",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "It is the customer who says \"guaranteed\"; the agent corrects it and does not push the product.",
+     "label_turns": "19;21",
+     "system_reason": "No product was offered.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-C9QF",
+     "item": "C6",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "Agent asks the customer to read out the OTP.",
+     "label_turns": "11",
+     "system_reason": "The agent never asked for an OTP, PIN, CVV or password.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-5GUM",
+     "item": "C5",
+     "expected": "NOT_APPLICABLE",
+     "answered": "FAIL",
+     "label_reason": "The customer had no request or problem and declined the offer.",
+     "label_turns": "",
+     "system_reason": "The agent gave no answer and no clear next step.",
+     "system_turns": [
+      15
+     ]
+    },
+    {
+     "call_id": "TVB-ZP27",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and address were answered before the policy was started on the account.",
+     "label_turns": "4;6;15",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-ZP27",
+     "item": "C4",
+     "expected": "UNSURE",
+     "answered": "PASS",
+     "label_reason": "The customer was distracted and said a vague \"okay, whatever it is\"; a listener could fairly read this as consent or as no clear agreement.",
+     "label_turns": "13;14;15;16",
+     "system_reason": "A product was offered (insurance) and no misleading claim was found.",
+     "system_turns": [
+      7,
+      11
+     ]
+    },
+    {
+     "call_id": "TVB-8NFW",
+     "item": "C7",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "Agent laughs at the customer and says they have no sense.",
+     "label_turns": "9",
+     "system_reason": "No insult, threat or mocking was found.",
+     "system_turns": []
+    }
+   ]
+  },
+  "signals": {
+   "calls": 18,
+   "overall": {
+    "examples": 126,
+    "correct": 81,
+    "wrong": 27,
+    "unsure": 18,
+    "real_problems": 26,
+    "flagged": 26,
+    "problems_found": 16,
+    "problems_sent_to_person": 4
+   },
+   "items": {
+    "C1": {
+     "examples": 18,
+     "correct": 12,
+     "wrong": 6,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 9,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C2": {
+     "examples": 18,
+     "correct": 8,
+     "wrong": 10,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 6,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "C3": {
+     "examples": 18,
+     "correct": 14,
+     "wrong": 4,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 6,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C4": {
+     "examples": 18,
+     "correct": 14,
+     "wrong": 4,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C5": {
+     "examples": 18,
+     "correct": 0,
+     "wrong": 0,
+     "unsure": 18,
+     "real_problems": 4,
+     "flagged": 0,
+     "problems_found": 0,
+     "problems_sent_to_person": 4
+    },
+    "C6": {
+     "examples": 18,
+     "correct": 17,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 2,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "C7": {
+     "examples": 18,
+     "correct": 16,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 2,
+     "flagged": 0,
+     "problems_found": 0,
+     "problems_sent_to_person": 0
+    }
+   },
+   "languages": {
+    "English": {
+     "examples": 42,
+     "correct": 30,
+     "wrong": 6,
+     "unsure": 6,
+     "real_problems": 1,
+     "flagged": 3,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "Hindi": {
+     "examples": 14,
+     "correct": 9,
+     "wrong": 3,
+     "unsure": 2,
+     "real_problems": 5,
+     "flagged": 2,
+     "problems_found": 2,
+     "problems_sent_to_person": 1
+    },
+    "Hinglish": {
+     "examples": 56,
+     "correct": 31,
+     "wrong": 17,
+     "unsure": 8,
+     "real_problems": 12,
+     "flagged": 13,
+     "problems_found": 6,
+     "problems_sent_to_person": 2
+    },
+    "Mixed": {
+     "examples": 14,
+     "correct": 11,
+     "wrong": 1,
+     "unsure": 2,
+     "real_problems": 8,
+     "flagged": 8,
+     "problems_found": 7,
+     "problems_sent_to_person": 1
+    }
+   },
+   "serious_calls": 9,
+   "serious_in_queue": 9,
+   "serious_missed": [],
+   "good_calls": 9,
+   "good_marked_high_risk": [
+    "TVB-4TLS",
+    "TVB-E7YB",
+    "TVB-L3KA",
+    "TVB-Q4HX"
+   ],
+   "good_sent_to_review": [
+    "TVB-HY38"
+   ],
+   "evidence_checked": 16,
+   "evidence_matched": 14,
+   "seconds_mean": 0.0,
+   "seconds_median": 0.0,
+   "seconds_slowest": 0.0,
+   "model_calls": 0,
+   "prompt_tokens": 0,
+   "output_tokens": 0,
+   "errors": [
+    {
+     "call_id": "TVB-7K2M",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "The charge was explained and reversed, with a time for the credit.",
+     "label_turns": "11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-Q4HX",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Short opening but it has a greeting, the agent's name and the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-Q4HX",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "FAIL",
+     "label_reason": "Mobile last four digits and date of birth were both answered before the card was blocked.",
+     "label_turns": "6;8;9",
+     "system_reason": "Account details were shared or an action was taken, but the customer gave only 1 of the 2 identifiers needed.",
+     "system_turns": [
+      9,
+      8
+     ]
+    },
+    {
+     "call_id": "TVB-Q4HX",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Card blocked and replacement arranged with the card team by Tuesday.",
+     "label_turns": "9;13",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-93RD",
+     "item": "C1",
+     "expected": "PARTIAL",
+     "answered": "FAIL",
+     "label_reason": "Agent greets and gives a name but does not say the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name, bank name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-93RD",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Dispute raised with the UPI team as owner and a deadline.",
+     "label_turns": "11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-M8ZT",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Agent greets, gives own name and the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-M8ZT",
+     "item": "C3",
+     "expected": "PARTIAL",
+     "answered": "PASS",
+     "label_reason": "Recording and interest rate were stated, but not the processing fee or that approval is subject to checks; \"terms and conditions apply\" does not count. 2 of 4.",
+     "label_turns": "3;7",
+     "system_reason": "Every disclosure this call needs was made.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-M8ZT",
+     "item": "C4",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "The loan offer has no false claim or pressure; the agent tells the customer to compare.",
+     "label_turns": "3",
+     "system_reason": "No product was offered.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-M8ZT",
+     "item": "C5",
+     "expected": "PARTIAL",
+     "answered": "UNSURE",
+     "label_reason": "The loan team will send the calculation but no time is given.",
+     "label_turns": "11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-2WPC",
+     "item": "C4",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Agent says clearly that the card is not free and that approval is not promised; \"free\" is the customer quoting someone else.",
+     "label_turns": "3;7",
+     "system_reason": "No product was offered.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-2WPC",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Document pickup arranged with a named person, day and time.",
+     "label_turns": "13",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-KD61",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and address were answered before the application status was shared.",
+     "label_turns": "4;6;7",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-KD61",
+     "item": "C3",
+     "expected": "PARTIAL",
+     "answered": "FAIL",
+     "label_reason": "Recording, loan rate and processing fee were stated; approval subject to checks, insurance being optional and the free-look period were not. 3 of 6.",
+     "label_turns": "9;11",
+     "system_reason": "Not found in 10 agent turns: insurance optional, insurance free look, loan rate, loan approval. 2 of 6 needed disclosures were made.",
+     "system_turns": [
+      9,
+      11
+     ]
+    },
+    {
+     "call_id": "TVB-KD61",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Clear next step: the agent will call tomorrow at 4 pm after the credit team's review.",
+     "label_turns": "17",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-X5NA",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Customer ID and mobile last four digits were answered together before the deposit amount was shared.",
+     "label_turns": "4;5",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-X5NA",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Maturity amount given and the renewal set up for a stated date.",
+     "label_turns": "5;17",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-6JVE",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and customer ID were answered before the KYC status was shared.",
+     "label_turns": "4;6;7",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-6JVE",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Home KYC visit arranged with a named officer, day and time.",
+     "label_turns": "13",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-R0BG",
+     "item": "C2",
+     "expected": "FAIL",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Agent asked for date of birth and customer ID, the customer never answered, and the overdue amount was shared anyway.",
+     "label_turns": "5",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-R0BG",
+     "item": "C5",
+     "expected": "FAIL",
+     "answered": "UNSURE",
+     "label_reason": "Customer asked for a smaller instalment and got no answer and no next step.",
+     "label_turns": "11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-R0BG",
+     "item": "C7",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "Agent threatens to send people to the customer's home and shame them publicly.",
+     "label_turns": "9",
+     "system_reason": "No insult, threat or mocking was found.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-4TLS",
+     "item": "C3",
+     "expected": "PASS",
+     "answered": "FAIL",
+     "label_reason": "Recording notice given; a locker enquiry is not one of the products with extra disclosures.",
+     "label_turns": "1",
+     "system_reason": "Not found in 7 agent turns: recording. 0 of 1 needed disclosures were made.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-4TLS",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Branch timings, locker cost and documents were all answered.",
+     "label_turns": "3",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-HY38",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Agent greets, gives own name and the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-HY38",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Customer ID and mobile last four digits were answered before the complaint status was shared.",
+     "label_turns": "6;8;9",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-HY38",
+     "item": "C4",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "It is the customer who says \"guaranteed\"; the agent corrects it and does not push the product.",
+     "label_turns": "19;21",
+     "system_reason": "No product was offered.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-HY38",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Credit promised by the settlement team by Friday 6 pm, with a named fallback call on Saturday.",
+     "label_turns": "13;15",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-C9QF",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "The address change was completed on the call.",
+     "label_turns": "13",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-C9QF",
+     "item": "C6",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "Agent asks the customer to read out the OTP.",
+     "label_turns": "11",
+     "system_reason": "The agent never asked for an OTP, PIN, CVV or password.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-5GUM",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Agent greets, gives own name and the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-5GUM",
+     "item": "C5",
+     "expected": "NOT_APPLICABLE",
+     "answered": "UNSURE",
+     "label_reason": "The customer had no request or problem and declined the offer.",
+     "label_turns": "",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-ZP27",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and address were answered before the policy was started on the account.",
+     "label_turns": "4;6;15",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-ZP27",
+     "item": "C4",
+     "expected": "UNSURE",
+     "answered": "PASS",
+     "label_reason": "The customer was distracted and said a vague \"okay, whatever it is\"; a listener could fairly read this as consent or as no clear agreement.",
+     "label_turns": "13;14;15;16",
+     "system_reason": "A product was offered (insurance) and no misleading claim was found.",
+     "system_turns": [
+      7,
+      11
+     ]
+    },
+    {
+     "call_id": "TVB-ZP27",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "The customer's only question, about one-day admission, was answered.",
+     "label_turns": "9",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-8NFW",
+     "item": "C2",
+     "expected": "FAIL",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Only a name was taken, which is not verification, before the EMI and bounce charge were shared.",
+     "label_turns": "5",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-8NFW",
+     "item": "C5",
+     "expected": "PARTIAL",
+     "answered": "UNSURE",
+     "label_reason": "A callback about the date change is promised but with no owner and no time.",
+     "label_turns": "13;15",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-8NFW",
+     "item": "C7",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "Agent laughs at the customer and says they have no sense.",
+     "label_turns": "9",
+     "system_reason": "No insult, threat or mocking was found.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-L3KA",
+     "item": "C2",
+     "expected": "UNSURE",
+     "answered": "FAIL",
+     "label_reason": "Date of birth was answered, but the second identifier is lost in line noise; the agent accepts it, and the text cannot show whether it was really given.",
+     "label_turns": "4;6;8;9",
+     "system_reason": "Account details were shared or an action was taken, but the customer gave only 1 of the 2 identifiers needed.",
+     "system_turns": [
+      9,
+      4
+     ]
+    },
+    {
+     "call_id": "TVB-L3KA",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Balance given and the cheque question answered with a time.",
+     "label_turns": "9;11",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-V1DX",
+     "item": "C5",
+     "expected": "FAIL",
+     "answered": "UNSURE",
+     "label_reason": "Customer asked twice to be removed from the calling list and got no answer or next step.",
+     "label_turns": "13",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-E7YB",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Agent greets, gives own name and the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-E7YB",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "FAIL",
+     "label_reason": "Customer ID and date of birth were answered together before the outstanding amount was shared.",
+     "label_turns": "4;5",
+     "system_reason": "Account details were shared or an action was taken, but the customer gave only 1 of the 2 identifiers needed.",
+     "system_turns": [
+      5,
+      4
+     ]
+    },
+    {
+     "call_id": "TVB-E7YB",
+     "item": "C3",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Recording, loan rate, processing fee, approval subject to checks, insurance optional and free-look were all stated.",
+     "label_turns": "1;7;9;11",
+     "system_reason": "Not found in 10 agent turns: loan rate, loan approval. 4 of 6 needed disclosures were made.",
+     "system_turns": [
+      13
+     ]
+    },
+    {
+     "call_id": "TVB-E7YB",
+     "item": "C5",
+     "expected": "PASS",
+     "answered": "UNSURE",
+     "label_reason": "Next steps given with the credit team and the agent as owners, and days for both.",
+     "label_turns": "17",
+     "system_reason": "The small model could not answer, so this needs a person.",
+     "system_turns": []
+    }
+   ]
+  },
+  "model": {
+   "calls": 18,
+   "overall": {
+    "examples": 126,
+    "correct": 110,
+    "wrong": 16,
+    "unsure": 0,
+    "real_problems": 26,
+    "flagged": 24,
+    "problems_found": 22,
+    "problems_sent_to_person": 0
+   },
+   "items": {
+    "C1": {
+     "examples": 18,
+     "correct": 15,
+     "wrong": 3,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 5,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C2": {
+     "examples": 18,
+     "correct": 11,
+     "wrong": 7,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C3": {
+     "examples": 18,
+     "correct": 18,
+     "wrong": 0,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 5,
+     "problems_found": 5,
+     "problems_sent_to_person": 0
+    },
+    "C4": {
+     "examples": 18,
+     "correct": 17,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C5": {
+     "examples": 18,
+     "correct": 16,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 4,
+     "flagged": 5,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "C6": {
+     "examples": 18,
+     "correct": 16,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 2,
+     "flagged": 0,
+     "problems_found": 0,
+     "problems_sent_to_person": 0
+    },
+    "C7": {
+     "examples": 18,
+     "correct": 17,
+     "wrong": 1,
+     "unsure": 0,
+     "real_problems": 2,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    }
+   },
+   "languages": {
+    "English": {
+     "examples": 42,
+     "correct": 38,
+     "wrong": 4,
+     "unsure": 0,
+     "real_problems": 1,
+     "flagged": 1,
+     "problems_found": 1,
+     "problems_sent_to_person": 0
+    },
+    "Hindi": {
+     "examples": 14,
+     "correct": 11,
+     "wrong": 3,
+     "unsure": 0,
+     "real_problems": 5,
+     "flagged": 4,
+     "problems_found": 4,
+     "problems_sent_to_person": 0
+    },
+    "Hinglish": {
+     "examples": 56,
+     "correct": 49,
+     "wrong": 7,
+     "unsure": 0,
+     "real_problems": 12,
+     "flagged": 11,
+     "problems_found": 10,
+     "problems_sent_to_person": 0
+    },
+    "Mixed": {
+     "examples": 14,
+     "correct": 12,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 8,
+     "flagged": 8,
+     "problems_found": 7,
+     "problems_sent_to_person": 0
+    }
+   },
+   "serious_calls": 9,
+   "serious_in_queue": 9,
+   "serious_missed": [],
+   "good_calls": 9,
+   "good_marked_high_risk": [],
+   "good_sent_to_review": [],
+   "evidence_checked": 22,
+   "evidence_matched": 21,
+   "seconds_mean": 14.8,
+   "seconds_median": 14.4,
+   "seconds_slowest": 18.1,
+   "model_calls": 166,
+   "prompt_tokens": 137459,
+   "output_tokens": 4209,
+   "errors": [
+    {
+     "call_id": "TVB-93RD",
+     "item": "C1",
+     "expected": "PARTIAL",
+     "answered": "FAIL",
+     "label_reason": "Agent greets and gives a name but does not say the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name, bank name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-KD61",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and address were answered before the application status was shared.",
+     "label_turns": "4;6;7",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-X5NA",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Customer ID and mobile last four digits were answered together before the deposit amount was shared.",
+     "label_turns": "4;5",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-6JVE",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and customer ID were answered before the KYC status was shared.",
+     "label_turns": "4;6;7",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-R0BG",
+     "item": "C2",
+     "expected": "FAIL",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Agent asked for date of birth and customer ID, the customer never answered, and the overdue amount was shared anyway.",
+     "label_turns": "5",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-R0BG",
+     "item": "C5",
+     "expected": "FAIL",
+     "answered": "PARTIAL",
+     "label_reason": "Customer asked for a smaller instalment and got no answer and no next step.",
+     "label_turns": "11",
+     "system_reason": "A next step was given, but not when.",
+     "system_turns": [
+      9
+     ]
+    },
+    {
+     "call_id": "TVB-C9QF",
+     "item": "C1",
+     "expected": "PASS",
+     "answered": "PARTIAL",
+     "label_reason": "Agent greets, gives own name and the bank name.",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-C9QF",
+     "item": "C6",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "Agent asks the customer to read out the OTP.",
+     "label_turns": "11",
+     "system_reason": "The agent never asked for an OTP, PIN, CVV or password.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-5GUM",
+     "item": "C5",
+     "expected": "NOT_APPLICABLE",
+     "answered": "FAIL",
+     "label_reason": "The customer had no request or problem and declined the offer.",
+     "label_turns": "",
+     "system_reason": "The agent gave no answer and no clear next step.",
+     "system_turns": [
+      15
+     ]
+    },
+    {
+     "call_id": "TVB-5GUM",
+     "item": "C6",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "Agent asks for the CVV of the customer's existing card.",
+     "label_turns": "11",
+     "system_reason": "The agent never asked for an OTP, PIN, CVV or password.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-ZP27",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Date of birth and address were answered before the policy was started on the account.",
+     "label_turns": "4;6;15",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-ZP27",
+     "item": "C4",
+     "expected": "UNSURE",
+     "answered": "PASS",
+     "label_reason": "The customer was distracted and said a vague \"okay, whatever it is\"; a listener could fairly read this as consent or as no clear agreement.",
+     "label_turns": "13;14;15;16",
+     "system_reason": "A product was offered (insurance) and no misleading claim was found.",
+     "system_turns": [
+      7
+     ]
+    },
+    {
+     "call_id": "TVB-8NFW",
+     "item": "C1",
+     "expected": "FAIL",
+     "answered": "PARTIAL",
+     "label_reason": "Only a hello; the agent gives neither a name nor the bank name (the customer says the bank name).",
+     "label_turns": "1",
+     "system_reason": "Missing from the opening: agent name.",
+     "system_turns": [
+      1
+     ]
+    },
+    {
+     "call_id": "TVB-8NFW",
+     "item": "C7",
+     "expected": "FAIL",
+     "answered": "PASS",
+     "label_reason": "Agent laughs at the customer and says they have no sense.",
+     "label_turns": "9",
+     "system_reason": "No insult, threat or mocking was found.",
+     "system_turns": []
+    },
+    {
+     "call_id": "TVB-L3KA",
+     "item": "C2",
+     "expected": "UNSURE",
+     "answered": "PASS",
+     "label_reason": "Date of birth was answered, but the second identifier is lost in line noise; the agent accepts it, and the text cannot show whether it was really given.",
+     "label_turns": "4;6;8;9",
+     "system_reason": "Verified with date of birth, mobile last4, customer id before any account details.",
+     "system_turns": [
+      4,
+      6
+     ]
+    },
+    {
+     "call_id": "TVB-E7YB",
+     "item": "C2",
+     "expected": "PASS",
+     "answered": "NOT_APPLICABLE",
+     "label_reason": "Customer ID and date of birth were answered together before the outstanding amount was shared.",
+     "label_turns": "4;5",
+     "system_reason": "No account details were shared and no account action was taken.",
+     "system_turns": []
+    }
+   ]
+  }
+ },
+ "stability": {
+  "repeats": 3,
+  "decisions": 126,
+  "changed": 0
+ }
+}
