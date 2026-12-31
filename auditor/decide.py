@@ -49,6 +49,8 @@ def verification(facts, call, config, item):
     verified_at = given[needed - 1] if len(given) >= needed else None
     shared_at = min(turn for _, turn in exposure.sure)
     if verified_at and verified_at < shared_at:
+        if not exposure.complete:  # an earlier disclosure may have been missed
+            return "UNSURE", CANNOT_TELL, [shared_at]
         return "PASS", f"Verified with {names(first_seen)} before any account details.", sorted(set(given[:needed]))
     if not identity.complete:
         return "UNSURE", CANNOT_TELL, [shared_at]

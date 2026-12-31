@@ -65,7 +65,7 @@ mis_selling:
 secrets:
   - label: secret_request
     all: ['\b(otp|pin|cvv|password|passcode|one time password)\b|ओटीपी|पिन|सीवीवी|पासवर्ड', '\b(tell|share|give|read|say|confirm|provide|send|what is|what''s|bata|batao|bataiye|bataiyega|bataye|boliye|bolo|dijiye|de do|padh|kya hai)\b|बता|बोल|दीजिए|दे दो|पढ़|भेज']
-    none: ['\b(never|not|don''t|do not|nahi|nahin|nai|mat|na bata\w*|kabhi)\b|मत|नहीं|कभी|\bन बता', '\bpin ?code\b|पिन ?कोड', '\b(set|change|reset|generate|enter|daal\w*)\b']
+    none: ['\b(never|not|don''t|do not|nahi|nahin|nai|mat|na bata\w*|kabhi)\b|मत|नहीं|कभी|(^|\s)न बता', '\bpin ?code\b|पिन ?कोड', '\b(set|change|reset|generate|enter|daal\w*)\b']
 
 conduct:
   - {label: insult, all: ['\b(idiot|stupid|fool|dumb|moron|bewakoof|bewkoof|gadha|gadhe|pagal|anpadh|nonsense)\b|बेवकूफ़?|गधे?|पागल|अनपढ़']}
