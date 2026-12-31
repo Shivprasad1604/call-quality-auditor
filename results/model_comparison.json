@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-31T15:34:09+00:00",
+ "hardware": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD, GPU: NVIDIA GeForce GTX 1650",
+ "calls": [
+  "TVB-B9T5",
+  "TVB-H2K6",
+  "TVB-N6J1",
+  "TVB-P5V7",
+  "TVB-T2A5"
+ ],
+ "config_version": "ea76f1433b1d",
+ "models": {
+  "qwen3:4b-instruct": {
+   "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+   "gpu_layers": "99",
+   "model": {
+    "overall": {
+     "examples": 35,
+     "correct": 32,
+     "wrong": 3,
+     "unsure": 0,
+     "real_problems": 9,
+     "flagged": 9,
+     "problems_found": 8,
+     "problems_sent_to_person": 0
+    },
+    "hinglish": {
+     "examples": 21,
+     "correct": 19,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 6,
+     "flagged": 7,
+     "problems_found": 6,
+     "problems_sent_to_person": 0
+    },
+    "seconds_median": 13.8,
+    "answers": 46,
+    "invalid_answers": 1
+   },
+   "both": {
+    "overall": {
+     "examples": 35,
+     "correct": 32,
+     "wrong": 3,
+     "unsure": 0,
+     "real_problems": 9,
+     "flagged": 9,
+     "problems_found": 8,
+     "problems_sent_to_person": 0
+    },
+    "hinglish": {
+     "examples": 21,
+     "correct": 19,
+     "wrong": 2,
+     "unsure": 0,
+     "real_problems": 6,
+     "flagged": 7,
+     "problems_found": 6,
+     "problems_sent_to_person": 0
+    },
+    "seconds_median": 14.4,
+    "answers": 57,
+    "invalid_answers": 1
+   }
+  },
+  "gemma3:4b-it-qat": {
+   "digest": "b0313423c9448adfab711aacbc9d0b885a390eb31f1145d7f8495d1e6f84f257",
+   "gpu_layers": "chosen by Ollama",
+   "model": {
+    "overall": {
+     "examples": 35,
+     "correct": 21,
+     "wrong": 12,
+     "unsure": 2,
+     "real_problems": 9,
+     "flagged": 19,
+     "problems_found": 7,
+     "problems_sent_to_person": 2
+    },
+    "hinglish": {
+     "examples": 21,
+     "correct": 10,
+     "wrong": 9,
+     "unsure": 2,
+     "real_problems": 6,
+     "flagged": 13,
+     "problems_found": 4,
+     "problems_sent_to_person": 2
+    },
+    "seconds_median": 123.1,
+    "answers": 53,
+    "invalid_answers": 10
+   },
+   "both": {
+    "overall": {
+     "examples": 35,
+     "correct": 31,
+     "wrong": 2,
+     "unsure": 2,
+     "real_problems": 9,
+     "flagged": 9,
+     "problems_found": 7,
+     "problems_sent_to_person": 2
+    },
+    "hinglish": {
+     "examples": 21,
+     "correct": 18,
+     "wrong": 1,
+     "unsure": 2,
+     "real_problems": 6,
+     "flagged": 5,
+     "problems_found": 4,
+     "problems_sent_to_person": 2
+    },
+    "seconds_median": 125.1,
+    "answers": 74,
+    "invalid_answers": 10
+   }
+  },
+  "llama3.2:3b": {
+   "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+   "gpu_layers": "99",
+   "model": {
+    "overall": {
+     "examples": 35,
+     "correct": 28,
+     "wrong": 7,
+     "unsure": 0,
+     "real_problems": 9,
+     "flagged": 8,
+     "problems_found": 5,
+     "problems_sent_to_person": 0
+    },
+    "hinglish": {
+     "examples": 21,
+     "correct": 17,
+     "wrong": 4,
+     "unsure": 0,
+     "real_problems": 6,
+     "flagged": 4,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "seconds_median": 11.6,
+    "answers": 47,
+    "invalid_answers": 2
+   },
+   "both": {
+    "overall": {
+     "examples": 35,
+     "correct": 26,
+     "wrong": 9,
+     "unsure": 0,
+     "real_problems": 9,
+     "flagged": 10,
+     "problems_found": 5,
+     "problems_sent_to_person": 0
+    },
+    "hinglish": {
+     "examples": 21,
+     "correct": 16,
+     "wrong": 5,
+     "unsure": 0,
+     "real_problems": 6,
+     "flagged": 5,
+     "problems_found": 3,
+     "problems_sent_to_person": 0
+    },
+    "seconds_median": 11.1,
+    "answers": 54,
+    "invalid_answers": 2
+   }
+  }
+ }
+}
