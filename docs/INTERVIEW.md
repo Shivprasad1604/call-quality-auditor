@@ -58,8 +58,8 @@ Read this with the code open. Goal: explain any file in a minute and change it l
 ## 20 likely questions
 
 1. **Why not one prompt: "score this call"?** Small models are weak at long multi-step judgement and arithmetic. You also could not see why it gave 72.
-2. **Why both patterns and a model?** Patterns are exact but miss new wording. The model understands new wording but makes mistakes. Where they disagree is where to look harder. The measured comparison of all three versions is in the README.
-3. **What does UNSURE mean?** The system could not decide, so a person must. It is never counted as correct.
+2. **Why both patterns and a model?** Patterns are exact but miss new wording. The model understands new wording but makes mistakes. Where they disagree is where to look harder. On the test calls this helped only a little: 112 of 126 right, against 110 for the model alone. It caught a CVV request the model missed, but it also lost one serious call the model alone had caught (TVB-M8ZT). I would say this openly and fix the follow-up question next.
+3. **What does UNSURE mean?** The system could not decide, so a person must. It counts as right only when the answer key also says UNSURE.
 4. **Can the model invent evidence?** No. It returns a line number. Code checks that the line exists and who said it, then copies the text.
 5. **What if the model returns broken JSON?** One retry that says what was wrong, then UNSURE.
 6. **Why does the score show a range?** UNSURE items could still pass or fail. One number would hide that.

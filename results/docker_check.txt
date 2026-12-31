@@ -1,0 +1,10 @@
+Docker check, 31 December 2026
+One new 7-line made-up call (the agent asks for an OTP), sent through the web page.
+Every run finished as High risk; the first run was opened and pointed at the OTP line.
+Laptop: Ryzen 5 3550H, GTX 1650 4 GB. Seconds from pressing the button to the finished page.
+
+docker compose up (processor only)       373   (model just downloaded)
+the same, after a restart                379
+the same, model already loaded           288
+with docker-compose.gpu.yml, first run   335   (one-time graphics warm-up)
+with docker-compose.gpu.yml, second run   70   (81% on the card, 19% on the processor)

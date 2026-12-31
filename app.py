@@ -120,7 +120,7 @@ def agents(request: Request):
 
 @app.get("/accuracy")
 def accuracy(request: Request):
-    return page(request, "accuracy", reports=accuracy_pages())
+    return page(request, "accuracy", reports=accuracy_pages(), names={i["id"]: i["name"] for i in Config().items})
 
 
 @app.get("/check")

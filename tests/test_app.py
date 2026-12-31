@@ -74,3 +74,8 @@ def test_empty_dashboard(site, tmp_path, monkeypatch):
     monkeypatch.setattr(storage, "LOCAL", tmp_path / "nothing")
     for path in ("/", "/problems", "/agents"):
         assert site.get(path).status_code == 200
+
+
+def test_accuracy_page_uses_check_names_not_codes(site):
+    text = site.get("/accuracy").text
+    assert "<td>Verification</td>" in text and "<td>C2</td>" not in text

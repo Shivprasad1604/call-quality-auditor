@@ -20,3 +20,6 @@
 | 16 | JSON files, no database | SQLite, PostgreSQL | 30 calls. Easy to open and explain |
 | 17 | HTML forms and page refresh, no JavaScript | React | Only what I can explain. A browser rule also blocks all scripts |
 | 18 | Uploads never use saved model answers | Use the cache | A live check must be live |
+| 19 | qwen3 4B Instruct | gemma3 4B, llama3.2 3B | On 5 dev calls (35 decisions) with both sources: qwen3 32 right, gemma3 31, llama3.2 26. gemma3 was also about nine times slower on this laptop. See `results/model_comparison.json` |
+| 20 | A model "no" cannot dismiss exact wording on critical items; the line becomes doubtful | Let the model overrule the pattern | A small model can talk itself out of an OTP request that is there in plain words |
+| 21 | Code picks the coaching topic, the model only words it | Let the model choose | It picked minor topics. A note with a number in it, or without the topic name, is replaced by a template |

@@ -11,18 +11,18 @@
   <p class="meta">{{ p.main.calls }} calls, {{ o.examples }} decisions, run on {{ p.data.date[:10] }} with {{ p.data.model }}.
     {{ p.data.labels_reviewed_by_human }} of {{ p.data.labels_total }} expected answers have been checked by a person{% if p.data.labels_reviewed_by_human < p.data.labels_total %}; the rest are AI proposals{% endif %}.</p>
   <ul class="facts">
-    <li><strong>{{ p.ratio(o.correct, o.examples) }}</strong> decisions were right, {{ o.wrong }} were wrong and {{ o.unsure }} were sent to a person.</li>
+    <li><strong>{{ p.ratio(o.correct, o.examples) }}</strong> decisions were right, {{ o.wrong }} were wrong, and {{ o.unsure }} had a clear answer but were left unsure for a person to check.</li>
     <li><strong>{{ p.ratio(p.main.serious_in_queue, p.main.serious_calls) }}</strong> calls with a serious problem reached the review list.
       {% if p.main.serious_missed %}Missed: {{ p.main.serious_missed | join(", ") }}.{% endif %}</li>
     <li><strong>{{ p.ratio(p.main.good_marked_high_risk | length, p.main.good_calls) }}</strong> good calls were wrongly marked high risk,
-      and {{ p.main.good_sent_to_review | length }} more were sent for review.</li>
+      {{ p.main.good_sent_to_review | length }} sent for review.</li>
     <li><strong>{{ p.ratio(p.main.evidence_matched, p.main.evidence_checked) }}</strong> found problems pointed at an expected line.</li>
     <li>Time per call: {% if p.data.used_cache %}not measured in this run, because it reused saved model answers{% else %}{{ p.main.seconds_median }} seconds typical, {{ p.main.seconds_slowest }} slowest, on {{ p.data.hardware }}{% endif %}.</li>
     <li>Repeat check: {{ p.stability }}.</li>
   </ul>
   <div class="scroll"><table>
-    <tr><th>Check</th><th>Right</th><th>Wrong</th><th>Sent to a person</th><th>Real problems found</th><th>Flags that were right</th></tr>
-    {% for id, s in p.main["items"].items() %}<tr><td>{{ id }}</td><td>{{ p.ratio(s.correct, s.examples) }}</td><td>{{ s.wrong }}</td><td>{{ s.unsure }}</td>
+    <tr><th>Check</th><th>Right</th><th>Wrong</th><th>Left unsure</th><th>Real problems found</th><th>Flags that were right</th></tr>
+    {% for id, s in p.main["items"].items() %}<tr><td>{{ names.get(id, id) }}</td><td>{{ p.ratio(s.correct, s.examples) }}</td><td>{{ s.wrong }}</td><td>{{ s.unsure }}</td>
       <td>{{ p.ratio(s.problems_found, s.real_problems) }}</td><td>{{ p.ratio(s.problems_found, s.flagged) }}</td></tr>{% endfor %}
     {% for language, s in p.main.languages.items() %}<tr><td>{{ language }} calls</td><td>{{ p.ratio(s.correct, s.examples) }}</td><td>{{ s.wrong }}</td><td>{{ s.unsure }}</td>
       <td>{{ p.ratio(s.problems_found, s.real_problems) }}</td><td>{{ p.ratio(s.problems_found, s.flagged) }}</td></tr>{% endfor %}
@@ -30,13 +30,13 @@
   {% if p.modes | length > 1 %}
   <h3>Does each part earn its place?</h3>
   <div class="scroll"><table>
-    <tr><th>Version</th><th>Right</th><th>Wrong</th><th>Sent to a person</th><th>Real problems found</th><th>Good calls marked high risk</th></tr>
+    <tr><th>Version</th><th>Right</th><th>Wrong</th><th>Left unsure</th><th>Real problems found</th><th>Good calls marked high risk</th></tr>
     {% for label, s, m in p.modes %}<tr><td>{{ label }}</td><td>{{ p.ratio(s.correct, s.examples) }}</td><td>{{ s.wrong }}</td><td>{{ s.unsure }}</td>
       <td>{{ p.ratio(s.problems_found, s.real_problems) }}</td><td>{{ p.ratio(m.good_marked_high_risk | length, m.good_calls) }}</td></tr>{% endfor %}
   </table></div>{% endif %}
   <details><summary>See all {{ p.main.errors | length }} differences</summary>
     <div class="scroll"><table><tr><th>Call</th><th>Check</th><th>Expected</th><th>System said</th><th>Why it was expected</th><th>System's reason</th></tr>
-    {% for e in p.main.errors %}<tr><td>{{ e.call_id }}</td><td>{{ e.item }}</td><td>{{ e.expected }}</td><td>{{ e.answered }}</td><td>{{ e.label_reason }}</td><td>{{ e.system_reason }}</td></tr>{% endfor %}</table></div>
+    {% for e in p.main.errors %}<tr><td>{{ e.call_id }}</td><td>{{ names.get(e.item, e.item) }}</td><td>{{ e.expected }}</td><td>{{ e.answered }}</td><td>{{ e.label_reason }}</td><td>{{ e.system_reason }}</td></tr>{% endfor %}</table></div>
   </details>
 </section>
 {% else %}<p class="empty">Accuracy has not been measured yet.</p>{% endfor %}
