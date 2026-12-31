@@ -3,6 +3,7 @@ import json
 import pytest
 
 from auditor import questions
+from auditor.config import Config
 from auditor.model_client import ModelClient, ModelError, estimate_tokens
 from auditor.pipeline import audit_call
 from auditor.privacy import mask_call
@@ -75,7 +76,7 @@ def test_long_call_is_split_without_losing_turns(config, fake_audit):
     assert len(groups) > 1 and {t.turn for g in groups for t in g} == set(range(1, 301))
     limit = config.settings["model"]["num_ctx"] - config.settings["model"]["num_predict"]
     assert all(estimate_tokens(questions.show(g)) < limit for g in groups)
-    assert len(fake_audit(call).items) == 7
+    assert len(fake_audit(call).items) == len(Config().items)
 
 
 @pytest.mark.parametrize("lines", [
@@ -86,7 +87,7 @@ def test_long_call_is_split_without_losing_turns(config, fake_audit):
 def test_strange_calls_never_crash(lines, config, fake_audit):
     for model_off in (True, False):
         result = audit_call(make_call(lines), config, None) if model_off else fake_audit(make_call(lines))
-        assert len(result.items) == 7
+        assert len(result.items) == len(Config().items)
         assert not any(i.status == "FAIL" for i in result.items if i.item_id in ("C4", "C6", "C7"))
 
 

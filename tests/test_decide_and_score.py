@@ -119,9 +119,9 @@ def test_yaml_new_disclosure(tmp_path, fake_audit, good_lines):
 
 def test_yaml_new_yes_no_item(tmp_path, fake_audit, good_lines):
     cfg = edited_config(tmp_path, "checklist.yaml", lambda d: d["items"].append(
-        {"id": "C8", "name": "Closing", "rule": "yes_no", "question": "Does the agent say thank you?",
+        {"id": "C99", "name": "Closing", "rule": "yes_no", "question": "Does the agent say thank you?",
          "speaker": "agent", "weight": 5, "critical": False}))
-    assert status(fake_audit(make_call(good_lines), cfg=cfg), "C8") == "PASS"
+    assert status(fake_audit(make_call(good_lines), cfg=cfg), "C99") == "PASS"
 
 
 def test_common_problems_counts(config, fake_audit, good_lines):
