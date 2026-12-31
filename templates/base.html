@@ -1,0 +1,27 @@
+{# Shared page layout: menu, notices and heading. Every other page fills the "content" block. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block head %}{% endblock %}
+  <title>{% block title %}{% endblock %} | Call Quality Auditor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Call Quality Auditor</a>
+    <nav>
+      {% for link, key, label in [("/", "home", "Where to look"), ("/problems", "problems", "Common problems"),
+                                  ("/agents", "agents", "Agents"), ("/check", "check", "Check a new call"),
+                                  ("/accuracy", "accuracy", "How accurate is it")] %}
+      <a href="{{ link }}" {% if active == key %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Tarangvan Bank and every call here are invented. The system advises. A person decides.</footer>
+</body>
+</html>

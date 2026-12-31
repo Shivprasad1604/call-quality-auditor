@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Where to look{% endblock %}
+{% block content %}
+<h1>Where to look</h1>
+{% if total %}
+<p class="lead"><strong>{{ total }}</strong> calls checked. <strong>{{ high }}</strong> are high risk and
+  <strong>{{ review }}</strong> need a review. Start at the top.</p>
+<p class="notice">
+  {% if public %}Viewing saved results from {{ newest }}, {{ models }}. Run the project with Docker to check a new call.
+  {% else %}Saved results up to {{ newest }}, {{ models }}.{% endif %}
+</p>
+
+<form class="filters" method="get" action="/">
+  <label>Risk
+    <select name="risk"><option value="">Any</option>
+      {% for name in ["High risk", "Needs review", "Low risk"] %}<option {% if chosen.risk == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select></label>
+  <label>Problem with
+    <select name="item"><option value="">Anything</option>
+      {% for i in items %}<option value="{{ i.id }}" {% if chosen.item == i.id %}selected{% endif %}>{{ i.name }}</option>{% endfor %}
+    </select></label>
+  <label>Agent
+    <select name="agent"><option value="">Everyone</option>
+      {% for name in agents %}<option {% if chosen.agent == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select></label>
+  <label>Language
+    <select name="language"><option value="">Any</option>
+      {% for name in languages %}<option {% if chosen.language == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select></label>
+  <button>Show calls</button>
+  <a href="/">Clear</a>
+</form>
+
+{% if rows %}
+<ol class="queue">
+  {% for name, r in rows %}
+  {# The first item that explains the risk also gives us the line to read. #}
+  {% set reason = r["items"] | selectattr("name", "equalto", r.main_reason.split(":")[0]) | first %}
+  <li class="{{ r.risk | lower | replace(' ', '-') }}">
+    <div class="verdict">
+      <span class="risk">{{ r.risk }}</span>
+      <span class="score">{% if r.score is none %}Not scored{% else %}{{ "%g" | format(r.score) }}{% endif %}</span>
+      {% if r.score is not none and r.score_low != r.score_high %}
+      <span class="range">could be {{ "%g" | format(r.score_low) }} to {{ "%g" | format(r.score_high) }}</span>{% endif %}
+    </div>
+    <div>
+      <a class="call-link" href="/calls/{{ name }}">{{ r.call.call_id }}</a>
+      <span class="meta">Agent {{ r.call.agent_id or "not given" }}, {{ r.call.language }}</span>
+      <p>{{ r.main_reason }}</p>
+      {% if reason and reason.evidence and r.risk != "Low risk" %}
+      <blockquote><a href="/calls/{{ name }}#line-{{ reason.evidence[0].turn }}">Line {{ reason.evidence[0].turn }}</a>
+        {{ reason.evidence[0].text }}</blockquote>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}<p class="empty">No calls match these filters. <a href="/">Show all calls</a></p>{% endif %}
+{% else %}
+<p class="empty">No calls have been checked yet. <a href="/check">Check a new call</a> to begin.</p>
+{% endif %}
+{% endblock %}

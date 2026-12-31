@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Agents{% endblock %}
+{% block content %}
+<h1>Agents</h1>
+<p class="lead">What to talk about in the next coaching session. The counts come from code.</p>
+{% for a in rows %}
+<section class="agent">
+  <h2>Agent {{ a.agent }}</h2>
+  <p class="meta">{{ a.calls }} calls checked, {{ a.high_risk }} high risk</p>
+  <p>{{ a.text }}</p>
+  {% if a.by_model %}<p class="meta">Wording by the small model. Numbers checked by code.</p>{% endif %}
+  {% if a.enough %}{% for p in a.problems %}
+  <h3>{{ p.name }}: {{ p.count }} of {{ p.applies }} calls</h3>
+  <ul>{% for name, r, i in p.examples %}<li><a href="/calls/{{ name }}#item-{{ i.item_id }}">{{ r.call.call_id }}</a>
+      {% if i.evidence %}line {{ i.evidence[0].turn }}: {{ i.evidence[0].text }}{% endif %}</li>{% endfor %}</ul>
+  {% endfor %}{% endif %}
+</section>
+{% else %}<p class="empty">No agents to show yet. Checked calls need an agent ID.</p>{% endfor %}
+{% endblock %}

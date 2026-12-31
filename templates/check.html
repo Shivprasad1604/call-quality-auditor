@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Check a new call{% endblock %}
+{% block content %}
+<h1>Check a new call</h1>
+{% if public %}
+<p class="notice">This public page is for viewing only, because it does not run the small model. To check a new call,
+  run the project on a computer with <code>docker compose up</code>.</p>
+{% else %}
+{% if error %}<p class="problem">{{ error }}</p>{% endif %}
+<form class="check" method="post" action="/check" enctype="multipart/form-data">
+  {% if names %}
+  <input type="hidden" name="filename" value="{{ filename }}">
+  <label>Who is the agent? <select name="agent_name">{% for n in names %}<option>{{ n }}</option>{% endfor %}</select></label>
+  <label>Who is the customer? <select name="customer_name"><option value="">No customer in this call</option>{% for n in names %}<option {% if loop.index == 2 %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+  {% else %}
+  <label>Upload a transcript (JSON, CSV or TXT, up to 1 MB) <input type="file" name="file" accept=".json,.csv,.txt"></label>
+  {% endif %}
+  <label>{{ "The transcript" if names else "Or paste it here" }}
+    <textarea name="text" rows="14" placeholder="Agent: Good morning ...&#10;Customer: Hello ...">{{ text }}</textarea></label>
+  <button>Check this call</button>
+</form>
+<p class="meta">The check runs live on this computer and can take a minute or more.</p>
+{% endif %}
+{% endblock %}

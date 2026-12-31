@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Checking{% endblock %}
+{% block head %}{% if not job.finished %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
+{% block content %}
+<h1>{{ "Check finished" if job.finished else "Checking now" }}</h1>
+<p class="lead">{{ job.done | length }} of {{ job.total }} calls done.
+  {% if not job.finished %}This page updates itself every 3 seconds.{% endif %}</p>
+{% for error in job.errors %}<p class="problem">{{ error }}</p>{% endfor %}
+<ul>{% for name, call_id, risk in job.done %}<li><a href="/calls/{{ name }}">{{ call_id }}</a>: {{ risk }}</li>{% endfor %}</ul>
+{% if job.finished %}<p><a href="/check">Check another call</a></p>{% endif %}
+{% endblock %}
