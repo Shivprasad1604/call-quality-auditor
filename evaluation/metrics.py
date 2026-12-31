@@ -59,6 +59,7 @@ def compare(results, labels):
         "good_marked_high_risk": sorted(r.call.call_id for r in good if r.risk == "High risk"),
         "good_sent_to_review": sorted(r.call.call_id for r in good if r.risk == "Needs review"),
         "evidence_checked": len(evidence), "evidence_matched": matched,
+        "seconds_mean": round(statistics.mean(seconds), 1),
         "seconds_median": round(statistics.median(seconds), 1), "seconds_slowest": round(max(seconds), 1),
         "model_calls": sum(r.model_calls for r in results),
         "prompt_tokens": sum(r.prompt_tokens for r in results),
