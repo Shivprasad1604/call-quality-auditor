@@ -1,0 +1,22 @@
+# Decisions
+
+| # | Decision | Alternatives | Reason |
+|---|---|---|---|
+| 1 | The small model reads, the code decides | One prompt that scores the whole call | Small models are weak at multi-step judgement and arithmetic, and nobody can check a bare "72" |
+| 2 | The model returns line numbers, never quotes | Let it quote | It could invent a quote. Code copies the text, so the evidence is always real |
+| 3 | Patterns and model both look; a focused question settles disagreement | Trust one of them | Patterns miss new wording, the model makes mistakes. Disagreement shows where to look harder |
+| 4 | Doubtful lines are tried both ways; if the answer changes, it is UNSURE | A confidence percentage | A model's own confidence is not a real probability |
+| 5 | Show a score range when items are UNSURE | One number | One number would hide what we do not know |
+| 6 | Any critical failure is High risk, whatever the score | Rank by score only | Asking for an OTP is serious even in a call that scores 90 |
+| 7 | A critical item that is PARTIAL is at least "Needs review" | Treat it as low risk | A missed serious problem costs Priya more than one extra review |
+| 8 | C3 is PARTIAL from half of the needed disclosures, FAIL below half | FAIL for any missing one | Separates "forgot one" from "skipped most". It is one number in `policy.yaml` |
+| 9 | A false sales claim is a FAIL even if corrected later | PASS with a note | The customer heard it. The reviewer can weigh the correction |
+| 10 | Bank renamed from Suryoday Nagar Bank to Tarangvan Bank | Keep the name | A web search on 31 Dec 2026 found a real, listed Suryoday Small Finance Bank and no Tarangvan Bank |
+| 11 | `evaluate` runs as a separate program | Import it from the CLI | The auditor package must never touch the labels |
+| 12 | The lock covers the test calls and answers, but not the `reviewed_by_human` column | Lock the whole file | A person can confirm a label later without breaking the lock; changing an answer still breaks it |
+| 13 | Added `rescore`, which applies new weights without the model | Rerun every call | The cache is tied to the config, so a weight change would otherwise cost a full model run |
+| 14 | The transcript goes first in every prompt, the question last | Question first | Ollama can reuse its work on the shared beginning, which makes later questions faster |
+| 15 | Ollama called with Python's standard library | The `ollama` package | One less dependency, and the request is visible |
+| 16 | JSON files, no database | SQLite, PostgreSQL | 30 calls. Easy to open and explain |
+| 17 | HTML forms and page refresh, no JavaScript | React | Only what I can explain. A browser rule also blocks all scripts |
+| 18 | Uploads never use saved model answers | Use the cache | A live check must be live |
