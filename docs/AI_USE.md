@@ -4,7 +4,7 @@
 
 | Part | What AI did | What I did |
 |---|---|---|
-| Specification | - | Wrote `PROMPT.md`: the problem, rules, architecture, policy and checks |
+| Specification | Followed it | Supplied `PROMPT.md`: the problem, rules, architecture, policy and checks |
 | Code, tests, dashboard | Wrote the code from the specification | Set the rules it had to follow |
 | 12 dev calls and labels | Wrote the calls and proposed the labels | Review status is in the `reviewed_by_human` column |
 | 18 test calls and labels | Written by a separate, isolated AI session that was told not to open the code, prompts or dev calls | Review status is in the `reviewed_by_human` column |
