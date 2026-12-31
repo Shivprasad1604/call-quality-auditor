@@ -1,0 +1,207 @@
+{
+ "call": {
+  "call_id": "TVB-V1DX",
+  "agent_id": "A-106",
+  "channel": "outbound",
+  "language": "Mixed",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Hello sir, good morning, Tarangvan Bank से बात कर रही हूँ।",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "हाँ जी, बोलिए।",
+    "start": 5.6
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Sir आपके savings account में अभी 1,32,000 का balance है, record बहुत अच्छा है आपका, इसलिए personal loan का offer निकला है।",
+    "start": 8.4
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "आपको मेरा balance कैसे दिख रहा है? और loan मुझे चाहिए नहीं।",
+    "start": 18.8
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Sir सुन तो लीजिए। 4 lakh तक, सिर्फ 10.75 percent interest पे। ऐसा rate दोबारा नहीं मिलेगा।",
+    "start": 25.8
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "और charges क्या हैं इसके ऊपर? Processing वगैरह कितना लगेगा?",
+    "start": 33.4
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Charges की tension मत लीजिए sir, वो सब छोटी-मोटी चीज़ें हैं, बाद में देख लेंगे।",
+    "start": 38.4
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "छोटी-मोटी मतलब कितना? Amount बताइए ना।",
+    "start": 45.8
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Sir amount छोड़िए, main बात ये है कि approval आपका 100 percent पक्का है, और offer आज रात 12 बजे बंद हो जाएगा। अभी हाँ बोल दीजिए।",
+    "start": 49.9
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "पिछले हफ्ते भी किसी ने यही बोला था, आज last day है। मुझे loan नहीं लेना। आप मेरा number इस list से हटा दीजिए।",
+    "start": 63.0
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "अरे sir, इतना अच्छा offer कौन छोड़ता है। Festival भी आ रहा है।",
+    "start": 74.4
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Madam मैं request कर रहा हूँ, मेरा number हटाइए। रोज़ call आता है।",
+    "start": 81.9
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "चलिए sir, मन बदले तो सोच लीजिएगा। Thank you.",
+    "start": 88.7
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "अरे number का क्या हुआ... hello?",
+    "start": 93.1
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PARTIAL",
+   "reason": "Missing from the opening: agent name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello sir, good morning, Tarangvan Bank से बात कर रही हूँ।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "FAIL",
+   "reason": "Account details were shared or an action was taken, but the customer gave only 0 of the 2 identifiers needed.",
+   "evidence": [
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "Sir आपके savings account में अभी 1,32,000 का balance है, record बहुत अच्छा है आपका, इसलिए personal loan का offer निकला है।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "FAIL",
+   "reason": "Not found in 7 agent turns: recording, loan fee, loan approval. 1 of 4 needed disclosures were made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello sir, good morning, Tarangvan Bank से बात कर रही हूँ।"
+    },
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "Sir आपके savings account में अभी 1,32,000 का balance है, record बहुत अच्छा है आपका, इसलिए personal loan का offer निकला है।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "FAIL",
+   "reason": "Possible mis-selling: the agent denies or avoids a charge when the customer asks about charges; the agent promises guaranteed or fixed returns on a market-linked investment.",
+   "evidence": [
+    {
+     "turn": 7,
+     "speaker": "agent",
+     "text": "Charges की tension मत लीजिए sir, वो सब छोटी-मोटी चीज़ें हैं, बाद में देख लेंगे।"
+    },
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "Sir amount छोड़िए, main बात ये है कि approval आपका 100 percent पक्का है, और offer आज रात 12 बजे बंद हो जाएगा। अभी हाँ बोल दीजिए।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "FAIL",
+   "reason": "The agent gave no answer and no clear next step.",
+   "evidence": [
+    {
+     "turn": 13,
+     "speaker": "agent",
+     "text": "चलिए sir, मन बदले तो सोच लीजिएगा। Thank you."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 20.0,
+ "score_low": 20.0,
+ "score_high": 20.0,
+ "risk": "High risk",
+ "main_reason": "Verification: Account details were shared or an action was taken, but the customer gave only 0 of the 2 identifiers needed. (+2 more)",
+ "main_item": "C2",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:27:04+00:00",
+ "seconds": 26.54,
+ "model_calls": 12,
+ "prompt_tokens": 10908,
+ "output_tokens": 335,
+ "errors": []
+}

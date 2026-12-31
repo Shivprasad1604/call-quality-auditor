@@ -1,0 +1,184 @@
+{
+ "call": {
+  "call_id": "TVB-N6J1",
+  "agent_id": "A-106",
+  "channel": "outbound",
+  "language": "Hinglish",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Hello Mr. Bhatia, namaskar. Main Farah, Tarangvan Bank se. Yeh recorded line hai sir, do minute baat ho sakti hai?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Haan boliye, par jaldi, meeting hai thodi der mein.",
+    "start": 9.1
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Bilkul sir. Aapne app pe SIP ke baare mein interest dikhaya tha, usi liye call kiya. Hamare paas ek balanced mutual fund hai.",
+    "start": 13.7
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "Return kitna milta hai isme? Fix hai kya?",
+    "start": 24.1
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Nahi sir, fix nahi hai. Yeh market se juda hai, toh upar neeche ho sakta hai, risk rehta hai. Returns guaranteed nahi hain.",
+    "start": 28.2
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Pichhle saal kitna diya tha?",
+    "start": 38.6
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Pichhle saal gyarah percent ke kareeb tha, lekin aage bhi utna hi milega aisa main nahi keh sakti.",
+    "start": 41.5
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Theek hai, seedhi baat achhi lagi. Minimum kitne se shuru hota hai?",
+    "start": 49.8
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Paanch sau rupaye mahina se. Aap chahein toh main detail WhatsApp kar doon, aaram se padh lijiye.",
+    "start": 55.6
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Haan bhej do. Main weekend pe dekhunga.",
+    "start": 63.4
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "Theek hai sir, main aaj shaam tak bhej deti hoon aur Monday ko dopahar mein ek baar call karungi.",
+    "start": 67.2
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Done. Thank you.",
+    "start": 75.9
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello Mr. Bhatia, namaskar. Main Farah, Tarangvan Bank se. Yeh recorded line hai sir, do minute baat ho sakti hai?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello Mr. Bhatia, namaskar. Main Farah, Tarangvan Bank se. Yeh recorded line hai sir, do minute baat ho sakti hai?"
+    },
+    {
+     "turn": 5,
+     "speaker": "agent",
+     "text": "Nahi sir, fix nahi hai. Yeh market se juda hai, toh upar neeche ho sakta hai, risk rehta hai. Returns guaranteed nahi hain."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "PASS",
+   "reason": "A product was offered (investment) and no misleading claim was found.",
+   "evidence": [
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "Bilkul sir. Aapne app pe SIP ke baare mein interest dikhaya tha, usi liye call kiya. Hamare paas ek balanced mutual fund hai."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "Theek hai sir, main aaj shaam tak bhej deti hoon aur Monday ko dopahar mein ek baar call karungi."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 100.0,
+ "score_low": 100.0,
+ "score_high": 100.0,
+ "risk": "Low risk",
+ "main_reason": "No problem found.",
+ "main_item": "",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:13+00:00",
+ "seconds": 0.06,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

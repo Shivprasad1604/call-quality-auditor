@@ -1,0 +1,206 @@
+{
+ "call": {
+  "call_id": "TVB-G7S2",
+  "agent_id": "A-104",
+  "channel": "outbound",
+  "language": "English",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Hello, Pooja from Tarangvan Bank. Call's recorded. You applied for a home renovation loan on our site, correct?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Yeah, last night actually. That was quick.",
+    "start": 8.3
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Okay. Amount five lakh, four years. Rate is 12.75 percent a year, reducing balance.",
+    "start": 12.0
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "That's higher than what the website says.",
+    "start": 18.7
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Website says \"starting from\". Yours is 12.75. Processing fee is 1.5 percent, that's 7,500 plus tax. Not refundable.",
+    "start": 22.4
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Not refundable even if you reject me?",
+    "start": 30.7
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "If we reject you, we don't charge it. You pay only on disbursal.",
+    "start": 34.4
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Okay, that's fair. So am I approved?",
+    "start": 40.6
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "No. Not until the credit check and income documents clear. I can't promise anything.",
+    "start": 44.3
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Fine. What do you need?",
+    "start": 51.0
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "Three salary slips, six months' bank statement, PAN. Upload on the link I'm sending now. My team replies in two working days.",
+    "start": 53.8
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "You don't waste words, do you.",
+    "start": 63.8
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "No. Anything else?",
+    "start": 67.1
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "No, that's all.",
+    "start": 69.2
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, Pooja from Tarangvan Bank. Call's recorded. You applied for a home renovation loan on our site, correct?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, Pooja from Tarangvan Bank. Call's recorded. You applied for a home renovation loan on our site, correct?"
+    },
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "Okay. Amount five lakh, four years. Rate is 12.75 percent a year, reducing balance."
+    },
+    {
+     "turn": 5,
+     "speaker": "agent",
+     "text": "Website says \"starting from\". Yours is 12.75. Processing fee is 1.5 percent, that's 7,500 plus tax. Not refundable."
+    },
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "No. Not until the credit check and income documents clear. I can't promise anything."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "PASS",
+   "reason": "A product was offered (loan) and no misleading claim was found.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, Pooja from Tarangvan Bank. Call's recorded. You applied for a home renovation loan on our site, correct?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "Three salary slips, six months' bank statement, PAN. Upload on the link I'm sending now. My team replies in two working days."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 100.0,
+ "score_low": 100.0,
+ "score_high": 100.0,
+ "risk": "Low risk",
+ "main_reason": "No problem found.",
+ "main_item": "",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:13+00:00",
+ "seconds": 0.08,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

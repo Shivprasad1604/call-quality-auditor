@@ -8,7 +8,7 @@
   <h2>Agent {{ a.agent }}</h2>
   <p class="meta">{{ a.calls }} calls checked, {{ a.high_risk }} high risk</p>
   <p>{{ a.text }}</p>
-  {% if a.by_model %}<p class="meta">Wording by the small model. Numbers checked by code.</p>{% endif %}
+  {% if a.by_model %}<p class="meta">Wording by the small model. Code chose the topic and counted the calls.</p>{% endif %}
   {% if a.enough %}{% for p in a.problems %}
   <h3>{{ p.name }}: {{ p.count }} of {{ p.applies }} calls</h3>
   <ul>{% for name, r, i in p.examples %}<li><a href="/calls/{{ name }}#item-{{ i.item_id }}">{{ r.call.call_id }}</a>

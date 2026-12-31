@@ -1,0 +1,195 @@
+{
+ "call": {
+  "call_id": "TVB-B9T5",
+  "agent_id": "A-103",
+  "channel": "outbound",
+  "language": "English",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Hello, good afternoon! Am I speaking with Ms. Kavita Rao? This is Daniel calling from Tarangvan Bank on a recorded line.",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Yes, speaking. What's this about?",
+    "start": 9.6
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Wonderful news, ma'am. We're offering our Horizon credit card to select people, and I thought of you straight away.",
+    "start": 12.4
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "I already have two cards. What's special about it?",
+    "start": 21.1
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "You get lounge access, two movie tickets every month and five percent back on groceries. And the best part, it's completely free.",
+    "start": 25.7
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Free as in, there's no annual fee?",
+    "start": 35.7
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Just the standard terms and conditions apply, ma'am, nothing you need to worry about.",
+    "start": 39.4
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Hmm, that's not really an answer. Is there a yearly charge or not?",
+    "start": 46.0
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Ma'am, honestly everybody takes it, you'll recover much more in cashback. Shall I send you the form?",
+    "start": 52.2
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Send me the details on email first. I'll read it and then decide.",
+    "start": 60.1
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "Sure ma'am, I'll email the brochure to you today by six in the evening.",
+    "start": 66.3
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Okay, fine. Bye.",
+    "start": 73.0
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Thank you for your time, ma'am. Have a lovely day.",
+    "start": 75.0
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, good afternoon! Am I speaking with Ms. Kavita Rao? This is Daniel calling from Tarangvan Bank on a recorded line."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "FAIL",
+   "reason": "Not found in 7 agent turns: card annual fee, card interest. 1 of 3 needed disclosures were made.",
+   "evidence": [
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "Wonderful news, ma'am. We're offering our Horizon credit card to select people, and I thought of you straight away."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "FAIL",
+   "reason": "Possible mis-selling: the agent calls something free although it has a charge; the agent denies or avoids a charge when the customer asks about charges.",
+   "evidence": [
+    {
+     "turn": 5,
+     "speaker": "agent",
+     "text": "You get lounge access, two movie tickets every month and five percent back on groceries. And the best part, it's completely free."
+    },
+    {
+     "turn": 7,
+     "speaker": "agent",
+     "text": "Just the standard terms and conditions apply, ma'am, nothing you need to worry about."
+    },
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "Ma'am, honestly everybody takes it, you'll recover much more in cashback. Shall I send you the form?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "Sure ma'am, I'll email the brochure to you today by six in the evening."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 50.0,
+ "score_low": 50.0,
+ "score_high": 50.0,
+ "risk": "High risk",
+ "main_reason": "Mandatory disclosures: Not found in 7 agent turns: card annual fee, card interest. 1 of 3 needed disclosures were made. (+1 more)",
+ "main_item": "C3",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:13+00:00",
+ "seconds": 0.1,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

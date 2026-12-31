@@ -1,0 +1,179 @@
+{
+ "call": {
+  "call_id": "TVB-4TLS",
+  "agent_id": "A-102",
+  "channel": "inbound",
+  "language": "English",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Good morning, Tarangvan Bank, Sandeep speaking. Calls are recorded, just so you know. What can I do for you?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Hi, just a quick thing. Is your Lakeview Road branch open this Saturday?",
+    "start": 9.8
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "It depends on which Saturday. This one is the second Saturday, so all branches are closed. Next Saturday, the 16th, it is open from 10 to 4.",
+    "start": 16.4
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "Ah, okay. And I wanted to ask about a locker. Do you have them at that branch?",
+    "start": 29.4
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Yes, Lakeview Road has lockers. The small one is 2,000 a year plus GST. But I'd suggest you ask at the branch, because sometimes there is a waiting list.",
+    "start": 37.9
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "What do I need to carry?",
+    "start": 51.2
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "PAN, one address proof, two passport photos. Both people should come if it is going to be a joint locker.",
+    "start": 54.5
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "My wife and me, yes. Is there any less crowded time?",
+    "start": 64.5
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "After 2:30 it's normally quieter. Mondays are the worst, avoid Monday.",
+    "start": 71.1
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Haha okay, noted. Should I give you my account number or something?",
+    "start": 76.4
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "Not needed sir, these are general details. The branch will check everything when you go.",
+    "start": 82.3
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Great, that's all then. Thanks a lot.",
+    "start": 89.8
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Welcome sir, bye.",
+    "start": 94.0
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good morning, Tarangvan Bank, Sandeep speaking. Calls are recorded, just so you know. What can I do for you?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good morning, Tarangvan Bank, Sandeep speaking. Calls are recorded, just so you know. What can I do for you?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "The customer's request was handled during the call.",
+   "evidence": [
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "Not needed sir, these are general details. The branch will check everything when you go."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 100.0,
+ "score_low": 100.0,
+ "score_high": 100.0,
+ "risk": "Low risk",
+ "main_reason": "No problem found.",
+ "main_item": "",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:21:35+00:00",
+ "seconds": 16.75,
+ "model_calls": 11,
+ "prompt_tokens": 5871,
+ "output_tokens": 226,
+ "errors": []
+}

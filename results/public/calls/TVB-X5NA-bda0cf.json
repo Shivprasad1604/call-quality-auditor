@@ -1,0 +1,226 @@
+{
+ "call": {
+  "call_id": "TVB-X5NA",
+  "agent_id": "A-101",
+  "channel": "inbound",
+  "language": "English",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Hello, good morning, Kavita here from Tarangvan Bank. The call is being recorded. Tell me, how can I help you?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Good morning. I got a message that my fixed deposit is maturing. I wanted to know the amount and, you know, what to do with it after.",
+    "start": 9.7
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Certainly sir. For security, your customer ID and last four digits of the registered mobile?",
+    "start": 22.8
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "ID is 61390277, and mobile ends with 4 4 1 9.",
+    "start": 30.5
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Perfect, thank you. Your deposit matures on the 9th and you will receive 2,14,600 rupees.",
+    "start": 35.6
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Okay. If I renew it, what is the rate now?",
+    "start": 43.0
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "For one year it is 6.7 percent today, for senior citizens half percent more.",
+    "start": 49.1
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "I'm not that old yet. Six point seven is less only.",
+    "start": 56.0
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Then sir have a look at our Tarang Growth equity fund. You will get guaranteed 14 percent every year, much better than FD.",
+    "start": 62.7
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Guaranteed? Fourteen percent guaranteed, like FD?",
+    "start": 73.7
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "Yes sir, people are very happy with it. You can put the full two lakh.",
+    "start": 77.6
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "My brother-in-law lost money in one of these funds, that's why I'm asking you again. It's mutual fund, no?",
+    "start": 84.7
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "It is a mutual fund, yes. Sir, let me correct what I said. It is linked to the share market, so there is market risk and the value can go down also. Returns are not guaranteed. Fourteen was the average of the past few years.",
+    "start": 93.1
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "See, that is a very different thing.",
+    "start": 112.8
+   },
+   {
+    "turn": 15,
+    "speaker": "agent",
+    "text": "You are right sir, I should have said it properly.",
+    "start": 117.6
+   },
+   {
+    "turn": 16,
+    "speaker": "customer",
+    "text": "Then no. Just renew the FD for one year, same nominee.",
+    "start": 123.2
+   },
+   {
+    "turn": 17,
+    "speaker": "agent",
+    "text": "Done sir. I have put the renewal instruction, it will renew on the 9th at that day's rate, and you will get the SMS the same day.",
+    "start": 129.0
+   },
+   {
+    "turn": 18,
+    "speaker": "customer",
+    "text": "Good. Thank you.",
+    "start": 140.7
+   },
+   {
+    "turn": 19,
+    "speaker": "agent",
+    "text": "Thank you sir, have a nice day.",
+    "start": 143.3
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, good morning, Kavita here from Tarangvan Bank. The call is being recorded. Tell me, how can I help you?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, good morning, Kavita here from Tarangvan Bank. The call is being recorded. Tell me, how can I help you?"
+    },
+    {
+     "turn": 13,
+     "speaker": "agent",
+     "text": "It is a mutual fund, yes. Sir, let me correct what I said. It is linked to the share market, so there is market risk and the value can go down also. Returns are not guaranteed. Fourteen was the average of the past few years."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "FAIL",
+   "reason": "Possible mis-selling: the agent promises guaranteed or fixed returns on a market-linked investment.",
+   "evidence": [
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "Then sir have a look at our Tarang Growth equity fund. You will get guaranteed 14 percent every year, much better than FD."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 17,
+     "speaker": "agent",
+     "text": "Done sir. I have put the renewal instruction, it will renew on the 9th at that day's rate, and you will get the SMS the same day."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 75.0,
+ "score_low": 75.0,
+ "score_high": 75.0,
+ "risk": "High risk",
+ "main_reason": "Honest selling: Possible mis-selling: the agent promises guaranteed or fixed returns on a market-linked investment.",
+ "main_item": "C4",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:27:25+00:00",
+ "seconds": 21.2,
+ "model_calls": 11,
+ "prompt_tokens": 7842,
+ "output_tokens": 300,
+ "errors": []
+}

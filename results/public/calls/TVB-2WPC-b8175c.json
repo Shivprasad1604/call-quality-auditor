@@ -1,0 +1,207 @@
+{
+ "call": {
+  "call_id": "TVB-2WPC",
+  "agent_id": "A-104",
+  "channel": "outbound",
+  "language": "English",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Good afternoon ma'am, I'm Arvind calling from Tarangvan Bank. This is on a recorded line. Am I speaking with Ms Lobo?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Yes, speaking. Is this a sales call?",
+    "start": 9.5
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "It is, I'll be honest. It's about our Tarang Travel credit card. If you're not interested tell me and I'll drop off.",
+    "start": 14.0
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "No, go on, I do travel quite a bit actually. What's special in it?",
+    "start": 24.6
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Four domestic lounge visits a quarter, and two reward points on every hundred rupees for flights and hotels.",
+    "start": 31.7
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "And what does it cost me?",
+    "start": 40.7
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Annual fee is 1,499 plus GST. It's charged every year including the first. If you spend two lakh in a year, the next year's fee is waived.",
+    "start": 45.2
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "So not free. Good that you said it, the last fellow told me free free and then I got a bill.",
+    "start": 57.3
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "No ma'am, not free. Also please know, if you don't pay the full bill, interest is 3.6 percent a month on the balance, and late payment charge can go up to 1,100 rupees.",
+    "start": 66.4
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "I always pay in full. Okay, how do I apply, I don't want to come to the branch.",
+    "start": 81.1
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "No need. We need PAN, address proof and last three salary slips. The card team will look at the application and then decide, so I can't promise it now.",
+    "start": 89.4
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Fine, fair enough. Can someone collect it? Thursday I'm home.",
+    "start": 102.1
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Yes, our executive Rohan will come on Thursday at 11 in the morning. He'll carry an ID card, please check it before handing over anything.",
+    "start": 107.2
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "Thursday eleven. Okay. My building is the one behind the water tank, he'll have to call.",
+    "start": 118.1
+   },
+   {
+    "turn": 15,
+    "speaker": "agent",
+    "text": "I'll note that. Thank you ma'am, have a nice day.",
+    "start": 125.4
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good afternoon ma'am, I'm Arvind calling from Tarangvan Bank. This is on a recorded line. Am I speaking with Ms Lobo?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good afternoon ma'am, I'm Arvind calling from Tarangvan Bank. This is on a recorded line. Am I speaking with Ms Lobo?"
+    },
+    {
+     "turn": 7,
+     "speaker": "agent",
+     "text": "Annual fee is 1,499 plus GST. It's charged every year including the first. If you spend two lakh in a year, the next year's fee is waived."
+    },
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "No ma'am, not free. Also please know, if you don't pay the full bill, interest is 3.6 percent a month on the balance, and late payment charge can go up to 1,100 rupees."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "PASS",
+   "reason": "A product was offered (credit card) and no misleading claim was found.",
+   "evidence": [
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "It is, I'll be honest. It's about our Tarang Travel credit card. If you're not interested tell me and I'll drop off."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 13,
+     "speaker": "agent",
+     "text": "Yes, our executive Rohan will come on Thursday at 11 in the morning. He'll carry an ID card, please check it before handing over anything."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 100.0,
+ "score_low": 100.0,
+ "score_high": 100.0,
+ "risk": "Low risk",
+ "main_reason": "No problem found.",
+ "main_item": "",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:21:19+00:00",
+ "seconds": 16.84,
+ "model_calls": 10,
+ "prompt_tokens": 6433,
+ "output_tokens": 213,
+ "errors": []
+}

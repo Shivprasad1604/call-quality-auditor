@@ -1,0 +1,24 @@
+{
+ "measured_on": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD, GPU: NVIDIA GeForce GTX 1650",
+ "model": "qwen3:4b-instruct",
+ "source_split": "test",
+ "assumptions": {
+  "calls_per_day": 20000,
+  "utilisation": 0.7,
+  "human_minutes_per_review": 6,
+  "human_hours_per_day": 6,
+  "watts_per_worker": 120,
+  "rupees_per_kwh": 8
+ },
+ "seconds_per_call": 22.2,
+ "calls_per_second_needed": 0.231,
+ "workers": 8,
+ "model_requests_per_call": 11.6,
+ "tokens_per_call": 8698,
+ "storage_gb_per_year": 41.3,
+ "electricity_rupees_per_day": 118,
+ "electricity_rupees_per_call": 0.0059,
+ "share_sent_to_people": 0.5,
+ "reviews_per_day": 10000,
+ "reviewers_needed_to_open_all": 167
+}

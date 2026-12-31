@@ -1,0 +1,197 @@
+{
+ "call": {
+  "call_id": "TVB-L3KA",
+  "agent_id": "A-104",
+  "channel": "inbound",
+  "language": "English",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Good evening, welcome to Tarangvan Bank, my name is Arvind. This call is recorded. How may I assist?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Yes hello, I need my account balance, I'm on the high way so voice may be breaking.",
+    "start": 8.8
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "No problem sir. Please tell me your date of birth.",
+    "start": 17.0
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "12 December 1990.",
+    "start": 22.7
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Thank you. And your customer ID, or the last four digits of the registered mobile?",
+    "start": 24.6
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Haan it's four... [inaudible] ...two, no wait... [line noise]",
+    "start": 32.5
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Sorry sir, was that... hello? Are you there?",
+    "start": 37.9
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Hello? Yes yes, I told you no, that is the one. Hello?",
+    "start": 42.4
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Okay sir, got it, thank you. Your available balance is 47,385 rupees.",
+    "start": 47.9
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Forty seven. So the rent check has not gone?",
+    "start": 55.0
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "No sir, the cheque for 18,000 has not come for clearing yet. If it was deposited today, it will be cleared by tomorrow evening.",
+    "start": 59.6
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Okay okay. He said he put it in the mourning today.",
+    "start": 71.0
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Then tomorrow evening sir. Please keep the balance above 18,000 till then.",
+    "start": 76.5
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "It will be there. Thank you, bye.",
+    "start": 83.4
+   },
+   {
+    "turn": 15,
+    "speaker": "agent",
+    "text": "Thank you sir, drive safely.",
+    "start": 87.2
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good evening, welcome to Tarangvan Bank, my name is Arvind. This call is recorded. How may I assist?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "UNSURE",
+   "reason": "Unclear whether these lines count: mobile last4. Please read them.",
+   "evidence": [
+    {
+     "turn": 6,
+     "speaker": "customer",
+     "text": "Haan it's four... [inaudible] ...two, no wait... [line noise]"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good evening, welcome to Tarangvan Bank, my name is Arvind. This call is recorded. How may I assist?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 13,
+     "speaker": "agent",
+     "text": "Then tomorrow evening sir. Please keep the balance above 18,000 till then."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 100.0,
+ "score_low": 75.0,
+ "score_high": 100.0,
+ "risk": "Needs review",
+ "main_reason": "Verification: Unclear whether these lines count: mobile last4. Please read them.",
+ "main_item": "C2",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:25:35+00:00",
+ "seconds": 22.38,
+ "model_calls": 13,
+ "prompt_tokens": 6132,
+ "output_tokens": 289,
+ "errors": []
+}

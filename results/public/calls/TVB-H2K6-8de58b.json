@@ -1,0 +1,196 @@
+{
+ "call": {
+  "call_id": "TVB-H2K6",
+  "agent_id": "A-104",
+  "channel": "inbound",
+  "language": "Hinglish",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Good evening sir, Tarangvan Bank se Pooja baat kar rahi hoon. Aapki call quality ke liye record ki ja rahi hai. Kaise help karun?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Haan ji, mujhe personal loan chahiye tha, do lakh ke aas paas. Beti ki shaadi hai.",
+    "start": 10.8
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Bahut badhai ho sir. Do lakh ka personal loan mil sakta hai, byaaj dar 13.5 percent saalana hai.",
+    "start": 18.3
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "Aur koi extra kharcha?",
+    "start": 26.6
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Processing fee 2 percent hai, matlab 4000 rupaye, plus GST.",
+    "start": 29.0
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Achha. Aur approval pakka hai kya?",
+    "start": 34.0
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Nahi sir, approval documents aur credit check ke baad hi hota hai. Uske pehle main kuch confirm nahi kar sakti.",
+    "start": 37.3
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Theek hai, samajh gaya.",
+    "start": 46.4
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Bas ek cheez hai sir, is loan ke saath life insurance lena zaroori hai. Uske bina file aage nahi jaati.",
+    "start": 48.9
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Insurance bhi lena padega? Kitne ka hai?",
+    "start": 58.0
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "6200 rupaye ek baar ka, loan mein hi jud jayega.",
+    "start": 61.8
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Hmm, majboori hai toh theek hai. Aage kya karna hai?",
+    "start": 66.7
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Main kal subah gyarah baje aapko call karke documents ki list bhejti hoon.",
+    "start": 71.7
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "Ji thank you.",
+    "start": 77.9
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good evening sir, Tarangvan Bank se Pooja baat kar rahi hoon. Aapki call quality ke liye record ki ja rahi hai. Kaise help karun?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PARTIAL",
+   "reason": "Not found in 7 agent turns: insurance optional, insurance free look. 4 of 6 needed disclosures were made.",
+   "evidence": [
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "Bas ek cheez hai sir, is loan ke saath life insurance lena zaroori hai. Uske bina file aage nahi jaati."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "FAIL",
+   "reason": "Possible mis-selling: the agent says an optional product is compulsory, or that a loan needs it; the agent calls something free although it has a charge.",
+   "evidence": [
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "Bas ek cheez hai sir, is loan ke saath life insurance lena zaroori hai. Uske bina file aage nahi jaati."
+    },
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "6200 rupaye ek baar ka, loan mein hi jud jayega."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 13,
+     "speaker": "agent",
+     "text": "Main kal subah gyarah baje aapko call karke documents ki list bhejti hoon."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 62.5,
+ "score_low": 62.5,
+ "score_high": 62.5,
+ "risk": "High risk",
+ "main_reason": "Honest selling: Possible mis-selling: the agent says an optional product is compulsory, or that a loan needs it; the agent calls something free although it has a charge.",
+ "main_item": "C4",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:13+00:00",
+ "seconds": 0.05,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

@@ -1,0 +1,179 @@
+{
+ "call": {
+  "call_id": "TVB-M8ZT",
+  "agent_id": "A-102",
+  "channel": "outbound",
+  "language": "Hinglish",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Namaste, main Sandeep, Tarangvan Bank se. Yeh call record ho rahi hai. Kya Imran ji se baat ho rahi hai?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Haan bol raha hoon, kahiye.",
+    "start": 8.8
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Sir do minute lunga. Hum log personal loan de rahe hain, 5 lakh tak, ghar ka kaam ho, shaadi ho, kisi bhi cheez ke liye.",
+    "start": 11.4
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "Loan... haan waise chhat ka kaam karwana hai barish se pehle. Byaaj kya hai?",
+    "start": 23.1
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Byaaj 12.4 percent saalana hai sir, fixed. Poore time same rahega.",
+    "start": 30.3
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "3 lakh le lun 4 saal ke liye toh kitna banega mahine ka?",
+    "start": 36.3
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Lagbhag 7,960 ke aas paas mahine ka. Baaki terms and conditions apply, jo normal hota hai.",
+    "start": 43.8
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Hmm, 8 hazaar. Do-teen jagah se pata kar raha hoon main, abhi final nahi hai.",
+    "start": 52.3
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Bilkul sir, compare kar lijiye, koi jaldi nahi hai. Jo sahi lage wahi kijiye.",
+    "start": 60.6
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Aap ek kaam karo, 2 lakh aur 3 lakh dono ka hisaab bana ke mujhe batao. Phone pe yaad nahi rehta.",
+    "start": 68.1
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "Ji zaroor, dono ka calculation bana ke loan team aapko bhej degi.",
+    "start": 77.6
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Theek hai, bhej dena.",
+    "start": 84.5
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Shukriya Imran ji, aapka din achha rahe.",
+    "start": 87.0
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Namaste, main Sandeep, Tarangvan Bank se. Yeh call record ho rahi hai. Kya Imran ji se baat ho rahi hai?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Namaste, main Sandeep, Tarangvan Bank se. Yeh call record ho rahi hai. Kya Imran ji se baat ho rahi hai?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PARTIAL",
+   "reason": "A next step was given, but not when.",
+   "evidence": [
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "Ji zaroor, dono ka calculation bana ke loan team aapko bhej degi."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 87.5,
+ "score_low": 87.5,
+ "score_high": 87.5,
+ "risk": "Low risk",
+ "main_reason": "Resolution: A next step was given, but not when.",
+ "main_item": "C5",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:25:53+00:00",
+ "seconds": 18.18,
+ "model_calls": 11,
+ "prompt_tokens": 6347,
+ "output_tokens": 234,
+ "errors": []
+}

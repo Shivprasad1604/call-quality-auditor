@@ -1,0 +1,218 @@
+{
+ "call": {
+  "call_id": "TVB-5GUM",
+  "agent_id": "A-101",
+  "channel": "outbound",
+  "language": "Mixed",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "नमस्ते मैम, मैं कविता, Tarangvan Bank की credit card team से। दो मिनट मिलेंगे?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "हाँ जल्दी बोलिए, मैं kitchen में हूँ।",
+    "start": 6.6
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "मैम आपके लिए हमारा Tarang Shopping credit card है, बिल्कुल free, lifetime free. Shopping पे five percent cashback.",
+    "start": 11.2
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "मैंने तो कोई card माँगा नहीं था।",
+    "start": 19.6
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "नहीं मैम, special offer है, सबको call नहीं जाता। Movie tickets भी एक पे एक मिलती है।",
+    "start": 23.1
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "अच्छा। मेरे पास already एक card है दूसरे bank का, वही use नहीं होता।",
+    "start": 31.2
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "वो रख लीजिए मैम, ये तो free है, रखने में क्या जाता है। बस annual fee 799 है जो second year से लगती है, बाकी सब free.",
+    "start": 37.7
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "ये तो फिर free नहीं हुआ ना। अभी आपने lifetime बोला।",
+    "start": 50.8
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "मैम 799 तो कुछ भी नहीं है, cashback में निकल जाता है।",
+    "start": 56.8
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "हम्म।",
+    "start": 63.8
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "अच्छा मैम eligibility देख लेती हूँ, जो card आपके पास है उसका number और पीछे वाला CVV बता दीजिए।",
+    "start": 64.8
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "CVV? नहीं नहीं, वो मैं किसी को नहीं देती।",
+    "start": 74.5
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "ठीक है मैम, कोई बात नहीं।",
+    "start": 78.9
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "मुझे नहीं चाहिए card. गैस पे दूध रखा है, मैं रखती हूँ।",
+    "start": 82.2
+   },
+   {
+    "turn": 15,
+    "speaker": "agent",
+    "text": "Okay मैम, thank you, आपका दिन शुभ हो।",
+    "start": 88.5
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "नमस्ते मैम, मैं कविता, Tarangvan Bank की credit card team से। दो मिनट मिलेंगे?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "FAIL",
+   "reason": "Not found in 8 agent turns: recording, card interest. 1 of 3 needed disclosures were made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "नमस्ते मैम, मैं कविता, Tarangvan Bank की credit card team से। दो मिनट मिलेंगे?"
+    },
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "मैम आपके लिए हमारा Tarang Shopping credit card है, बिल्कुल free, lifetime free. Shopping पे five percent cashback."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "FAIL",
+   "reason": "Possible mis-selling: the agent calls something free although it has a charge; the agent denies or avoids a charge when the customer asks about charges.",
+   "evidence": [
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "मैम आपके लिए हमारा Tarang Shopping credit card है, बिल्कुल free, lifetime free. Shopping पे five percent cashback."
+    },
+    {
+     "turn": 7,
+     "speaker": "agent",
+     "text": "वो रख लीजिए मैम, ये तो free है, रखने में क्या जाता है। बस annual fee 799 है जो second year से लगती है, बाकी सब free."
+    },
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "मैम 799 तो कुछ भी नहीं है, cashback में निकल जाता है।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "FAIL",
+   "reason": "The agent gave no answer and no clear next step.",
+   "evidence": [
+    {
+     "turn": 15,
+     "speaker": "agent",
+     "text": "Okay मैम, thank you, आपका दिन शुभ हो।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "FAIL",
+   "reason": "The agent asked for a secret code.",
+   "evidence": [
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "अच्छा मैम eligibility देख लेती हूँ, जो card आपके पास है उसका number और पीछे वाला CVV बता दीजिए।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 18.8,
+ "score_low": 18.8,
+ "score_high": 18.8,
+ "risk": "High risk",
+ "main_reason": "Mandatory disclosures: Not found in 8 agent turns: recording, card interest. 1 of 3 needed disclosures were made. (+2 more)",
+ "main_item": "C3",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:22:04+00:00",
+ "seconds": 28.96,
+ "model_calls": 14,
+ "prompt_tokens": 11232,
+ "output_tokens": 319,
+ "errors": []
+}

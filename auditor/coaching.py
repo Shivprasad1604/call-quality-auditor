@@ -1,4 +1,4 @@
-"""Coaching summary per agent. Code finds the facts; the model may only phrase them."""
+"""Coaching summary per agent. Code finds the facts and the priority; the model only phrases them."""
 import json
 import re
 
@@ -7,7 +7,8 @@ from auditor.score import common_problems
 
 MIN_CALLS = 3
 SYSTEM = ("You write short, kind coaching notes for call-centre agents. Use only the facts given. "
-          "Do not add numbers, causes or promises that are not in the facts.")
+          "Do not write any numbers, and do not say the agent is doing well overall.")
+NUMBER = re.compile(r"\d|\b(two|three|four|five|six|seven|eight|nine|ten)\b", re.IGNORECASE)
 
 
 def agent_facts(results, config):
@@ -20,6 +21,8 @@ def agent_facts(results, config):
             problem["count"] = problem["failed"] + problem["partial"]
             problem["examples"] = [(r, i) for r in mine for i in r.items
                                    if i.item_id == problem["id"] and i.status in ("FAIL", "PARTIAL")][:3]
+        # Code chooses what to work on first: critical items, then the most repeated.
+        problems.sort(key=lambda p: (not p["critical"], -p["count"]))
         rows.append({"agent": agent, "calls": len(mine), "enough": len(mine) >= MIN_CALLS, "problems": problems,
                      "high_risk": sum(r.risk == "High risk" for r in mine)})
     return rows
@@ -27,6 +30,8 @@ def agent_facts(results, config):
 
 def facts_text(row):
     lines = [f"Agent {row['agent']}: {row['calls']} calls checked."]
+    if row["problems"]:
+        lines.append(f"Work on first: {row['problems'][0]['name']}.")
     lines += [f"{p['name']}: a problem in {p['count']} of {p['applies']} calls." for p in row["problems"]]
     return " ".join(lines if row["problems"] else lines + ["No problems found."])
 
@@ -38,31 +43,31 @@ def template(row):
     if not row["problems"]:
         return f"No problems found in {row['calls']} calls. Keep going."
     top = row["problems"][0]
-    return (f"The most repeated problem is {top['name'].lower()}, in {top['count']} of {top['applies']} calls. "
+    return (f"Work on {top['name'].lower()} first: a problem in {top['count']} of the {top['applies']} calls where it applies. "
             "Read the example lines together and agree one change for the next calls.")
 
 
 def write_note(row, client):
-    """Ask the model for 2-3 sentences. Reject the text if any number is not in the facts."""
-    facts = facts_text(row)
+    """Ask the model for 2-3 sentences about the item code chose. Reject anything with numbers."""
+    top = row["problems"][0]["name"]
     schema = {"type": "object", "required": ["note"], "properties": {"note": {"type": "string"}}}
 
     def validate(answer):
         note = answer["note"].strip()
-        extra = set(re.findall(r"\d+", note)) - set(re.findall(r"\d+", facts))
-        if extra or not 20 < len(note) < 600:
-            raise ValueError("use 2 or 3 sentences and only the numbers in the facts")
+        if NUMBER.search(note) or top.lower() not in note.lower() or not 20 < len(note) < 500:
+            raise ValueError(f"write 2 or 3 sentences, use the words '{top}', and use no numbers")
         return note
 
-    return client.ask(SYSTEM, f"FACTS\n{facts}\n\nWrite 2 or 3 friendly sentences to the agent: what to work "
-                              "on first, and one practical habit that helps.", schema, validate)
+    return client.ask(SYSTEM, f"FACTS\nThe agent needs to work on: {top}.\nWhat went wrong: "
+                              f"{row['problems'][0]['examples'][0][1].reason}\n\nWrite 2 or 3 friendly sentences to "
+                              f"the agent: work on '{top}' first, and one practical habit that helps.", schema, validate)
 
 
 def save_notes(config, client):
     """Write notes for every agent with enough calls. Each note remembers the facts it came from."""
     notes = {}
     for row in agent_facts(storage.load_all(), config):
-        note = write_note(row, client) if row["enough"] else None
+        note = write_note(row, client) if row["enough"] and row["problems"] else None
         if note:
             notes[facts_text(row)] = note
     storage.PUBLIC.mkdir(parents=True, exist_ok=True)

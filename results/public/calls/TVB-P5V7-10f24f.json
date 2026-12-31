@@ -1,0 +1,155 @@
+{
+ "call": {
+  "call_id": "TVB-P5V7",
+  "agent_id": "A-105",
+  "channel": "inbound",
+  "language": "Hindi",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "नमस्ते, तरंगवन बैंक, मैं सुनील। जी बोलिए।",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "भैया, यह पूछना था कि आपकी स्टेशन रोड वाली शाखा शनिवार को खुली रहती है क्या?",
+    "start": 3.7
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "जी, पहले और तीसरे शनिवार को खुली रहती है। दूसरे और चौथे शनिवार को बंद रहती है।",
+    "start": 11.2
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "और समय क्या है?",
+    "start": 19.1
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "सुबह दस बजे से शाम चार बजे तक।",
+    "start": 21.5
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "लॉकर के लिए वहीं जाना पड़ेगा?",
+    "start": 25.7
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "हाँ जी, लॉकर का फ़ॉर्म शाखा में ही भरना होता है। आधार और पैन कार्ड साथ ले जाइएगा।",
+    "start": 29.0
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "ठीक है, समझ गई। शुक्रिया।",
+    "start": 37.3
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "धन्यवाद, नमस्ते।",
+    "start": 40.1
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "नमस्ते, तरंगवन बैंक, मैं सुनील। जी बोलिए।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "FAIL",
+   "reason": "Not found in 5 agent turns: recording. 0 of 1 needed disclosures were made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "नमस्ते, तरंगवन बैंक, मैं सुनील। जी बोलिए।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "The customer's request was handled during the call.",
+   "evidence": [
+    {
+     "turn": 7,
+     "speaker": "agent",
+     "text": "हाँ जी, लॉकर का फ़ॉर्म शाखा में ही भरना होता है। आधार और पैन कार्ड साथ ले जाइएगा।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 66.7,
+ "score_low": 66.7,
+ "score_high": 66.7,
+ "risk": "High risk",
+ "main_reason": "Mandatory disclosures: Not found in 5 agent turns: recording. 0 of 1 needed disclosures were made.",
+ "main_item": "C3",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:13+00:00",
+ "seconds": 0.04,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

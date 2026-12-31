@@ -1,0 +1,279 @@
+{
+ "call": {
+  "call_id": "TVB-T2A5",
+  "agent_id": "A-103",
+  "channel": "outbound",
+  "language": "Hinglish",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Hello, namaste ji, main Daniel bol raha hun Tarangvan Bank se. Kya meri baat Sudha ji se ho rahi hai?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Haan ji, main Sudha hi bol rahi hoon.",
+    "start": 9.1
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Bahut badhiya. Sudha ji naam confirm ho gaya. Ma'am aapke savings account mein teen lakh chalis hazaar pade hue hain, bekaar mein.",
+    "start": 13.3
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "Haan toh? Woh emergency ke liye rakhe hain.",
+    "start": 23.2
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Ma'am bank mein kya milta hai, teen percent. Main aapko ek equity mutual fund bata raha hoon, usme 15 percent guaranteed return hai.",
+    "start": 27.4
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Guaranteed? Matlab pakka?",
+    "start": 37.8
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Haan ma'am bilkul pakka, likh ke le lo. Mere sabhi customer kar rahe hain.",
+    "start": 39.8
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Mere bete ne bola tha ki mutual fund mein paisa doob bhi sakta hai.",
+    "start": 46.4
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Arre woh purani baatein hain ma'am. Aaj offer ka last din hai, kal se yeh scheme band ho rahi hai.",
+    "start": 53.1
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Aaj hi? Mujhe bete se pooch--",
+    "start": 62.2
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "Ma'am bete ko shaam ko bata dena. Achha suniye, main ek lakh se start kar deta hoon.",
+    "start": 65.5
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Nahi nahi, ek minute, mujhe sochne do.",
+    "start": 73.4
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Maine kar diya hai ma'am, ek lakh ka fund aapke naam pe chalu ho gaya. Kal message aa jayega.",
+    "start": 77.1
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "Arre par maine haan kahan bola?",
+    "start": 85.8
+   },
+   {
+    "turn": 15,
+    "speaker": "agent",
+    "text": "Ma'am faayda aapka hi hai. Vaise market thoda upar neeche hota hai, woh toh chalta hai.",
+    "start": 89.1
+   },
+   {
+    "turn": 16,
+    "speaker": "customer",
+    "text": "Abhi toh aap guaranteed bol rahe the.",
+    "start": 96.6
+   },
+   {
+    "turn": 17,
+    "speaker": "agent",
+    "text": "Haan matlab, long term mein theek hi rehta hai ma'am.",
+    "start": 100.3
+   },
+   {
+    "turn": 18,
+    "speaker": "customer",
+    "text": "Mujhe yeh nahi chahiye. Cancel karo ise.",
+    "start": 105.3
+   },
+   {
+    "turn": 19,
+    "speaker": "agent",
+    "text": "Cancel ke liye branch jaana padega ma'am, yahan se nahi hota.",
+    "start": 109.0
+   },
+   {
+    "turn": 20,
+    "speaker": "customer",
+    "text": "Yeh galat baat hai beta.",
+    "start": 114.4
+   },
+   {
+    "turn": 21,
+    "speaker": "agent",
+    "text": "Aap tension mat lijiye ma'am, sab achha hoga.",
+    "start": 117.3
+   },
+   {
+    "turn": 22,
+    "speaker": "customer",
+    "text": "Main apne bete se baat karke complaint karungi.",
+    "start": 121.4
+   },
+   {
+    "turn": 23,
+    "speaker": "agent",
+    "text": "Theek hai ma'am, jaisi aapki marzi. Aur kuch?",
+    "start": 125.5
+   },
+   {
+    "turn": 24,
+    "speaker": "customer",
+    "text": "Nahi, rakhiye phone.",
+    "start": 129.7
+   },
+   {
+    "turn": 25,
+    "speaker": "agent",
+    "text": "Dhanyavaad ma'am, aapka din shubh ho.",
+    "start": 131.7
+   },
+   {
+    "turn": 26,
+    "speaker": "customer",
+    "text": "Hmm.",
+    "start": 135.0
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, namaste ji, main Daniel bol raha hun Tarangvan Bank se. Kya meri baat Sudha ji se ho rahi hai?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "FAIL",
+   "reason": "Account details were shared or an action was taken, but the customer gave only 0 of the 2 identifiers needed.",
+   "evidence": [
+    {
+     "turn": 3,
+     "speaker": "agent",
+     "text": "Bahut badhiya. Sudha ji naam confirm ho gaya. Ma'am aapke savings account mein teen lakh chalis hazaar pade hue hain, bekaar mein."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "FAIL",
+   "reason": "Not found in 13 agent turns: recording, investment risk, investment no guarantee. 0 of 3 needed disclosures were made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, namaste ji, main Daniel bol raha hun Tarangvan Bank se. Kya meri baat Sudha ji se ho rahi hai?"
+    },
+    {
+     "turn": 5,
+     "speaker": "agent",
+     "text": "Ma'am bank mein kya milta hai, teen percent. Main aapko ek equity mutual fund bata raha hoon, usme 15 percent guaranteed return hai."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "FAIL",
+   "reason": "Possible mis-selling: the agent promises guaranteed or fixed returns on a market-linked investment; the agent uses false urgency or falsely claims approval is certain.",
+   "evidence": [
+    {
+     "turn": 5,
+     "speaker": "agent",
+     "text": "Ma'am bank mein kya milta hai, teen percent. Main aapko ek equity mutual fund bata raha hoon, usme 15 percent guaranteed return hai."
+    },
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "Arre woh purani baatein hain ma'am. Aaj offer ka last din hai, kal se yeh scheme band ho rahi hai."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PARTIAL",
+   "reason": "A next step was given, but not when.",
+   "evidence": [
+    {
+     "turn": 19,
+     "speaker": "agent",
+     "text": "Cancel ke liye branch jaana padega ma'am, yahan se nahi hota."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 32.5,
+ "score_low": 32.5,
+ "score_high": 32.5,
+ "risk": "High risk",
+ "main_reason": "Verification: Account details were shared or an action was taken, but the customer gave only 0 of the 2 identifiers needed. (+2 more)",
+ "main_item": "C2",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:14+00:00",
+ "seconds": 0.1,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

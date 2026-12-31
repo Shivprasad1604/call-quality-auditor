@@ -1,0 +1,185 @@
+{
+ "call": {
+  "call_id": "TVB-Q4M8",
+  "agent_id": "A-101",
+  "channel": "inbound",
+  "language": "English",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Good morning, thank you for calling Tarangvan Bank. This is Meera speaking. Just to let you know, this call is recorded for quality. How can I help?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Hi Meera, there's some charge of three hundred odd rupees on my savings account and I have no idea what it is.",
+    "start": 12.1
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "I understand, let me check that for you. Before I open the account, could you please give me your date of birth and the last four digits of your registered mobile?",
+    "start": 22.0
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "Sure, it's 14th August 1989, and the mobile ends with 6620.",
+    "start": 35.7
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Thank you, Mr. Fernandes, that matches our records. One moment please.",
+    "start": 41.1
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Yeah, take your time.",
+    "start": 46.5
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "So I can see a debit of 354 rupees on the 3rd of December. That is the yearly debit card maintenance charge, 300 plus GST.",
+    "start": 49.0
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Oh okay. But I hardly use that card. Can it be reversed?",
+    "start": 60.2
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "I can reverse it once as a goodwill gesture. I've put the reversal through just now, and it will show in your account by tomorrow evening.",
+    "start": 66.0
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Oh, that's great, thank you.",
+    "start": 77.6
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "If you don't want the card at all, you can close it from the app under Card Services, and then there is no charge next year.",
+    "start": 80.5
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Good to know. That's all I needed.",
+    "start": 92.1
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Happy to help. Have a nice day, Mr. Fernandes.",
+    "start": 95.9
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good morning, thank you for calling Tarangvan Bank. This is Meera speaking. Just to let you know, this call is recorded for quality. How can I help?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "PASS",
+   "reason": "Verified with date of birth, mobile last4 before any account details.",
+   "evidence": [
+    {
+     "turn": 4,
+     "speaker": "customer",
+     "text": "Sure, it's 14th August 1989, and the mobile ends with 6620."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Good morning, thank you for calling Tarangvan Bank. This is Meera speaking. Just to let you know, this call is recorded for quality. How can I help?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "I can reverse it once as a goodwill gesture. I've put the reversal through just now, and it will show in your account by tomorrow evening."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 100.0,
+ "score_low": 100.0,
+ "score_high": 100.0,
+ "risk": "Low risk",
+ "main_reason": "No problem found.",
+ "main_item": "",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:13+00:00",
+ "seconds": 0.05,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

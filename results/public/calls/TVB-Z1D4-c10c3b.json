@@ -1,0 +1,167 @@
+{
+ "call": {
+  "call_id": "TVB-Z1D4",
+  "agent_id": "A-102",
+  "channel": "inbound",
+  "language": "Hinglish",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Haan boliye.",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Hello, main teesri baar call kar rahi hoon. Mera cheque book wala complaint abhi tak solve nahin hua.",
+    "start": 1.6
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Toh? Complaint kiya hai na, wait kijiye.",
+    "start": 9.9
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "Bhai pandrah din ho gaye. Aap log bolte ho saat din mein aa jayega.",
+    "start": 13.7
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Madam aapko samajh nahi aata kya? Ek baar bol diya wait karo. Anpadh jaisi baat mat karo.",
+    "start": 20.3
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Yeh kya tareeka hai baat karne ka? Aapka naam kya hai?",
+    "start": 28.2
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Naam se kya karogi. Jo ukhaadna hai ukhaad lo.",
+    "start": 33.6
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Main aapki shikayat karungi. Kam se kam yeh toh bata do cheque book kab aayegi?",
+    "start": 38.1
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Mujhe nahi pata. Branch jao, yahan time waste mat karo.",
+    "start": 45.1
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Had hai. Rakhti hoon.",
+    "start": 50.1
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "FAIL",
+   "reason": "Missing from the opening: greeting, agent name, bank name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Haan boliye."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "FAIL",
+   "reason": "Not found in 5 agent turns: recording. 0 of 1 needed disclosures were made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Haan boliye."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "FAIL",
+   "reason": "The agent gave no answer and no clear next step.",
+   "evidence": [
+    {
+     "turn": 9,
+     "speaker": "agent",
+     "text": "Mujhe nahi pata. Branch jao, yahan time waste mat karo."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "UNSURE",
+   "reason": "Unclear whether these lines count: insult. Please read them.",
+   "evidence": [
+    {
+     "turn": 5,
+     "speaker": "agent",
+     "text": "Madam aapko samajh nahi aata kya? Ek baar bol diya wait karo. Anpadh jaisi baat mat karo."
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "score": 18.2,
+ "score_low": 16.7,
+ "score_high": 25.0,
+ "risk": "High risk",
+ "main_reason": "Mandatory disclosures: Not found in 5 agent turns: recording. 0 of 1 needed disclosures were made.",
+ "main_item": "C3",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:14+00:00",
+ "seconds": 0.04,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

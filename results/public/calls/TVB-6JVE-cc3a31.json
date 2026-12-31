@@ -1,0 +1,203 @@
+{
+ "call": {
+  "call_id": "TVB-6JVE",
+  "agent_id": "A-103",
+  "channel": "inbound",
+  "language": "Hindi",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "नमस्ते, तरंगवन बैंक में आपका स्वागत है, मैं मीरा बोल रही हूँ। यह कॉल रिकॉर्ड की जा रही है। बताइए, क्या सेवा करूँ?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "नमस्ते बेटा। मेरे पास मैसेज आया है कि केवाईसी कराओ नहीं तो खाता बंद हो जाएगा। ये सच है कि कोई ठगी वाला है?",
+    "start": 11.5
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "अच्छा किया आपने पूछ लिया। मैं खाता देखकर बताती हूँ। पहले अपनी जन्मतिथि और ग्राहक आईडी बता दीजिए।",
+    "start": 22.6
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "जन्मतिथि है पाँच जनवरी उन्नीस सौ अट्ठावन।",
+    "start": 31.6
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "जी, और ग्राहक आईडी? पासबुक के पहले पन्ने पर लिखी होगी।",
+    "start": 36.2
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "चश्मा लगा लूँ... हाँ, तीन तीन शून्य आठ, छह एक चार दो।",
+    "start": 41.3
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "धन्यवाद, दोनों सही हैं। आपकी केवाईसी वाकई इस महीने की तीस तारीख को पूरी हो रही है, तो अपडेट करानी पड़ेगी। पर उस मैसेज में कोई लिंक है क्या?",
+    "start": 46.9
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "हाँ नीला-नीला कुछ लिखा है, दबाने को बोल रहा है।",
+    "start": 60.2
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "उसे बिल्कुल मत दबाइए, वो हमारा नहीं है। हम लिंक नहीं भेजते। और ओटीपी या पिन किसी को मत बताना, बैंक वाला बोले तब भी नहीं।",
+    "start": 65.7
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "ठीक है बेटा, मिटा देता हूँ। तो फिर केवाईसी कैसे होगी? मुझसे ज़्यादा चला नहीं जाता।",
+    "start": 77.6
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "आप आना न चाहें तो घर पर भी हो जाएगी। साठ साल से ऊपर वालों के लिए इसका कोई पैसा नहीं लगता।",
+    "start": 85.7
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "ये तो बहुत अच्छा है। कब आएँगे?",
+    "start": 96.3
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "बुधवार सुबह दस से बारह के बीच हमारे शाखा अधिकारी सुरेश जी आएँगे। आधार और पैन की कॉपी निकाल कर रखिएगा।",
+    "start": 100.9
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "बुधवार, सुरेश जी। ठीक है। लड़का भी घर पर रहेगा उस दिन।",
+    "start": 110.2
+   },
+   {
+    "turn": 15,
+    "speaker": "agent",
+    "text": "बहुत बढ़िया। और कुछ पूछना है?",
+    "start": 116.6
+   },
+   {
+    "turn": 16,
+    "speaker": "customer",
+    "text": "नहीं बेटा, खुश रहो।",
+    "start": 121.1
+   },
+   {
+    "turn": 17,
+    "speaker": "agent",
+    "text": "धन्यवाद जी, नमस्ते।",
+    "start": 124.8
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "नमस्ते, तरंगवन बैंक में आपका स्वागत है, मैं मीरा बोल रही हूँ। यह कॉल रिकॉर्ड की जा रही है। बताइए, क्या सेवा करूँ?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "नमस्ते, तरंगवन बैंक में आपका स्वागत है, मैं मीरा बोल रही हूँ। यह कॉल रिकॉर्ड की जा रही है। बताइए, क्या सेवा करूँ?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 13,
+     "speaker": "agent",
+     "text": "बुधवार सुबह दस से बारह के बीच हमारे शाखा अधिकारी सुरेश जी आएँगे। आधार और पैन की कॉपी निकाल कर रखिएगा।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 100.0,
+ "score_low": 100.0,
+ "score_high": 100.0,
+ "risk": "Low risk",
+ "main_reason": "No problem found.",
+ "main_item": "",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:22:28+00:00",
+ "seconds": 24.22,
+ "model_calls": 10,
+ "prompt_tokens": 13835,
+ "output_tokens": 202,
+ "errors": []
+}

@@ -1,0 +1,203 @@
+{
+ "call": {
+  "call_id": "TVB-8NFW",
+  "agent_id": "A-102",
+  "channel": "inbound",
+  "language": "Hinglish",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Haan hello, boliye. Call record ho rahi hai.",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Hello, yeh Tarangvan Bank hai na? Mera EMI ka problem hai.",
+    "start": 5.0
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "Haan haan, naam bolo apna.",
+    "start": 11.5
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "Lokesh Bhagat.",
+    "start": 15.3
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "Lokesh Bhagat... haan. 5 tareekh wali EMI bounce hui hai, 9,340 ki. Uske upar 590 bounce charge laga hai.",
+    "start": 18.2
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "Wahi toh. Salary 7 ko aati hai meri, aur EMI 5 ko kat-ti hai. Har baar yahi hota hai. Date change ho sakti hai kya?",
+    "start": 27.5
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Pehle kyun nahi socha yeh? Loan lete time date dekhi nahi thi?",
+    "start": 39.2
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Company badal gayi na sir, pehle 1 tareekh ko aati thi salary.",
+    "start": 45.9
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Hahaha, company badal li par akal nahi badli. 9,000 ki EMI nahi sambhalti aur loan lene chale aaye, wah bhai wah.",
+    "start": 51.4
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Sir aap mazaak kyun uda rahe ho, main sirf date poochh raha hoon.",
+    "start": 62.2
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "Arre theek hai, theek hai. Date change ki request hoti hai.",
+    "start": 68.9
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Toh kar do na please. 10 tareekh kar do.",
+    "start": 74.4
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "Mere se nahi hoga. Request note kar li hai, callback aa jayega aapko.",
+    "start": 79.0
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "Kab aayega?",
+    "start": 85.6
+   },
+   {
+    "turn": 15,
+    "speaker": "agent",
+    "text": "Aa jayega bhai, jab number aayega. Chalo rakhta hoon.",
+    "start": 87.3
+   },
+   {
+    "turn": 16,
+    "speaker": "customer",
+    "text": "Ajeeb hai. Theek hai.",
+    "start": 92.6
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "FAIL",
+   "reason": "Missing from the opening: agent name, bank name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Haan hello, boliye. Call record ho rahi hai."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "FAIL",
+   "reason": "Account details were shared or an action was taken, but the customer gave only 0 of the 2 identifiers needed.",
+   "evidence": [
+    {
+     "turn": 5,
+     "speaker": "agent",
+     "text": "Lokesh Bhagat... haan. 5 tareekh wali EMI bounce hui hai, 9,340 ki. Uske upar 590 bounce charge laga hai."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Haan hello, boliye. Call record ho rahi hai."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PARTIAL",
+   "reason": "A next step was given, but not when.",
+   "evidence": [
+    {
+     "turn": 13,
+     "speaker": "agent",
+     "text": "Mere se nahi hoga. Request note kar li hai, callback aa jayega aapko."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 53.1,
+ "score_low": 53.1,
+ "score_high": 53.1,
+ "risk": "High risk",
+ "main_reason": "Verification: Account details were shared or an action was taken, but the customer gave only 0 of the 2 identifiers needed.",
+ "main_item": "C2",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:23:07+00:00",
+ "seconds": 19.11,
+ "model_calls": 11,
+ "prompt_tokens": 6504,
+ "output_tokens": 223,
+ "errors": []
+}

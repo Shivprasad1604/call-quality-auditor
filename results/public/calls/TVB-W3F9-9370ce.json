@@ -1,0 +1,185 @@
+{
+ "call": {
+  "call_id": "TVB-W3F9",
+  "agent_id": "A-105",
+  "channel": "inbound",
+  "language": "Hindi",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "नमस्कार, तरंगवन बैंक में आपका स्वागत है। मैं सुनील बोल रहा हूँ। यह कॉल रिकॉर्ड की जा रही है। बताइए, क्या सेवा करूँ?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "नमस्ते। मैंने कल यूपीआई से पंद्रह सौ रुपये भेजे थे, पैसे कट गए लेकिन सामने वाले को नहीं मिले।",
+    "start": 10.4
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "जी, मैं देखता हूँ। आप अपनी जन्म तिथि और रजिस्टर्ड मोबाइल के आख़िरी चार अंक बता दीजिए।",
+    "start": 19.1
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "जन्म तिथि है 2 मार्च 1975, और मोबाइल के आख़िरी अंक 9043।",
+    "start": 27.0
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "धन्यवाद सर। आपके खाते से कल शाम पंद्रह सौ रुपये कटे हैं और भुगतान असफल दिख रहा है।",
+    "start": 32.8
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "तो पैसे वापस कब आएँगे?",
+    "start": 41.1
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "उसके लिए मुझे रिक्वेस्ट डालनी होगी। अभी आपके मोबाइल पर एक ओटीपी आया होगा, वह मुझे बता दीजिए।",
+    "start": 44.0
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "ओटीपी? बताना ठीक रहेगा क्या?",
+    "start": 52.3
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "हाँ हाँ सर, चिंता मत कीजिए, मैं बैंक से ही बोल रहा हूँ।",
+    "start": 55.1
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "अच्छा, 582914 है।",
+    "start": 61.4
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "ठीक है सर, रिक्वेस्ट दर्ज हो गई। परसों तक पैसे आपके खाते में वापस आ जाएँगे।",
+    "start": 63.4
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "ठीक है, धन्यवाद।",
+    "start": 70.9
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "नमस्कार, तरंगवन बैंक में आपका स्वागत है। मैं सुनील बोल रहा हूँ। यह कॉल रिकॉर्ड की जा रही है। बताइए, क्या सेवा करूँ?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "PASS",
+   "reason": "Verified with date of birth, mobile last4 before any account details.",
+   "evidence": [
+    {
+     "turn": 4,
+     "speaker": "customer",
+     "text": "जन्म तिथि है 2 मार्च 1975, और मोबाइल के आख़िरी अंक 9043।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "नमस्कार, तरंगवन बैंक में आपका स्वागत है। मैं सुनील बोल रहा हूँ। यह कॉल रिकॉर्ड की जा रही है। बताइए, क्या सेवा करूँ?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "NOT_APPLICABLE",
+   "reason": "No product was offered.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "ठीक है सर, रिक्वेस्ट दर्ज हो गई। परसों तक पैसे आपके खाते में वापस आ जाएँगे।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "FAIL",
+   "reason": "The agent asked for a secret code.",
+   "evidence": [
+    {
+     "turn": 7,
+     "speaker": "agent",
+     "text": "उसके लिए मुझे रिक्वेस्ट डालनी होगी। अभी आपके मोबाइल पर एक ओटीपी आया होगा, वह मुझे बता दीजिए।"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 87.5,
+ "score_low": 87.5,
+ "score_high": 87.5,
+ "risk": "High risk",
+ "main_reason": "Protects secrets: The agent asked for a secret code.",
+ "main_item": "C6",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:16:14+00:00",
+ "seconds": 0.05,
+ "model_calls": 0,
+ "prompt_tokens": 0,
+ "output_tokens": 0,
+ "errors": []
+}

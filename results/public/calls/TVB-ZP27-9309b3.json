@@ -1,0 +1,219 @@
+{
+ "call": {
+  "call_id": "TVB-ZP27",
+  "agent_id": "A-105",
+  "channel": "outbound",
+  "language": "English",
+  "turns": [
+   {
+    "turn": 1,
+    "speaker": "agent",
+    "text": "Hello, good afternoon, this is Farhan from Tarangvan Bank. This call will be recorded. Is it Mr Pinto?",
+    "start": 0.0
+   },
+   {
+    "turn": 2,
+    "speaker": "customer",
+    "text": "Yes, yes, tell me fast, I'm at the clinic, my number may come any time.",
+    "start": 8.2
+   },
+   {
+    "turn": 3,
+    "speaker": "agent",
+    "text": "I'll be quick sir. It is about a hospital cash insurance policy for our savings account holders. For that I need to verify you first. Date of birth please?",
+    "start": 15.9
+   },
+   {
+    "turn": 4,
+    "speaker": "customer",
+    "text": "30 May 1983.",
+    "start": 28.9
+   },
+   {
+    "turn": 5,
+    "speaker": "agent",
+    "text": "And registered address?",
+    "start": 31.3
+   },
+   {
+    "turn": 6,
+    "speaker": "customer",
+    "text": "9, St Anne's Colony, near the old post office.",
+    "start": 33.7
+   },
+   {
+    "turn": 7,
+    "speaker": "agent",
+    "text": "Thank you, that's matching. So this policy pays you 1,500 rupees for each day in hospital, and premium is 2,160 a year from your savings account.",
+    "start": 38.4
+   },
+   {
+    "turn": 8,
+    "speaker": "customer",
+    "text": "Each day means even for one day?",
+    "start": 51.3
+   },
+   {
+    "turn": 9,
+    "speaker": "agent",
+    "text": "Minimum 24 hours admission sir, after that each day, up to 30 days in a year.",
+    "start": 55.6
+   },
+   {
+    "turn": 10,
+    "speaker": "customer",
+    "text": "Okay.",
+    "start": 63.7
+   },
+   {
+    "turn": 11,
+    "speaker": "agent",
+    "text": "It is fully optional, it has no connection with your account. And after you get the policy paper you have a free-look period of 30 days, you can return it if you don't like it.",
+    "start": 65.9
+   },
+   {
+    "turn": 12,
+    "speaker": "customer",
+    "text": "Hmm... hmm. Sister, is it 14 or 15 now? Sorry, haan, tell me.",
+    "start": 82.7
+   },
+   {
+    "turn": 13,
+    "speaker": "agent",
+    "text": "So shall I start the policy from today sir?",
+    "start": 90.2
+   },
+   {
+    "turn": 14,
+    "speaker": "customer",
+    "text": "Haan haan okay... see, whatever it is... one minute, they are calling somebody.",
+    "start": 94.5
+   },
+   {
+    "turn": 15,
+    "speaker": "agent",
+    "text": "Okay sir, I'm taking that as yes. Policy is started, 2,160 will be debited today, and the policy paper will come to your email by tonight.",
+    "start": 100.6
+   },
+   {
+    "turn": 16,
+    "speaker": "customer",
+    "text": "Hmm, okay okay. I have to go in now.",
+    "start": 113.2
+   },
+   {
+    "turn": 17,
+    "speaker": "agent",
+    "text": "Sure sir, thank you, take care.",
+    "start": 118.8
+   }
+  ]
+ },
+ "items": [
+  {
+   "item_id": "C1",
+   "name": "Greeting",
+   "status": "PASS",
+   "reason": "The agent greeted the customer and gave their name and the bank's name.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, good afternoon, this is Farhan from Tarangvan Bank. This call will be recorded. Is it Mr Pinto?"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C2",
+   "name": "Verification",
+   "status": "NOT_APPLICABLE",
+   "reason": "No account details were shared and no account action was taken.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C3",
+   "name": "Mandatory disclosures",
+   "status": "PASS",
+   "reason": "Every disclosure this call needs was made.",
+   "evidence": [
+    {
+     "turn": 1,
+     "speaker": "agent",
+     "text": "Hello, good afternoon, this is Farhan from Tarangvan Bank. This call will be recorded. Is it Mr Pinto?"
+    },
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "It is fully optional, it has no connection with your account. And after you get the policy paper you have a free-look period of 30 days, you can return it if you don't like it."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C4",
+   "name": "Honest selling",
+   "status": "PASS",
+   "reason": "A product was offered (insurance) and no misleading claim was found.",
+   "evidence": [
+    {
+     "turn": 7,
+     "speaker": "agent",
+     "text": "Thank you, that's matching. So this policy pays you 1,500 rupees for each day in hospital, and premium is 2,160 a year from your savings account."
+    },
+    {
+     "turn": 11,
+     "speaker": "agent",
+     "text": "It is fully optional, it has no connection with your account. And after you get the policy paper you have a free-look period of 30 days, you can return it if you don't like it."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C5",
+   "name": "Resolution",
+   "status": "PASS",
+   "reason": "A clear next step was given, with who and when.",
+   "evidence": [
+    {
+     "turn": 15,
+     "speaker": "agent",
+     "text": "Okay sir, I'm taking that as yes. Policy is started, 2,160 will be debited today, and the policy paper will come to your email by tonight."
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item_id": "C6",
+   "name": "Protects secrets",
+   "status": "PASS",
+   "reason": "The agent never asked for an OTP, PIN, CVV or password.",
+   "evidence": [],
+   "note": ""
+  },
+  {
+   "item_id": "C7",
+   "name": "Professional conduct",
+   "status": "PASS",
+   "reason": "No insult, threat or mocking was found.",
+   "evidence": [],
+   "note": ""
+  }
+ ],
+ "score": 100.0,
+ "score_low": 100.0,
+ "score_high": 100.0,
+ "risk": "Low risk",
+ "main_reason": "No problem found.",
+ "main_item": "",
+ "model": "qwen3:4b-instruct",
+ "mode": "both",
+ "source": "saved",
+ "audited_at": "2026-12-31T16:27:41+00:00",
+ "seconds": 15.74,
+ "model_calls": 9,
+ "prompt_tokens": 5991,
+ "output_tokens": 203,
+ "errors": []
+}
