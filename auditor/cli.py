@@ -5,6 +5,7 @@ python -m auditor.cli rescore                 apply new weights to saved results
 python -m auditor.cli evaluate --split dev    compare with the labels
 python -m auditor.cli compare                 compare models on dev calls only
 python -m auditor.cli capacity                plan for 20,000 calls a day
+python -m auditor.cli coach                   write coaching notes for each agent
 python -m auditor.cli export                  copy masked results to the public dashboard
 """
 import argparse
@@ -12,6 +13,7 @@ import subprocess
 import sys
 
 from auditor import storage
+from auditor.coaching import save_notes
 from auditor.config import Config
 from auditor.loader import load_path
 from auditor.pipeline import audit_call, connect, finish
@@ -60,6 +62,13 @@ def rescore(args):
         print(f"{result.call.call_id}: {result.score}  {result.risk}")
 
 
+def coach(args):
+    config = Config()
+    client, problem = connect(config)
+    print(problem or f"Wrote {save_notes(config, client)} coaching notes")
+    return 1 if problem else 0
+
+
 def run_tool(module):
     """Evaluation tools run as a separate program, so the auditor can never see the labels."""
     return lambda args: subprocess.call([sys.executable, "-m", module, *args.rest])
@@ -74,6 +83,7 @@ def main():
     p.add_argument("--no-cache", action="store_true")
     p.set_defaults(run=audit)
     commands.add_parser("rescore").set_defaults(run=rescore)
+    commands.add_parser("coach").set_defaults(run=coach)
     commands.add_parser("export").set_defaults(run=lambda a: print("Exported", storage.export_public(), "calls"))
     for name, module in (("evaluate", "evaluation.evaluate"), ("compare", "evaluation.compare_models"),
                          ("capacity", "evaluation.capacity")):
