@@ -87,7 +87,8 @@ def disclosures(facts, call, config, item):
 def mis_selling(facts, call, config, item):
     bad = facts["mis_selling"]
     if bad.sure:
-        return "FAIL", f"Possible mis-selling: {names(dict(bad.sure))}.", [turn for _, turn in bad.sure]
+        claims = [config.policy["mis_selling"][label] for label in dict(bad.sure)]
+        return "FAIL", "Possible mis-selling: " + "; ".join(claims) + ".", [turn for _, turn in bad.sure]
     if not bad.complete or not facts["products"].complete:
         return "UNSURE", CANNOT_TELL, []
     if not facts["products"].sure:

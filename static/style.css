@@ -92,7 +92,7 @@ summary { color: var(--blue); cursor: pointer; padding: .2rem 0; }
 .bar { background: var(--blue); height: 100%; }
 
 /* Agents and accuracy */
-.agent, .report { border-top: 1px solid var(--line); margin-top: 1.5rem; }
+.coach, .report { border-top: 1px solid var(--line); margin-top: 1.5rem; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; margin: .75rem 0; }
 th, td { text-align: left; vertical-align: top; padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--line); }

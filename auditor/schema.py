@@ -49,6 +49,7 @@ class AuditResult(BaseModel):
     score_high: Optional[float] = None
     risk: str = ""
     main_reason: str = ""
+    main_item: str = ""            # the checklist item behind main_reason
     model: str = ""
     mode: str = "both"
     source: Literal["live", "saved"] = "live"

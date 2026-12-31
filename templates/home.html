@@ -35,7 +35,7 @@
 <ol class="queue">
   {% for name, r in rows %}
   {# The first item that explains the risk also gives us the line to read. #}
-  {% set reason = r["items"] | selectattr("name", "equalto", r.main_reason.split(":")[0]) | first %}
+  {% set reason = r["items"] | selectattr("item_id", "equalto", r.main_item) | first %}
   <li class="{{ r.risk | lower | replace(' ', '-') }}">
     <div class="verdict">
       <span class="risk">{{ r.risk }}</span>

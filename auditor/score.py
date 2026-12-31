@@ -21,18 +21,18 @@ def score_call(items, config):
 
 
 def risk_and_reason(items, score, low, config):
-    """Return (risk band, one-line reason for the review list)."""
+    """Return (risk band, one-line reason for the review list, the item behind it)."""
     critical = {item["id"] for item in config.items if item["critical"]}
     for status, band in (("FAIL", "High risk"), ("UNSURE", "Needs review"), ("PARTIAL", "Needs review")):
         hits = [i for i in items if i.item_id in critical and i.status == status]
         if hits:
             others = f" (+{len(hits) - 1} more)" if len(hits) > 1 else ""
-            return band, f"{hits[0].name}: {hits[0].reason}{others}"
+            return band, f"{hits[0].name}: {hits[0].reason}{others}", hits[0].item_id
     if score is None:
-        return "Needs review", "Nothing could be decided, so this call was not scored."
+        return "Needs review", "Nothing could be decided, so this call was not scored.", ""
     worst = next((i for status in ("FAIL", "PARTIAL", "UNSURE") for i in items if i.status == status), None)
     reason = f"{worst.name}: {worst.reason}" if worst else "No problem found."
-    return ("Needs review" if low < config.checklist["risk"]["review_below_score"] else "Low risk"), reason
+    return ("Needs review" if low < config.checklist["risk"]["review_below_score"] else "Low risk"), reason, worst.item_id if worst else ""
 
 
 def review_order(result, config):

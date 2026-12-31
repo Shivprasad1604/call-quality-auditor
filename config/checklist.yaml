@@ -9,7 +9,7 @@ items:
   - {id: C1, name: Greeting,              rule: greeting,     weight: 10, critical: false}
   - {id: C2, name: Verification,          rule: verification, weight: 20, critical: true}
   - {id: C3, name: Mandatory disclosures, rule: disclosures,  weight: 20, critical: true}
-  - {id: C4, name: No mis-selling,        rule: mis_selling,  weight: 20, critical: true}
+  - {id: C4, name: Honest selling,        rule: mis_selling,  weight: 20, critical: true}
   - {id: C5, name: Resolution,            rule: resolution,   weight: 15, critical: false}
   - {id: C6, name: Protects secrets,      rule: secrets,      weight: 10, critical: true}
   - {id: C7, name: Professional conduct,  rule: conduct,      weight: 5,  critical: false}

@@ -32,7 +32,8 @@ def add_notes(items, call, config):
 def finish(result, config):
     """Work out score, range, risk and reason from the item results."""
     result.score, result.score_low, result.score_high = score_call(result.items, config)
-    result.risk, result.main_reason = risk_and_reason(result.items, result.score, result.score_low, config)
+    result.risk, result.main_reason, result.main_item = risk_and_reason(
+        result.items, result.score, result.score_low, config)
     return result
 
 

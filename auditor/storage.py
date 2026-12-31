@@ -21,14 +21,15 @@ def file_name(call_id):
     return f"{safe}-{hashlib.sha256(call_id.encode()).hexdigest()[:6]}.json"
 
 
-def save(result, folder=LOCAL):
+def save(result, folder=None):
+    folder = folder or LOCAL
     (folder / "calls").mkdir(parents=True, exist_ok=True)
     (folder / "calls" / file_name(result.call.call_id)).write_text(
         result.model_dump_json(indent=1) + "\n", encoding="utf-8")
 
 
-def load_all(folder=LOCAL):
-    results = []
+def load_all(folder=None):
+    folder, results = folder or LOCAL, []
     for path in sorted((folder / "calls").glob("*.json")):
         try:
             result = AuditResult.model_validate_json(path.read_text(encoding="utf-8"))
