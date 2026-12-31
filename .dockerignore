@@ -1,0 +1,12 @@
+.git
+.venv
+.cache
+.env
+.vercel
+.pytest_cache
+**/__pycache__
+results/local
+results/tmp
+data/labels
+tests
+*.pdf

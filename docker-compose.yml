@@ -1,0 +1,34 @@
+# docker compose up        then open http://localhost:8000
+#
+# The dashboard opens straight away with saved results. The first start also
+# downloads the model in the background; until that finishes, new checks say so.
+services:
+  dashboard:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+    volumes:
+      - ./results/local:/app/results/local   # your checks and decisions stay on this computer
+      - ./config:/app/config:ro              # edit the YAML files without rebuilding
+    depends_on: [ollama]
+
+  ollama:
+    image: ollama/ollama:0.40.26
+    volumes: ["models:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 20
+
+  # Runs once: downloads the model named in config/settings.yaml, then stops.
+  get-model:
+    image: ollama/ollama:0.40.26
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "qwen3:4b-instruct"]
+    depends_on:
+      ollama: {condition: service_healthy}
+
+volumes:
+  models:
