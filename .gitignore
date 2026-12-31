@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.cache/
+results/local/
+results/tmp/
+.vercel/
+FDE Take-Home Assignment*.pdf
