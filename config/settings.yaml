@@ -1,0 +1,20 @@
+model:
+  name: qwen3:4b-instruct
+  temperature: 0
+  seed: 7
+  # Tokens the model can see at once. Set on every request, because Ollama's
+  # default can silently drop text. Code checks that each prompt fits.
+  num_ctx: 4096
+  num_predict: 300        # longest answer allowed
+  timeout_seconds: 120
+  keep_alive: 10m
+windows:
+  # Rough token budget for transcript lines in one request. Longer calls are
+  # split into overlapping windows. Text is never cut silently.
+  transcript_tokens: 2600
+  overlap_turns: 6
+confirm:
+  neighbours: 2           # lines shown before and after a doubtful line
+decide:
+  # With more doubtful lines than this on one item, a person decides.
+  max_doubtful: 6
