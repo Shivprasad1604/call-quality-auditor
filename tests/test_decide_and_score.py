@@ -70,6 +70,10 @@ def test_model_alone_cannot_dismiss_exact_wording(fake_audit, good_lines):
     assert status(fake_audit(call, {"secrets": []}, confirm="yes"), "C6") == "FAIL"
 
 
+def test_disputed_disclosure_is_not_called_missing(fake_audit, good_lines):
+    assert status(fake_audit(make_call(good_lines), {"disclosures": []}, confirm="no"), "C3") == "UNSURE"
+
+
 def test_doubt_that_cannot_change_the_answer_is_ignored(fake_audit, good_lines):
     # Line 6 is a customer line after verification: sharing at 5 is already fine either way.
     call = make_call(good_lines + [("agent", "Anything else on your account?")])

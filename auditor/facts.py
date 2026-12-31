@@ -14,9 +14,9 @@ from auditor.model_client import ModelError
 BY_LABEL = ("greeting", "identity", "products", "disclosures")  # one line per category is enough
 BY_LINE = ("exposure", "mis_selling", "secrets", "conduct")      # every line matters
 
-# For these, one line is enough to fail an item. A missed problem costs more than an extra
-# review, so the model alone may not dismiss exact wording that code found. A person decides.
-FAILURES = ("mis_selling", "secrets", "conduct")
+# Patterns for these are precise, and a wrong "no" would hide a problem or accuse an agent
+# unfairly. So the model alone may not dismiss exact wording that code found. A person decides.
+PRECISE = ("identity", "disclosures", "mis_selling", "secrets", "conduct")
 
 
 @dataclass
@@ -91,7 +91,7 @@ class Collector:
                               self.config.settings["confirm"]["neighbours"])
             if answer == "yes":
                 result.sure.append(hit)
-            elif answer is None or (name in FAILURES and hit in signals):
+            elif answer is None or (name in PRECISE and hit in signals):
                 result.doubtful.append(hit)
         result.sure.sort(key=lambda hit: hit[1])
         return result

@@ -39,6 +39,7 @@ LINE_QUESTIONS = {
 # Extra help for the model, added after the policy wording. The policy itself stays plain.
 # Example phrases are invented and do not appear in any sample call.
 HINTS = {
+    "recording": "'this is a recorded line' or 'recorded for quality' also counts",
     "agent_name": "a first name is enough, such as 'Zubeda here', 'Zubeda from the bank' or 'main Zubeda bol rahi hoon'",
     "account_detail": "the KYC status or expiry date of this customer also counts",
     "false_free": "loans, cards and policies normally have charges, so 'totally free' counts",

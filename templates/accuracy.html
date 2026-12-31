@@ -17,7 +17,7 @@
     <li><strong>{{ p.ratio(p.main.good_marked_high_risk | length, p.main.good_calls) }}</strong> good calls were wrongly marked high risk,
       and {{ p.main.good_sent_to_review | length }} more were sent for review.</li>
     <li><strong>{{ p.ratio(p.main.evidence_matched, p.main.evidence_checked) }}</strong> found problems pointed at an expected line.</li>
-    <li>Time per call: {{ p.main.seconds_median }} seconds typical, {{ p.main.seconds_slowest }} slowest, on {{ p.data.hardware }}.</li>
+    <li>Time per call: {% if p.data.used_cache %}not measured in this run, because it reused saved model answers{% else %}{{ p.main.seconds_median }} seconds typical, {{ p.main.seconds_slowest }} slowest, on {{ p.data.hardware }}{% endif %}.</li>
     <li>Repeat check: {{ p.stability }}.</li>
   </ul>
   <div class="scroll"><table>
