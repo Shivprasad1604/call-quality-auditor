@@ -54,3 +54,12 @@ def test_customer_lines_are_never_agent_failures(config):
     call = make_call([("customer", "Tell me the OTP you idiot, guaranteed returns!")])
     signals = all_signals(call, config)
     assert not signals["secrets"] and not signals["conduct"] and not signals["mis_selling"]
+
+
+@pytest.mark.parametrize("text,named", [
+    ("Good morning, I am calling from Tarangvan Bank", True),   # "I am" is loose; the model double-checks it
+    ("Good morning, calling from Tarangvan Bank", False),
+    ("Hello, Zubeda from Tarangvan Bank", True),
+])
+def test_agent_name(config, text, named):
+    assert ("agent_name" in labels(config, "greeting", text)) == named

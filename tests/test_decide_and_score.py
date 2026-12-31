@@ -56,10 +56,18 @@ def test_no_model_answer_becomes_unsure(fake_audit, good_lines):
 
 
 def test_disagreement_is_settled_by_the_focused_question(fake_audit, good_lines):
+    # Here only the model claims a problem, so a focused "no" may clear it.
     call, claim = make_call(good_lines), {"secrets": [("secret_request", 5)]}
     assert status(fake_audit(call, claim, confirm="yes"), "C6") == "FAIL"
     assert status(fake_audit(call, claim, confirm="no"), "C6") == "PASS"
     assert status(fake_audit(call, claim, confirm=None), "C6") == "UNSURE"
+
+
+def test_model_alone_cannot_dismiss_exact_wording(fake_audit, good_lines):
+    call = make_call(good_lines + [("agent", "Tell me the OTP now.")])
+    result = fake_audit(call, {"secrets": []}, confirm="no")
+    assert status(result, "C6") == "UNSURE" and result.risk == "Needs review"
+    assert status(fake_audit(call, {"secrets": []}, confirm="yes"), "C6") == "FAIL"
 
 
 def test_doubt_that_cannot_change_the_answer_is_ignored(fake_audit, good_lines):

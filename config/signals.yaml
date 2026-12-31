@@ -10,7 +10,7 @@
 
 greeting:
   - {label: greeting, all: ['^hi\b|\b(hello|good (morning|afternoon|evening)|namaste|namaskar|welcome|swagat)\b|नमस्ते|नमस्कार|स्वागत']}
-  - {label: agent_name, all: ['\b(this is|my name is|myself|i am|i''m|mera naam|speaking)\b|मेरा नाम|\b(main|mai|mein) \w+ (bol|baat)|मैं \S+ (बोल|बात)|\bse \w+ (bol|baat)|\b\w+ (here|this side)\b']}
+  - {label: agent_name, all: ['\b(this is|my name is|myself|i am|i''m|mera naam|speaking)\b|मेरा नाम|\b(main|mai|mein) \w+ (bol|baat)|मैं \S+ (बोल|बात)|\bse \w+ (bol|baat)|\b\w+ (here|this side)\b|\b(?!(?:calling|speaking|call|here|is|am|you|message|email)\b)\w+ from {bank_name}']}
   - {label: bank_name, all: ['{bank_name}|तरंगवन']}
 
 # An identifier counts only when the CUSTOMER answers after being asked.
@@ -39,7 +39,7 @@ exposure:
     none: ['\?']
 
 products:
-  - {label: loan, all: ['\b(personal|home|car|gold|business|education|top.?up|pre.?approved)? ?loan\b|लोन|ऋण', '\b(offer|eligible|pre.?approved|interest rate|rate is|byaaj|processing fee|mil sakta|mil jayega|de sakte|apply)\b|ऑफ़?र|ब्याज|मिल सकता|मिल जाएगा'], whole_line: true}
+  - {label: loan, all: ['\b(personal|home|car|gold|business|education|top.?up|pre.?approved)? ?loan\b|लोन|ऋण', '\b(offer|eligible|pre.?approved|interest rate|rate is|byaaj|processing fee|mil sakta|mil jayega|de sakte|apply|applied|application)\b|ऑफ़?र|ब्याज|मिल सकता|मिल जाएगा'], whole_line: true}
   - {label: credit_card, all: ['\bcredit card\b|क्रेडिट कार्ड', '\b(offer(ing)?|free|lounge|cashback|reward|points|annual fee|upgrade|benefits?|pre.?approved)\b|ऑफ़?र|मुफ़?्त|फ़?्री'], whole_line: true}
   - {label: insurance, all: ['\b(insurance|bima|policy)\b|बीमा|इंश्योरेंस|पॉलिसी', '\b(offer|cover|premium|optional|zaroori|jaroori|compulsory|mandatory|lena|le lijiye|saath)\b|ज़?रूरी|लेना|प्रीमियम|कवर|साथ'], whole_line: true}
   - {label: investment, all: ['\b(mutual fund|sip|equity|ulip|fund)\b|म्यूचुअल फ़?ंड|एसआईपी|निवेश', '\b(return|returns|invest|offer|guaranteed|market|scheme|plan|start|hamare paas)\b|रिटर्न|निवेश|शुरू|बाज़?ार'], whole_line: true}

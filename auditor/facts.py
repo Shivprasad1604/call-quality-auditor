@@ -14,6 +14,10 @@ from auditor.model_client import ModelError
 BY_LABEL = ("greeting", "identity", "products", "disclosures")  # one line per category is enough
 BY_LINE = ("exposure", "mis_selling", "secrets", "conduct")      # every line matters
 
+# For these, one line is enough to fail an item. A missed problem costs more than an extra
+# review, so the model alone may not dismiss exact wording that code found. A person decides.
+FAILURES = ("mis_selling", "secrets", "conduct")
+
 
 @dataclass
 class Fact:
@@ -23,14 +27,16 @@ class Fact:
 
 
 def meanings_for(name, policy):
-    """The plain-word meaning of each category, from policy.yaml."""
-    return {
+    """The plain-word meaning of each category, from policy.yaml, plus a hint for the model."""
+    meanings = {
         "greeting": policy["greeting"]["parts"],
         "identity": {k: f"the customer gives their {v}" for k, v in policy["verification"]["identifiers"].items()},
         "exposure": policy["verification"]["exposure"],
         "products": {k: f"the agent offers or tries to sell {v}" for k, v in policy["products"].items()},
         "mis_selling": policy["mis_selling"], "secrets": policy["secrets"], "conduct": policy["conduct"],
     }[name]
+    return {label: text + (f" ({questions.HINTS[label]})" if label in questions.HINTS else "")
+            for label, text in meanings.items()}
 
 
 class Collector:
@@ -83,7 +89,7 @@ class Collector:
                               self.config.settings["confirm"]["neighbours"])
             if answer == "yes":
                 result.sure.append(hit)
-            elif answer is None:
+            elif answer is None or (name in FAILURES and hit in signals):
                 result.doubtful.append(hit)
         result.sure.sort(key=lambda hit: hit[1])
         return result

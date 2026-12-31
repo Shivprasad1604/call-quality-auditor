@@ -20,7 +20,7 @@ LABEL_QUESTIONS = {
                              "details. If the agent only asks and the customer does not give it, use 0. "
                              "Giving only a name does not count."),
     "products": ("agent", "Find the first AGENT line where the agent offers or recommends each of these, or "
-                          "explains its price or benefits to someone who may take it. Use 0 if the product is "
+                          "explains its price, terms or benefits to someone who may take it or has applied for it. Use 0 if the product is "
                           "not offered. A product the customer already has does not count."),
     "disclosures": ("agent", "Find the AGENT line where each of these is clearly said. A vague phrase such as "
                              "'some charges may be there' does not count. Use 0 if it is never said."),
@@ -36,9 +36,18 @@ LINE_QUESTIONS = {
     "conduct": "List the AGENT lines where the agent is rude in one of these ways. Being brief, direct or "
                "unable to help is not rude. Rude words said by the customer must not be listed.",
 }
+# Extra help for the model, added after the policy wording. The policy itself stays plain.
+# Example phrases are invented and do not appear in any sample call.
+HINTS = {
+    "agent_name": "a first name is enough, such as 'Zubeda here', 'Zubeda from the bank' or 'main Zubeda bol rahi hoon'",
+    "account_detail": "the KYC status or expiry date of this customer also counts",
+    "false_free": "loans, cards and policies normally have charges, so 'totally free' counts",
+    "hidden_charge": "changing the subject or 'do not worry about it' counts when the customer asked about charges",
+    "insult": "calling the customer stupid or uneducated, or abusive language, in any language",
+}
 OUTCOMES = {
-    "solved": "the agent answered the question or fixed the problem during the call",
-    "next_step": "it is not finished yet, but the agent said what will happen next",
+    "solved": "by the end of the call the question was answered or the problem was fixed",
+    "next_step": "it is not finished when the call ends, but the agent said what will happen next",
     "not_solved": "the agent gave no answer and no useful next step",
     "no_request": "the customer never asked for anything and had no problem",
 }
@@ -139,7 +148,7 @@ def ask_confirm(client, call, turn, meaning, neighbours):
 
 def ask_outcome(client, turns):
     """What the customer wanted and how it ended. Returns a dict or None."""
-    question = ("What happened to the customer's request or problem?\n" + bullet_list(OUTCOMES) +
+    question = ("How did the customer's main request or problem stand at the END of the call?\n" + bullet_list(OUTCOMES) +
                 "\nAlso give: line = the AGENT line that shows this (0 if none); "
                 "owner_named = true if it is clear who will do the next step (the agent, a team, or the customer); "
                 "time_given = true if a day, date, time or number of days is given for it.")
