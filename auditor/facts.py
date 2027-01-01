@@ -83,6 +83,8 @@ class Collector:
         both = {key(h) for h in signals} & {key(h) for h in model}
         if name == "greeting":  # introductions use fixed phrases, so code's finding stands
             both = {key(h) for h in signals}
+        if name == "disclosures":  # so does a recording notice, such as "on a recorded line"
+            both |= {label for label, _ in signals if label == "recording"}
         result = Fact(sure=[hit for hit in signals if key(hit) in both])
         for hit in dict.fromkeys(h for h in signals + model if key(h) not in both):
             if name in BY_LABEL and any(hit[0] == label for label, _ in result.sure):

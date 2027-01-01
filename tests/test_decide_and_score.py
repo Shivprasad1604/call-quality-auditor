@@ -70,8 +70,18 @@ def test_model_alone_cannot_dismiss_exact_wording(fake_audit, good_lines):
     assert status(fake_audit(call, {"secrets": []}, confirm="yes"), "C6") == "FAIL"
 
 
-def test_disputed_disclosure_is_not_called_missing(fake_audit, good_lines):
-    assert status(fake_audit(make_call(good_lines), {"disclosures": []}, confirm="no"), "C3") == "UNSURE"
+def test_disputed_disclosure_is_not_called_missing(fake_audit):
+    lines = [("agent", "Hello, this is Nisha from Tarangvan Bank on a recorded line."), ("customer", "Yes?"),
+             ("agent", "We offer a personal loan. The interest rate is 12 percent."),
+             ("agent", "Processing fee is 1 percent. Approval depends on document checks.")]
+    model = {"products": [("loan", 3)], "disclosures": []}
+    assert status(fake_audit(make_call(lines), model, confirm="no"), "C3") == "UNSURE"
+
+
+def test_recording_notice_is_a_fixed_phrase_so_code_settles_it(fake_audit, good_lines):
+    assert status(fake_audit(make_call(good_lines), {"disclosures": []}, confirm="no"), "C3") == "PASS"
+    silent = [("agent", "Hello, this is Nisha from Tarangvan Bank.")] + good_lines[1:]
+    assert status(fake_audit(make_call(silent), {"disclosures": []}, confirm="no"), "C3") == "FAIL"
 
 
 def test_doubt_that_cannot_change_the_answer_is_ignored(fake_audit, good_lines):

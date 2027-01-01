@@ -52,4 +52,6 @@ From `results/test_run_1.json`, the first run on 18 unseen calls: 112 of 126 dec
 
 ## In the live-model tests
 
-8 of 9 passed (`results/live_tests.txt`). The failure: the model does not accept "on a recorded line" as a recording notice. It should be PASS.
+With the frozen code, 8 of 9 passed. The failure: the model did not accept "on a recorded line" as a recording notice, so the item became UNSURE instead of PASS.
+
+Fixed on 1 January 2027: a recording notice matched by code is now final, like a greeting. All 9 pass (`results/live_tests.txt`). This fix can only settle items that were UNSURE, and it came from this test, not from the 18 test calls.
