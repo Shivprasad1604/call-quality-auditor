@@ -17,16 +17,21 @@ def asset_version():
 
 
 def signal(result):
+    """The signature strip of a finished call."""
+    return strip(result.call, result.items)
+
+
+def strip(call, results=()):
     """One bar per transcript line: height = text length, colour = the worst problem quoting it.
     This is a picture of the transcript. It is not audio."""
-    longest = max((len(t.text) for t in result.call.turns), default=1) or 1
+    longest = max((len(t.text) for t in call.turns), default=1) or 1
     marks = {}  # line number -> [(status, item)]
-    for item in result.items:
+    for item in results:
         if item.status in PROBLEMS:
             for evidence in item.evidence:
                 marks.setdefault(evidence.turn, []).append(item)
     bars = []
-    for turn in result.call.turns:
+    for turn in call.turns:
         items = sorted(marks.get(turn.turn, []), key=lambda i: PROBLEMS.index(i.status))
         bars.append({"turn": turn.turn, "speaker": turn.speaker, "text": turn.text, "items": items,
                      "height": max(12, round(100 * len(turn.text) / longest)),
@@ -46,7 +51,16 @@ def overview(results):
     bands = [{"from": low, "to": low + 10 if low < 90 else 100, "calls": []} for low in range(0, 100, 10)]
     for r in sorted((r for r in results if r.score is not None), key=lambda r: (RISKS.index(r.risk), r.score)):
         bands[min(int(r.score // 10), 9)]["calls"].append(r)
-    return {"counts": [(risk, sum(r.risk == risk for r in results)) for risk in RISKS],
+    counts = [(risk, sum(r.risk == risk for r in results)) for risk in RISKS]
+    agents = sorted({r.call.agent_id for r in results if r.call.agent_id})
+    ring, start = [], 0  # donut slices, as percentages of the circle
+    for risk, count in counts:
+        share = 100 * count / len(results) if results else 0
+        ring.append({"risk": risk, "count": count, "share": share, "start": start})
+        start += share
+    return {"counts": counts, "ring": ring, "scores": sorted(scores),
+            "by_agent": {risk: [(a, sum(r.risk == risk and r.call.agent_id == a for r in results)) for a in agents]
+                         for risk in RISKS},
             "median": median(scores) if scores else None, "bands": bands, "not_scored": len(results) - len(scores)}
 
 

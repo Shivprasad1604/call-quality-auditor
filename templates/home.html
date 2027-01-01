@@ -11,27 +11,44 @@
 </div>
 
 <section class="kpis" aria-label="Summary">
-  <div class="kpi"><span>Calls audited</span><b class="num" data-count>{{ total }}</b></div>
+  <a class="kpi" href="/" data-pick=""><span>Calls audited</span><b class="num" data-count>{{ total }}</b>
+    <span class="mini ticks">{% for risk, count in stats.counts %}{% for n in range(count) %}<i class="{{ ui.tone(risk) }}"></i>{% endfor %}{% endfor %}</span><small>Each tick is one call</small></a>
   {% for risk, count in stats.counts %}
-  <a class="kpi {{ ui.tone(risk) }}" href="/?risk={{ risk | urlencode }}"><span>{{ risk }}</span><b class="num" data-count>{{ count }}</b><small>{{ count }} of {{ total }} calls</small></a>
+  <a class="kpi {{ ui.tone(risk) }}" href="/?risk={{ risk | urlencode }}" data-pick="{{ risk }}" data-risk="{{ risk }}"><span>{{ risk }}</span><b class="num" data-count>{{ count }}</b>{% set top = [1, stats.by_agent[risk] | map(attribute=1) | max | default(1)] | max %}
+    <span class="mini columns">{% for agent, n in stats.by_agent[risk] %}<i{% if not n %} class="zero"{% endif %} style="--h:{{ 100 * n / top }}%" data-tip="Agent {{ agent }}" data-tip-note="{{ n }} {{ 'call' if n == 1 else 'calls' }}: {{ risk | lower }}"></i>{% endfor %}</span><small>Calls per agent</small></a>
   {% endfor %}
-  <div class="kpi"><span>Median score</span><b class="num">{{ "%.1f" | format(stats.median) if stats.median is not none else "None" }}</b><small>out of 100</small></div>
+  <div class="kpi"><span>Median score</span><b class="num">{{ "%.1f" | format(stats.median) if stats.median is not none else "None" }}</b>
+    <span class="mini rug">{% for s in stats.scores %}<i style="left:{{ s }}%"></i>{% endfor %}{% if stats.median is not none %}<b style="left:{{ stats.median }}%"></b>{% endif %}</span><small>Every score, 0 to 100</small></div>
 </section>
 
+<div class="charts">
+<section class="panel" aria-labelledby="ring">
+  <h2 id="ring">Risk mix</h2>
+  <div class="ring">
+    <svg viewBox="0 0 120 120" role="group" aria-label="Calls by risk">
+      <circle class="ring-base" cx="60" cy="60" r="48"></circle>
+      {% for s in stats.ring if s.count %}<a href="/?risk={{ s.risk | urlencode }}" data-pick="{{ s.risk }}" data-risk="{{ s.risk }}" class="{{ ui.tone(s.risk) }}" aria-label="{{ s.risk }}: {{ s.count }} of {{ total }} calls" data-center="{{ s.count }}" data-center-note="{{ s.risk }}">
+        <circle cx="60" cy="60" r="48" pathLength="100" style="--len:{{ [s.share - 1.2, 0.8] | max }};--start:{{ -s.start }}"></circle></a>{% endfor %}
+    </svg>
+    <p data-ring-center><b class="num" data-rest="{{ total }}">{{ total }}</b><span data-rest="calls">calls</span></p>
+  </div>
+  <ul class="ring-list">{% for s in stats.ring %}<li><a href="/?risk={{ s.risk | urlencode }}" data-pick="{{ s.risk }}" data-risk="{{ s.risk }}" class="{{ ui.tone(s.risk) }}"><i></i>{{ s.risk }}<b class="num">{{ s.count }}</b></a></li>{% endfor %}</ul>
+</section>
 <section class="panel" aria-labelledby="spread">
   <div class="panel-head"><div><h2 id="spread">Score and risk</h2>
     <p>Each block is one call. One critical failure makes a call high risk, even with a good score.</p></div>
-    <ul class="legend">{% for risk, count in stats.counts %}<li class="{{ ui.tone(risk) }}"><i></i>{{ risk }}</li>{% endfor %}</ul></div>
+    </div>
   <div class="spread">
     {% for band in stats.bands %}
     <div class="spread-col"><div class="spread-stack">
-      {% for r in band.calls %}<a href="/calls/{{ slug(r) }}" class="{{ ui.tone(r.risk) }}" style="--i:{{ loop.index }}" aria-label="{{ r.call.call_id }}, {{ r.risk }}, score {{ '%g' | format(r.score) }}"
+      {% for r in band.calls %}<a href="/calls/{{ slug(r) }}" class="{{ ui.tone(r.risk) }}" data-risk="{{ r.risk }}" data-id="{{ r.call.call_id }}" style="--i:{{ loop.index }}" aria-label="{{ r.call.call_id }}, {{ r.risk }}, score {{ '%g' | format(r.score) }}"
         data-tip="{{ r.call.call_id }}" data-tip-note="{{ r.risk }}, score {{ '%g' | format(r.score) }}"></a>{% endfor %}
     </div><span class="num">{{ band.from }}{% if loop.last %} to 100{% endif %}</span></div>
     {% endfor %}
   </div>
   {% if stats.not_scored %}<p class="muted">{{ stats.not_scored }} calls are not scored and not shown here.</p>{% endif %}
 </section>
+</div>
 
 <form class="filters" method="get" action="/" data-live="#results">
   <label><span>Risk</span>
@@ -69,7 +86,7 @@
   </tr></thead>
   {% for name, r in rows %}
   {% set found = problems_of(r) %}
-  <tbody data-order="{{ loop.index }}" data-call="{{ r.call.call_id }}" data-score="{{ r.score if r.score is not none else -1 }}">
+  <tbody data-risk="{{ r.risk }}" data-order="{{ loop.index }}" data-call="{{ r.call.call_id }}" data-score="{{ r.score if r.score is not none else -1 }}">
     <tr class="call-row">
       <td>{{ ui.risk_badge(r.risk) }}</td>
       <td><a class="call-link num" href="/calls/{{ name }}">{{ r.call.call_id }}</a><small>{{ r.call.agent_id or "No agent ID" }}, {{ r.call.language }}</small></td>

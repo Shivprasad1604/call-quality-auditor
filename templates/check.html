@@ -25,6 +25,7 @@
     <div class="editor-body"><pre class="gutter num" aria-hidden="true">1</pre><textarea id="text" name="text" rows="14" spellcheck="false" placeholder="Agent: Good morning, this call is recorded.&#10;Customer: Hello.">{{ text }}</textarea></div>
     <div class="editor-foot" data-stats aria-live="polite">Start each line with Agent: or Customer:</div>
   </div>
+  {% if not names %}<figure class="stage" data-stage>{{ ui.wave([], "idle") }}<figcaption>The shape of your transcript appears here as you type. One bar per line.</figcaption></figure>{% endif %}
   <div class="studio-go"><button class="button primary large">{{ ui.icon("audio-lines") }}Check this call</button>
     <p class="muted">The check runs live on this computer. It takes about a minute with a graphics card and 5 minutes or more without one.</p></div>
   </div>

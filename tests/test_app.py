@@ -38,7 +38,7 @@ def test_transcript_cannot_run_code_and_secrets_are_masked(site):
 def test_only_our_own_scripts_may_run(site):
     reply = site.get(link(site))
     assert "script-src 'self'" in reply.headers["content-security-policy"]
-    assert reply.text.count("<script") == 2 and " onclick=" not in reply.text
+    assert reply.text.count("<script") == 3 and " onclick=" not in reply.text
 
 
 def test_search_lists_calls_and_masks_secrets(site):
@@ -110,3 +110,21 @@ def test_overview_counts_every_call_once(site):
     stats = views.overview(results)
     assert sum(count for _, count in stats["counts"]) == len(results)
     assert sum(len(band["calls"]) for band in stats["bands"]) + stats["not_scored"] == len(results)
+
+
+def test_overview_charts_agree_with_each_other(site, tmp_path, fake_audit, good_lines):
+    import views
+    asks = ("agent", "Tell me the OTP.")
+    for n, (agent, lines) in enumerate([("A-1", good_lines), ("A-2", good_lines), ("A-2", good_lines + [asks]), (None, good_lines)]):
+        storage.save(fake_audit(make_call(lines, agent_id=agent, call_id=f"N-{n}")), tmp_path / "local")
+    results = web.get_results()
+    stats = views.overview(results)
+    assert len(results) == 5 and len({r.risk for r in results}) > 1
+    assert sum(s["share"] for s in stats["ring"]) == pytest.approx(100)
+    for before, after in zip(stats["ring"], stats["ring"][1:]):
+        assert after["start"] == pytest.approx(before["start"] + before["share"])
+    named = [r for r in results if r.call.agent_id]
+    assert sum(n for row in stats["by_agent"].values() for _, n in row) == len(named)
+    page = site.get("/").text
+    assert page.count('class="pill"') == 1  # two would break the move between pages
+    assert all(f'data-id="{r.call.call_id}"' in page for r in results if r.score is not None)

@@ -16,6 +16,9 @@
 {% endmacro %}
 
 {# The signature strip: one bar per line, agent above the middle, customer below. #}
-{% macro strip(r) %}<span class="strip" role="img" aria-label="{{ r.call.turns | length }} lines">
-{%- for b in signal(r) %}<i class="{{ b.speaker }} {{ tone(b.status) if b.status }}" style="--h:{{ b.height }}%"></i>{% endfor -%}
+{% macro strip(r) %}<span class="strip" aria-hidden="true">
+{%- for b in signal(r) %}{% if b.status %}<a tabindex="-1" href="/calls/{{ slug(r) }}#line-{{ b.turn }}" class="{{ b.speaker }} {{ tone(b.status) }}" style="--h:{{ b.height }}%;--i:{{ loop.index }}" data-tip="Line {{ b.turn }}: {{ b['items'][0].name }}" data-tip-note="{{ b.text | truncate(110) }}"></a>{% else %}<i class="{{ b.speaker }}" style="--h:{{ b.height }}%;--i:{{ loop.index }}"></i>{% endif %}{% endfor -%}
 </span>{% endmacro %}
+
+{# The large waveform in the audit studio. It is drawn from the real transcript lines. #}
+{% macro wave(bars, state) %}<div class="wave {{ state }}" aria-hidden="true">{% for b in bars %}<i class="{{ b.speaker }} {{ tone(b.status) if b.status }}" style="--h:{{ b.height }}%;--i:{{ loop.index }}"></i>{% endfor %}</div>{% endmacro %}

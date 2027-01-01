@@ -27,7 +27,7 @@ STATUSES = ["PASS", "PARTIAL", "FAIL", "NOT_APPLICABLE"]
 app = FastAPI(title="Call Quality Auditor", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 templates = Jinja2Templates(directory=ROOT / "templates")
-templates.env.globals.update(signal=views.signal, problems_of=views.problems_of, slug=lambda r: slug(r), WORDS=views.WORDS,
+templates.env.globals.update(signal=views.signal, strip_of=views.strip, problems_of=views.problems_of, slug=lambda r: slug(r), WORDS=views.WORDS,
                              version=views.asset_version())
 jobs = {}                      # live checks in this process: job id -> progress
 model_lock = threading.Lock()  # one live check at a time, because the laptop runs one model
@@ -157,7 +157,8 @@ async def check_start(request: Request, file: UploadFile | None = File(None), te
     except LoadError as error:
         return page(request, "check", 400, error=str(error), names=[], text=text, filename="")
     job_id = uuid.uuid4().hex
-    jobs[job_id] = {"total": len(calls), "done": [], "errors": errors, "finished": False, "started": time.time()}
+    jobs[job_id] = {"total": len(calls), "done": [], "errors": errors, "finished": False, "started": time.time(),
+                    "calls": calls, "results": [], "client": None}
     threading.Thread(target=run_job, args=(jobs[job_id], calls), daemon=True).start()
     return RedirectResponse(f"/jobs/{job_id}", status_code=303)
 
@@ -170,8 +171,10 @@ def run_job(job, calls):
             client, problem = connect(config, use_cache=False)
             if problem:
                 job["errors"].append(problem + " Only the code checks ran, so most items need a person.")
+            job["client"] = client  # the page shows how many questions it has really answered
             for call in calls:
                 result = audit_call(call, config, client)
+                job["results"].append(result)
                 storage.save(result)
                 job["errors"] += result.errors
                 job["done"].append((slug(result), call.call_id, result.risk))
@@ -184,5 +187,6 @@ def run_job(job, calls):
 def job_progress(request: Request, job_id: str):
     if job_id not in jobs:
         raise HTTPException(404, "That check was not found. It may have ended when the program restarted.")
-    return page(request, "job", job=jobs[job_id],
+    job = jobs[job_id]
+    return page(request, "job", job=job, answers=job["client"].calls if job["client"] else 0,
                 seconds=int(time.time() - jobs[job_id]["started"]))

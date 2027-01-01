@@ -6,11 +6,13 @@
 {% block crumb %}<a href="/check">{{ ui.icon("arrow-left") }}Audit studio</a><strong>Live check</strong>{% endblock %}
 {% block content %}
 <section class="job {{ 'done' if job.finished }}" id="job" data-job="{{ 'finished' if job.finished else 'running' }}">
-  <span class="brand-mark big" aria-hidden="true">{% for n in range(17) %}<i></i>{% endfor %}</span>
+  {% if job.finished and job.results %}{% set last = job.results[-1] %}{{ ui.wave(signal(last), "revealed") }}
+  {% else %}{{ ui.wave(strip_of(job.calls[[job.done | length, job.total - 1] | min]), "ended" if job.finished else "scanning") }}{% endif %}
   <h1 role="status">{{ "Check finished" if job.finished else "Reading the call" }}</h1>
   <p class="lead"><b class="num">{{ job.done | length }}</b> of <b class="num">{{ job.total }}</b> calls done.{% if not job.finished %} Running for <b class="num" data-clock="{{ seconds }}">{{ seconds }} s</b>.{% endif %}</p>
+  {% if not job.finished %}<p class="answers" data-answers="{{ answers }}"><b class="num">{{ answers }}</b> questions answered by the small model for this call</p>{% endif %}
   {% if not job.finished %}<ol class="steps"><li><b>Read</b>Word patterns and the small model look for the same facts.</li><li><b>Settle</b>Where they disagree, one focused question is asked.</li><li><b>Decide</b>Code applies the checklist, copies the quotes and adds the score.</li></ol>
-  <p class="muted">This is how each call is handled, not live progress. Only finished calls are counted above.</p>{% endif %}
+  <p class="muted">The bars are the lines of your transcript. They pulse each time the small model answers a question. The steps above explain the method and are not live progress.</p>{% endif %}
   {% for error in job.errors %}<p class="notice bad">{{ ui.icon("triangle-alert") }}{{ error }}</p>{% endfor %}
   {% if job.done %}<ul class="job-results">{% for name, call_id, risk in job.done %}<li><a href="/calls/{{ name }}"><span class="num">{{ call_id }}</span>{{ ui.risk_badge(risk) }}<span>Open the findings</span>{{ ui.icon("chevron-right") }}</a></li>{% endfor %}</ul>{% endif %}
   {% if job.finished %}<p><a class="button" href="/check">Check another call</a></p>{% endif %}

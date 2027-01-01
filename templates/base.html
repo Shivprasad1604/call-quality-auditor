@@ -18,8 +18,10 @@
   <link rel="stylesheet" href="/static/style.css?v={{ version }}">
   <script src="/static/js/theme.js?v={{ version }}"></script>
   <script src="/static/js/app.js?v={{ version }}" defer></script>
+  <script src="/static/js/ambient.js?v={{ version }}" defer></script>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true"><div class="mesh a"></div><div class="mesh b"></div><div class="mesh c"></div><div class="dots"></div><div class="waves" data-waves></div></div>
   <a class="skip" href="#main">Skip to content</a>
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="/" aria-label="Call Quality Auditor, home">
@@ -29,7 +31,7 @@
     <nav aria-label="Pages">
       {% for link, key, label, symbol, hint in pages %}
       <a href="{{ link }}" title="{{ label }}" {% if active == key or (key == "home" and active == "call") or (key == "check" and active == "job") %}aria-current="page"{% endif %}>
-        {{ ui.icon(symbol) }}<span class="label">{{ label }}</span></a>
+        {% if active == key or (key == "home" and active == "call") or (key == "check" and active == "job") %}<i class="pill"></i>{% endif %}{{ ui.icon(symbol) }}<span class="label">{{ label }}</span></a>
       {% endfor %}
     </nav>
     <p class="sidebar-note label">Tarangvan Bank and every call here are invented. The system advises. A person decides.</p>

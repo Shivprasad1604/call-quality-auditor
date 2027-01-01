@@ -5,9 +5,16 @@ const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const one = (selector, from = document) => from.querySelector(selector);
 const all = (selector, from = document) => [...from.querySelectorAll(selector)];
+// Background waves and other parts listen for this small "something happened" signal.
+const pulse = (strength = 1) => dispatchEvent(new CustomEvent("signal", { detail: strength }));
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 
 // Change the page with a soft cross-fade where the browser supports it.
+// A short fade for table changes. A full page transition here would block clicks while it runs.
+function swap(box, change) {
+  change();
+  if (!calm.matches) box.animate([{ opacity: .35, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.2, .8, .2, 1)" });
+}
 function morph(change) {
   if (document.startViewTransition && !calm.matches) document.startViewTransition(change);
   else change();
@@ -130,11 +137,47 @@ if (filters) {
       const html = await (await fetch(address)).text();
       if (turn !== latest) return;  // a newer choice was made while waiting
       const fresh = one(filters.dataset.live, new DOMParser().parseFromString(html, "text/html"));
-      morph(() => results.replaceChildren(...fresh.childNodes));
+      swap(results, () => { results.replaceChildren(...fresh.childNodes); syncCharts(); });
+      pulse();
       history.replaceState(null, "", address);
     } catch { location.href = address; }
     results.classList.remove("loading");
   });
+}
+// The charts, the headline cards and the table all show the same selection.
+function syncCharts() {
+  const risk = filters.elements.risk.value, shown = new Set(all("tbody[data-call]").map((row) => row.dataset.call));
+  all("[data-pick]").forEach((link) => link.classList.toggle("picked", Boolean(risk) && link.dataset.pick === risk));
+  all(".spread-stack a").forEach((block) => block.classList.toggle("out", !shown.has(block.dataset.id)));
+}
+if (filters) {
+  syncCharts();
+  // A card, a donut slice or a legend row filters the table. Choosing it again clears the filter.
+  all("[data-pick]").forEach((link) => link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const select = filters.elements.risk;
+    if (!link.dataset.pick) filters.querySelectorAll("select").forEach((s) => { s.value = ""; });
+    else select.value = select.value === link.dataset.pick ? "" : link.dataset.pick;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }));
+  const center = one("[data-ring-center]");
+  const setCenter = (slice) => {
+    const [number, word] = center.children;
+    number.textContent = slice ? slice.dataset.center : number.dataset.rest;
+    word.textContent = slice ? slice.dataset.centerNote : word.dataset.rest;
+  };
+  // Pointing at a risk or a call lights up the same thing everywhere else.
+  const light = (event) => {
+    const call = event.target.closest?.("[data-id], tbody[data-call]"), group = event.target.closest?.("[data-pick][data-risk]");
+    const id = call && (call.dataset.id || call.dataset.call), risk = group && group.dataset.risk;
+    all(".lit").forEach((node) => node.classList.remove("lit"));
+    one("main").classList.toggle("focusing", Boolean(id || risk));
+    if (id) all(`[data-id="${CSS.escape(id)}"], tbody[data-call="${CSS.escape(id)}"]`).forEach((node) => node.classList.add("lit"));
+    if (risk) all(`[data-risk="${risk}"]`).forEach((node) => node.classList.add("lit"));
+    setCenter(risk ? one(`.ring [data-risk="${risk}"]`) : null);
+  };
+  document.addEventListener("pointerover", light);
+  document.addEventListener("focusin", light);
 }
 document.addEventListener("click", (event) => {
   const expand = event.target.closest("[data-expand]"), sort = event.target.closest("[data-sort]");
@@ -143,6 +186,7 @@ document.addEventListener("click", (event) => {
     const open = expand.getAttribute("aria-expanded") !== "true";
     expand.setAttribute("aria-expanded", open);
     document.getElementById(expand.getAttribute("aria-controls")).hidden = !open;
+    if (open) pulse(.5);
   } else if (sort) {
     const table = sort.closest("table"), head = sort.closest("th"), key = sort.dataset.sort;
     const down = head.getAttribute("aria-sort") === "ascending";
@@ -150,11 +194,25 @@ document.addEventListener("click", (event) => {
     head.setAttribute("aria-sort", down ? "descending" : "ascending");
     const rows = all("tbody", table).sort((a, b) =>
       a.dataset[key].localeCompare(b.dataset[key], "en", { numeric: true }) * (down ? -1 : 1));
-    morph(() => table.append(...rows));
+    swap(table, () => table.append(...rows));
   } else if (row && !event.target.closest("a, button") && !getSelection().toString()) {
     one(".call-link", row).click();
   }
 });
+
+// The call ID travels from the table to the title of the next page.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest(".call-link");
+  if (link) link.style.viewTransitionName = "call-title";
+}, true);
+addEventListener("pageshow", () => all(".call-link").forEach((link) => link.style.removeProperty("view-transition-name")));
+
+// Heatmap: show which row and column a cell belongs to.
+all(".heat").forEach((table) => table.addEventListener("pointerover", (event) => {
+  const index = event.target.closest("td")?.cellIndex;
+  all("tr", table).forEach((row) => [...row.cells].forEach((cell, i) => cell.classList.toggle("col", i === index)));
+}));
+all(".heat").forEach((table) => table.addEventListener("pointerleave", () => all(".col", table).forEach((cell) => cell.classList.remove("col"))));
 
 // ---------- Insights: switch between share and number ----------
 all("[data-chart]").forEach((chart) => all("[data-mode]", chart).forEach((button) => button.addEventListener("click", () => {
@@ -222,6 +280,7 @@ if (inspector) {
     if (!line) return;
     bars.forEach((bar) => bar.classList.toggle("current", bar.dataset.turn === String(number)));
     focusOn(line);
+    pulse(line.classList.contains("evidence") ? 1 : .4);
     setSheet(false);
     const at = marked.indexOf(line);
     if (label && at >= 0) label.textContent = `${at + 1} of ${marked.length} marked lines`;
@@ -290,8 +349,22 @@ const studio = one("[data-studio]");
 if (studio) {
   const text = one("textarea", studio), gutter = one(".gutter", studio), stats = one("[data-stats]", studio);
   const drop = one("[data-drop]", studio), file = one("input[type=file]", studio), chip = one("[data-file]", studio);
+  const stage = one("[data-stage] .wave", studio);
+  // Draw the pasted lines as bars, so the shape of the call is visible before it is checked.
+  const draw = (rows) => {
+    if (!stage) return;
+    const lines = rows.filter((row) => row.trim()).slice(0, 120), longest = Math.max(1, ...lines.map((row) => row.length));
+    lines.forEach((row, i) => {
+      const bar = stage.children[i] || stage.appendChild(document.createElement("i"));
+      bar.className = /^\s*customer\s*:/i.test(row) ? "customer" : /^\s*agent\s*:/i.test(row) ? "agent" : "unknown";
+      bar.style.setProperty("--h", `${Math.max(12, (100 * row.length) / longest)}%`);
+    });
+    while (stage.children.length > lines.length) stage.lastChild.remove();
+    stage.parentElement.classList.toggle("filled", lines.length > 0);
+  };
   const describe = () => {
     const rows = text.value.split("\n");
+    draw(rows);
     gutter.textContent = rows.map((_, i) => i + 1).join("\n");
     const agent = rows.filter((row) => /^\s*agent\s*:/i.test(row)).length;
     const customer = rows.filter((row) => /^\s*customer\s*:/i.test(row)).length;
@@ -301,7 +374,7 @@ if (studio) {
   };
   text.addEventListener("input", describe);
   text.addEventListener("scroll", () => { gutter.scrollTop = text.scrollTop; });
-  one("[data-example]", studio)?.addEventListener("click", () => { text.value = EXAMPLE; describe(); text.focus(); });
+  one("[data-example]", studio)?.addEventListener("click", () => { text.value = EXAMPLE; describe(); text.focus(); pulse(); });
   describe();
 
   const problem = (f) => !/\.(json|csv|txt)$/i.test(f.name) ? "Use a JSON, CSV or TXT file."
@@ -354,11 +427,22 @@ if (one('[data-job="running"]')) {
         clearInterval(clock);
         document.title = "Check finished | Call Quality Auditor";
         morph(() => now.replaceWith(fresh));
+        pulse(1.6);
         return;
+      }
+      // A higher number here means the small model really answered another question.
+      const before = one("[data-answers]", now), after = one("[data-answers]", fresh);
+      if (before.dataset.answers !== after.dataset.answers) {
+        before.replaceWith(after);
+        const wave = one(".wave", now);
+        wave.classList.remove("beat");
+        void wave.offsetWidth;  // restart the animation
+        wave.classList.add("beat");
+        pulse();
       }
       if (one(".lead b", fresh).textContent !== one(".lead b", now).textContent) now.replaceWith(fresh);
     } catch { /* The server did not answer this time. Try again. */ }
-    setTimeout(ask, 2000);
+    setTimeout(ask, 1000);
   };
-  setTimeout(ask, 1500);
+  setTimeout(ask, 800);
 }
