@@ -8,3 +8,4 @@ results/local/
 results/tmp/
 .vercel/
 FDE Take-Home Assignment*.pdf
+.env.local

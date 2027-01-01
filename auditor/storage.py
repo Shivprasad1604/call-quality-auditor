@@ -1,7 +1,7 @@
 """Saves and reads results as plain JSON files.
 
 results/local/   full results on this computer (ignored by git)
-results/public/  masked copies for the public dashboard
+results/published/  masked copies for the public dashboard
 """
 import hashlib
 import json
@@ -12,7 +12,7 @@ from auditor.config import ROOT
 from auditor.privacy import mask_result
 from auditor.schema import AuditResult
 
-LOCAL, PUBLIC = ROOT / "results" / "local", ROOT / "results" / "public"
+LOCAL, PUBLIC = ROOT / "results" / "local", ROOT / "results" / "published"
 
 
 def file_name(call_id):

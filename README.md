@@ -2,7 +2,7 @@
 
 It reads bank call transcripts, scores each one against a checklist, and shows a quality lead which calls to open first and which line to look at.
 
-**Public dashboard:** _link to be added_ | **Video:** _link to be added_
+**Public dashboard:** <https://call-quality-auditor.vercel.app> | **Video:** _link to be added_
 
 ![Audit overview: every call, ranked by risk](docs/images/home.png)
 

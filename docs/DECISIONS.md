@@ -25,3 +25,4 @@
 | 21 | Code picks the coaching topic, the model only words it | Let the model choose | It picked minor topics. A note with a number in it, or without the topic name, is replaced by a template |
 | 22 | Each call gets a signature strip: one bar per line, agent above, customer below, problems in colour | An audio waveform | There is no audio. The strip is drawn from the real transcript, and the page says that height means text length |
 | 23 | A recording notice matched by code is final, like a greeting | Let the model dispute it | It is a fixed phrase. The model kept rejecting "on a recorded line". Found by a live-model test, not by the test calls. It can only settle cases that were UNSURE |
+| 24 | Published results are in `results/published/`, not `results/public/` as the specification says | Keep the name | The first deployment showed no calls: Vercel left the folder named `public` out of the app |
