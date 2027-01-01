@@ -34,6 +34,7 @@ Read this with the code open. Goal: explain any file in a minute and change it l
 | `static/style.css` | All colours and sizes are variables at the top. |
 | `static/js/theme.js` | Sets dark or light before the page is drawn. |
 | `static/js/app.js` | Movement and shortcuts only. Every number comes from Python. |
+| `static/js/ambient.js` | The moving background. It shows no data, and it stops for people who ask for less motion. |
 | `evaluation/` | The only code that reads the labels. |
 
 ## One call through the system
@@ -54,7 +55,7 @@ Read this with the code open. Goal: explain any file in a minute and change it l
 4. Jinja2 opens `templates/problems.html` and fills the gaps: `{{ row.name }}` prints a value, `{% for %}` repeats a block.
 5. The finished HTML goes back. The browser then asks for `/static/style.css` and applies the look.
 6. A form with `method="post"` sends data to a function marked `@app.post`. That function saves it, then tells the browser to open a page again (a redirect).
-7. While a live check runs, `app.js` asks the server for the page again every 2 seconds and swaps in the new part. Without JavaScript, a refresh tag reloads the page every 3 seconds instead.
+7. While a live check runs, `app.js` asks the server for the page again every second and swaps in the new part. The bars pulse when the number of real model answers goes up, so the movement is not invented progress. Without JavaScript, a refresh tag reloads the page every 3 seconds instead.
 
 **JavaScript for a Python person:** `const x = 1` makes a variable. `(a) => a + 1` is a `lambda`. `document.querySelector(".check")` finds a tag by its CSS name. `addEventListener("click", ...)` means "run this function when someone clicks". `fetch(address)` downloads a page, like `requests.get`. `async` and `await` wait for it without freezing the page.
 
@@ -82,7 +83,7 @@ Read this with the code open. Goal: explain any file in a minute and change it l
 14. **Why set the context size?** Ollama can silently drop text that does not fit. The code estimates the size first and refuses to send a prompt that is too long.
 15. **What about a two-hour call?** It is split into overlapping windows. Turn numbers never change.
 16. **Why no database?** 30 calls fit in JSON files that anyone can open. At 20,000 calls a day I would use PostgreSQL.
-17. **Why no React or agent framework?** Python builds every page and does every calculation. One plain JavaScript file adds search, the timeline and the theme switch. The pages still open and work without it.
+17. **Why no React or agent framework?** Python builds every page and does every calculation. Plain JavaScript files add search, the timeline, the theme switch and the background. The pages still open and work without it.
 18. **What is the most dangerous mistake?** A serious problem marked low risk. It is measured separately as "missed".
 19. **How would it improve over time?** Priya's "Change decision" notes are saved separately. They become new labelled examples.
 20. **Is the policy real?** No. It is invented for the demo and is not legal advice.

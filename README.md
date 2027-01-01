@@ -95,7 +95,7 @@ Any critical FAIL makes a call High risk, whatever its score. Weights and wordin
 | Patterns and model together | Only one | Patterns miss new wording, the model misses plain wording |
 | UNSURE goes to a person | A confidence percentage | A model's own confidence is not a real probability |
 | One local model | A cloud model or an agent framework | Transcripts stay on the machine, and every step can be explained |
-| JSON files, HTML from Python and one plain JavaScript file | A database and React | Enough for 30 calls. Python makes every number; the script only adds movement and shortcuts |
+| JSON files, HTML from Python and plain JavaScript files | A database and React | Enough for 30 calls. Python makes every number; the scripts only add movement and shortcuts |
 
 The full list is in [docs/DECISIONS.md](docs/DECISIONS.md).
 
