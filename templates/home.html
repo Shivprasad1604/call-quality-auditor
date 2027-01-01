@@ -1,61 +1,94 @@
 {% extends "base.html" %}
-{% block title %}Where to look{% endblock %}
+{% import "_ui.html" as ui with context %}
+{% block title %}Audit overview{% endblock %}
 {% block content %}
-<h1>Where to look</h1>
 {% if total %}
-<p class="lead"><strong>{{ total }}</strong> calls checked. <strong>{{ high }}</strong> are high risk and
-  <strong>{{ review }}</strong> need a review. Start at the top.</p>
-<p class="notice">
-  {% if public %}Viewing saved results from {{ newest }}, {{ models }}. Run the project with Docker to check a new call.
-  {% else %}Saved results up to {{ newest }}, {{ models }}.{% endif %}
-</p>
+<div class="page-head">
+  <div><h1>Where to look first</h1>
+    <p class="lead">Critical failures come first, then the lowest scores.</p></div>
+  <p class="source">{{ ui.icon("archive") }}<span>{% if public %}Viewing saved results from {{ newest }}, {{ models }}. Run the project with Docker to check a new call.
+    {% else %}Saved results up to {{ newest }}, {{ models }}.{% endif %}</span></p>
+</div>
 
-<form class="filters" method="get" action="/">
-  <label>Risk
-    <select name="risk"><option value="">Any</option>
+<section class="kpis" aria-label="Summary">
+  <div class="kpi"><span>Calls audited</span><b class="num" data-count>{{ total }}</b></div>
+  {% for risk, count in stats.counts %}
+  <a class="kpi {{ ui.tone(risk) }}" href="/?risk={{ risk | urlencode }}"><span>{{ risk }}</span><b class="num" data-count>{{ count }}</b><small>{{ count }} of {{ total }} calls</small></a>
+  {% endfor %}
+  <div class="kpi"><span>Median score</span><b class="num">{{ "%.1f" | format(stats.median) if stats.median is not none else "None" }}</b><small>out of 100</small></div>
+</section>
+
+<section class="panel" aria-labelledby="spread">
+  <div class="panel-head"><div><h2 id="spread">Score and risk</h2>
+    <p>Each block is one call. One critical failure makes a call high risk, even with a good score.</p></div>
+    <ul class="legend">{% for risk, count in stats.counts %}<li class="{{ ui.tone(risk) }}"><i></i>{{ risk }}</li>{% endfor %}</ul></div>
+  <div class="spread">
+    {% for band in stats.bands %}
+    <div class="spread-col"><div class="spread-stack">
+      {% for r in band.calls %}<a href="/calls/{{ slug(r) }}" class="{{ ui.tone(r.risk) }}" style="--i:{{ loop.index }}" aria-label="{{ r.call.call_id }}, {{ r.risk }}, score {{ '%g' | format(r.score) }}"
+        data-tip="{{ r.call.call_id }}" data-tip-note="{{ r.risk }}, score {{ '%g' | format(r.score) }}"></a>{% endfor %}
+    </div><span class="num">{{ band.from }}{% if loop.last %} to 100{% endif %}</span></div>
+    {% endfor %}
+  </div>
+  {% if stats.not_scored %}<p class="muted">{{ stats.not_scored }} calls are not scored and not shown here.</p>{% endif %}
+</section>
+
+<form class="filters" method="get" action="/" data-live="#results">
+  <label><span>Risk</span>
+    <select name="risk"><option value="">Any risk</option>
       {% for name in ["High risk", "Needs review", "Low risk"] %}<option {% if chosen.risk == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
     </select></label>
-  <label>Problem with
-    <select name="item"><option value="">Anything</option>
+  <label><span>Problem with</span>
+    <select name="item"><option value="">Any check</option>
       {% for i in items %}<option value="{{ i.id }}" {% if chosen.item == i.id %}selected{% endif %}>{{ i.name }}</option>{% endfor %}
     </select></label>
-  <label>Agent
-    <select name="agent"><option value="">Everyone</option>
+  <label><span>Agent</span>
+    <select name="agent"><option value="">Every agent</option>
       {% for name in agents %}<option {% if chosen.agent == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
     </select></label>
-  <label>Language
-    <select name="language"><option value="">Any</option>
+  <label><span>Language</span>
+    <select name="language"><option value="">Any language</option>
       {% for name in languages %}<option {% if chosen.language == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
     </select></label>
-  <button>Show calls</button>
-  <a href="/">Clear</a>
+  <button class="button">Show calls</button>
+  <a class="button quiet" href="/">Clear filters</a>
 </form>
 
+<div id="results" aria-live="polite">
+<p class="count"><b class="num">{{ rows | length }}</b> of {{ total }} calls</p>
 {% if rows %}
-<ol class="queue">
+<div class="panel flush">
+<table class="calls" data-sortable>
+  <thead><tr>
+    <th aria-sort="ascending"><button type="button" data-sort="order">Priority</button></th>
+    <th><button type="button" data-sort="call">Call</button></th>
+    <th>Transcript shape</th>
+    <th><button type="button" data-sort="score">Score</button></th>
+    <th>Main finding</th>
+    <th><span class="sr">Evidence</span></th>
+  </tr></thead>
   {% for name, r in rows %}
-  {# The first item that explains the risk also gives us the line to read. #}
-  {% set reason = r["items"] | selectattr("item_id", "equalto", r.main_item) | first %}
-  <li class="{{ r.risk | lower | replace(' ', '-') }}">
-    <div class="verdict">
-      <span class="risk">{{ r.risk }}</span>
-      <span class="score">{% if r.score is none %}Not scored{% else %}{{ "%g" | format(r.score) }}{% endif %}</span>
-      {% if r.score is not none and r.score_low != r.score_high %}
-      <span class="range">could be {{ "%g" | format(r.score_low) }} to {{ "%g" | format(r.score_high) }}</span>{% endif %}
-    </div>
-    <div>
-      <a class="call-link" href="/calls/{{ name }}">{{ r.call.call_id }}</a>
-      <span class="meta">Agent {{ r.call.agent_id or "not given" }}, {{ r.call.language }}</span>
-      <p>{{ r.main_reason }}</p>
-      {% if reason and reason.evidence and r.risk != "Low risk" %}
-      <blockquote><a href="/calls/{{ name }}#line-{{ reason.evidence[0].turn }}">Line {{ reason.evidence[0].turn }}</a>
-        {{ reason.evidence[0].text }}</blockquote>{% endif %}
-    </div>
-  </li>
+  {% set found = problems_of(r) %}
+  <tbody data-order="{{ loop.index }}" data-call="{{ r.call.call_id }}" data-score="{{ r.score if r.score is not none else -1 }}">
+    <tr class="call-row">
+      <td>{{ ui.risk_badge(r.risk) }}</td>
+      <td><a class="call-link num" href="/calls/{{ name }}">{{ r.call.call_id }}</a><small>{{ r.call.agent_id or "No agent ID" }}, {{ r.call.language }}</small></td>
+      <td class="shape">{{ ui.strip(r) }}</td>
+      <td>{{ ui.meter(r) }}</td>
+      <td class="reason">{{ r.main_reason }}</td>
+      <td>{% if found %}<button class="ghost icon-only" type="button" data-expand aria-expanded="false" aria-controls="ev-{{ name }}" aria-label="Show evidence for {{ r.call.call_id }}">{{ ui.icon("chevron-down") }}</button>{% endif %}</td>
+    </tr>
+    {% if found %}<tr class="evidence-row" id="ev-{{ name }}" hidden><td colspan="6"><div class="evidence-grid">
+      {% for i in found %}<div class="finding {{ ui.tone(i.status) }}"><p>{{ ui.status_badge(i.status) }} <strong>{{ i.name }}</strong></p>
+        {% for e in i.evidence[:2] %}<a class="quote" href="/calls/{{ name }}#line-{{ e.turn }}"><span class="num">Line {{ e.turn }}</span>{{ e.text }}</a>{% else %}<p class="muted">{{ i.reason }}</p>{% endfor %}</div>{% endfor %}
+    </div></td></tr>{% endif %}
+  </tbody>
   {% endfor %}
-</ol>
-{% else %}<p class="empty">No calls match these filters. <a href="/">Show all calls</a></p>{% endif %}
+</table>
+</div>
+{% else %}<div class="empty">{{ ui.icon("search-x") }}<h2>No calls match these filters</h2><p>Remove a filter to see more calls.</p><a class="button" href="/">Show all calls</a></div>{% endif %}
+</div>
 {% else %}
-<p class="empty">No calls have been checked yet. <a href="/check">Check a new call</a> to begin.</p>
+<div class="empty">{{ ui.icon("audio-lines") }}<h1>No calls have been checked yet</h1><p>Add a transcript to see its score and the lines to read.</p><a class="button primary" href="/check">Start a new audit</a></div>
 {% endif %}
 {% endblock %}

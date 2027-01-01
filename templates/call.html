@@ -1,59 +1,76 @@
 {% extends "base.html" %}
+{% import "_ui.html" as ui with context %}
 {% block title %}{{ r.call.call_id }}{% endblock %}
+{% block crumb %}<a href="/">{{ ui.icon("arrow-left") }}Audit overview</a><strong class="num">{{ r.call.call_id }}</strong>{% endblock %}
 {% block content %}
-<p><a href="/">Back to the list</a></p>
-<h1>{{ r.call.call_id }}</h1>
-<div class="summary {{ r.risk | lower | replace(' ', '-') }}">
-  <span class="score">{% if r.score is none %}Not scored{% else %}{{ "%g" | format(r.score) }} out of 100{% endif %}</span>
-  <span class="risk">{{ r.risk }}</span>
-  {% if r.score is not none and r.score_low != r.score_high %}
-  <span>Some items are unclear, so the real score is between {{ "%g" | format(r.score_low) }} and {{ "%g" | format(r.score_high) }}.</span>{% endif %}
+{% set bars = signal(r) %}{% set found = problems_of(r) %}
+<div class="page-head call-head">
+  <div><h1 class="num">{{ r.call.call_id }}</h1>
+    <p class="muted">{{ "Agent " ~ r.call.agent_id if r.call.agent_id else "No agent ID" }}, {{ r.call.channel }} call, {{ r.call.language }}</p></div>
+  <div class="verdict">{{ ui.risk_badge(r.risk) }}
+    <p class="verdict-score"><b class="num">{{ "%g" | format(r.score) if r.score is not none else "Not scored" }}</b>{% if r.score is not none %} out of 100{% endif %}</p></div>
 </div>
-<p class="meta">Agent {{ r.call.agent_id or "not given" }}, {{ r.call.channel }} call, {{ r.call.language }}.
-  {{ "Saved result" if r.source == "saved" else "Live result" }} from {{ r.audited_at[:10] }}, {{ r.model }}.</p>
-{% for error in r.errors %}<p class="problem">{{ error }}</p>{% endfor %}
+{% if r.score is not none and r.score_low != r.score_high %}<p class="notice">{{ ui.icon("info") }}Some checks are unclear, so the real score is between {{ "%g" | format(r.score_low) }} and {{ "%g" | format(r.score_high) }}.</p>{% endif %}
+{% for error in r.errors %}<p class="notice bad">{{ ui.icon("triangle-alert") }}{{ error }}</p>{% endfor %}
 
-<div class="columns">
-  <section>
-    <h2>Checklist</h2>
-    {% for i in r["items"] %}
-    <article class="item {{ i.status | lower }}" id="item-{{ i.item_id }}">
-      <h3>{{ i.name }} <span class="status">{{ {"PASS": "Pass", "PARTIAL": "Partly done", "FAIL": "Fail", "UNSURE": "Needs a person", "NOT_APPLICABLE": "Not applicable"}[i.status] }}</span></h3>
-      <p>{{ i.reason }}</p>
-      {% if i.note %}<p><strong>Note:</strong> {{ i.note }}</p>{% endif %}
-      {% if i.evidence %}<p class="lines">Read
-        {% for e in i.evidence %}<a href="#line-{{ e.turn }}">line {{ e.turn }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
-      {% set d = decisions.get(i.item_id) %}
-      {% if d %}<p class="decision">Your decision: {{ "Agree" if d.status == "AGREE" else d.status | replace("_", " ") | capitalize }}{% if d.note %}. {{ d.note }}{% endif %}</p>{% endif %}
-      {% if not public %}
-      <div class="decide">
-        <form method="post" action="/calls/{{ name }}/decision">
-          <input type="hidden" name="item_id" value="{{ i.item_id }}"><input type="hidden" name="status" value="AGREE">
-          <button>Agree</button>
-        </form>
-        <details><summary>Change decision</summary>
-          <form method="post" action="/calls/{{ name }}/decision">
-            <input type="hidden" name="item_id" value="{{ i.item_id }}">
-            <label>Correct answer <select name="status">{% for s in statuses %}<option value="{{ s }}">{{ s | replace("_", " ") | capitalize }}</option>{% endfor %}</select></label>
-            <label>Note <input name="note" maxlength="1000"></label>
-            <button>Save decision</button>
-          </form>
-        </details>
-      </div>{% endif %}
-    </article>
-    {% endfor %}
+<div class="inspector" data-inspector>
+  <section class="timeline" aria-label="Conversation timeline">
+    <div class="timeline-side" aria-hidden="true"><span>Agent</span><span>Customer</span></div>
+    <div class="timeline-bars">
+      {% for b in bars %}<a href="#line-{{ b.turn }}" data-turn="{{ b.turn }}" class="{{ b.speaker }} {{ ui.tone(b.status) if b.status }}" style="--h:{{ b.height }}%;--i:{{ loop.index }}"
+        aria-label="Line {{ b.turn }}, {{ b.speaker }}{% for i in b['items'] %}, {{ i.name }}: {{ WORDS[i.status] }}{% endfor %}"
+        data-tip="Line {{ b.turn }}, {{ b.speaker }}{% for i in b['items'] %}{{ ': ' if loop.first else ', ' }}{{ i.name }}{% endfor %}" data-tip-note="{{ b.text | truncate(140) }}"><i></i></a>{% endfor %}
+    </div>
+    <div class="timeline-foot"><p>Each bar is one line. Its height is the length of the text, not sound.</p>
+      {% if found %}<div class="stepper"><button type="button" class="ghost icon-only" data-step="-1" aria-label="Previous finding">{{ ui.icon("chevron-left") }}</button><span data-step-label>{{ bars | selectattr("status") | list | length }} marked lines</span><button type="button" class="ghost icon-only" data-step="1" aria-label="Next finding">{{ ui.icon("chevron-right") }}</button></div>{% endif %}</div>
   </section>
-  <section>
-    <h2>Transcript</h2>
+
+  <section class="talk" aria-labelledby="talk-title">
+    <h2 id="talk-title" class="sr">Transcript</h2>
     <ol class="transcript">
-      {% for t in r.call.turns %}
-      <li id="line-{{ t.turn }}" class="{{ t.speaker }}{% if t.turn in marked %} evidence{% endif %}">
-        <span class="who">{{ t.turn }}. {{ t.speaker | capitalize }}</span>
-        {% if t.turn in marked %}<span class="tag">Evidence: {{ marked[t.turn] | join(", ") }}</span>{% endif %}
-        <p>{{ t.text }}</p>
+      {% for b in bars %}
+      <li id="line-{{ b.turn }}" class="{{ b.speaker }} {{ 'evidence ' ~ ui.tone(b.status) if b.status }}" data-turn="{{ b.turn }}">
+        <span class="who"><b>{{ b.speaker | capitalize }}</b><span class="num">{{ b.turn }}</span></span>
+        <p>{{ b.text }}</p>
+        {% if b["items"] %}<span class="tags">{% for i in b["items"] %}<a href="#item-{{ i.item_id }}" class="{{ ui.tone(i.status) }}"><span class="sr">Evidence: </span>{{ i.name }}</a>{% endfor %}</span>{% endif %}
       </li>
       {% endfor %}
     </ol>
   </section>
+
+  <aside class="checks" aria-labelledby="checks-title" id="checks">
+    <button class="checks-handle" type="button" data-sheet aria-expanded="false" aria-controls="checks">{{ ui.icon("list-checks") }}<span><b>{{ found | length }}</b> of {{ r["items"] | length }} checks need attention</span>{{ ui.icon("chevron-down") }}</button>
+    <div class="checks-body">
+    <h2 id="checks-title">Checks</h2>
+    {% for i in found + (r["items"] | rejectattr("item_id", "in", found | map(attribute="item_id") | list) | list) %}
+    {% set d = decisions.get(i.item_id) %}
+    <details class="check {{ ui.tone(i.status) }}" id="item-{{ i.item_id }}" name="check" data-lines="{{ i.evidence | map(attribute='turn') | join(',') }}" {% if loop.first and found %}open{% endif %}>
+      <summary><span class="check-name">{{ i.name }}{% if i.item_id in critical %}<small>Critical</small>{% endif %}</span>{{ ui.status_badge(i.status) }}</summary>
+      <div class="check-body">
+        <p>{{ i.reason }}</p>
+        {% if i.note %}<p class="muted">Note: {{ i.note }}</p>{% endif %}
+        {% for e in i.evidence %}<a class="quote" href="#line-{{ e.turn }}"><span class="num">Line {{ e.turn }}</span>{{ e.text }}</a>{% endfor %}
+        {% if d %}<p class="decision">{{ ui.icon("check") }}<span>Your decision: {{ "Agree" if d.status == "AGREE" else d.status | replace("_", " ") | capitalize }}{% if d.note %}. {{ d.note }}{% endif %}</span></p>{% endif %}
+        {% if not public %}
+        <div class="decide">
+          <form method="post" action="/calls/{{ name }}/decision">
+            <input type="hidden" name="item_id" value="{{ i.item_id }}"><input type="hidden" name="status" value="AGREE">
+            <button class="button">Agree</button>
+          </form>
+          <details class="change"><summary class="button quiet">Change decision</summary>
+            <form method="post" action="/calls/{{ name }}/decision">
+              <input type="hidden" name="item_id" value="{{ i.item_id }}">
+              <label>Correct answer <select name="status">{% for s in statuses %}<option value="{{ s }}">{{ WORDS[s] }}</option>{% endfor %}</select></label>
+              <label>Note <input name="note" maxlength="1000" placeholder="Why you changed it"></label>
+              <button class="button primary">Save decision</button>
+            </form>
+          </details>
+        </div>{% endif %}
+      </div>
+    </details>
+    {% endfor %}
+    <p class="source">{{ ui.icon("archive" if r.source == "saved" else "radio") }}<span>{{ "Saved result" if r.source == "saved" else "Live result" }} from {{ r.audited_at[:10] }}, {{ r.model }}. Quotes are copied from the transcript by code.</span></p>
+    </div>
+  </aside>
 </div>
 {% endblock %}

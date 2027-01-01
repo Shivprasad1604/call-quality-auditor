@@ -4,7 +4,9 @@ It reads bank call transcripts, scores each one against a checklist, and shows a
 
 **Public dashboard:** _link to be added_ | **Video:** _link to be added_
 
-![The review queue](docs/images/home.png)
+![Audit overview: every call, ranked by risk](docs/images/home.png)
+
+![Conversation inspector: the timeline, the transcript and the evidence](docs/images/inspector.png)
 
 > Tarangvan Bank, its policy, its agents, its customers and all 30 calls are invented. The policy is not legal or RBI advice.
 
@@ -93,13 +95,13 @@ Any critical FAIL makes a call High risk, whatever its score. Weights and wordin
 | Patterns and model together | Only one | Patterns miss new wording, the model misses plain wording |
 | UNSURE goes to a person | A confidence percentage | A model's own confidence is not a real probability |
 | One local model | A cloud model or an agent framework | Transcripts stay on the machine, and every step can be explained |
-| JSON files and HTML forms | A database and JavaScript | Enough for 30 calls, and simple to read |
+| JSON files, HTML from Python and one plain JavaScript file | A database and React | Enough for 30 calls. Python makes every number; the script only adds movement and shortcuts |
 
 The full list is in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Results
 
-18 calls the system had never seen, 7 items each. The code was frozen before this first run and not tuned afterwards.
+18 calls the system had never seen, 7 items each. The code was frozen before this first run and not tuned on its errors. One later fix came from a separate live-model test, not from these calls (`docs/ERRORS.md`).
 
 | | Right | Wrong | UNSURE, but had a clear answer | Serious calls sent to Priya | Good calls marked High risk |
 |---|---|---|---|---|---|
@@ -160,7 +162,6 @@ The next step for that volume would be a job queue, a database and a server grap
 ## What does not work yet, and what is next
 
 - **Product offers and account details are missed too often.** Next: when one source sees them and the other does not, answer UNSURE.
-- **The model does not accept "on a recorded line"** as a recording notice. One of the 9 live-model tests fails because of it (`results/live_tests.txt`).
 - **Sarcasm** is often missed.
 - **Transcripts only.** Audio was not done.
 - **Not run:** comparison with a large model, and fine-tuning.

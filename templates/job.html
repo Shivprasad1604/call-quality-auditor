@@ -1,11 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Checking{% endblock %}
-{% block head %}{% if not job.finished %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
+{% import "_ui.html" as ui with context %}
+{% block title %}{{ "Check finished" if job.finished else "Checking" }}{% endblock %}
+{# Without JavaScript the browser reloads the page every 3 seconds instead. #}
+{% block head %}{% if not job.finished %}<noscript><meta http-equiv="refresh" content="3"></noscript>{% endif %}{% endblock %}
+{% block crumb %}<a href="/check">{{ ui.icon("arrow-left") }}Audit studio</a><strong>Live check</strong>{% endblock %}
 {% block content %}
-<h1>{{ "Check finished" if job.finished else "Checking now" }}</h1>
-<p class="lead">{{ job.done | length }} of {{ job.total }} calls done.
-  {% if not job.finished %}This page updates itself every 3 seconds.{% endif %}</p>
-{% for error in job.errors %}<p class="problem">{{ error }}</p>{% endfor %}
-<ul>{% for name, call_id, risk in job.done %}<li><a href="/calls/{{ name }}">{{ call_id }}</a>: {{ risk }}</li>{% endfor %}</ul>
-{% if job.finished %}<p><a href="/check">Check another call</a></p>{% endif %}
+<section class="job {{ 'done' if job.finished }}" id="job" data-job="{{ 'finished' if job.finished else 'running' }}">
+  <span class="brand-mark big" aria-hidden="true">{% for n in range(17) %}<i></i>{% endfor %}</span>
+  <h1 role="status">{{ "Check finished" if job.finished else "Reading the call" }}</h1>
+  <p class="lead"><b class="num">{{ job.done | length }}</b> of <b class="num">{{ job.total }}</b> calls done.{% if not job.finished %} Running for <b class="num" data-clock="{{ seconds }}">{{ seconds }} s</b>.{% endif %}</p>
+  {% if not job.finished %}<ol class="steps"><li><b>Read</b>Word patterns and the small model look for the same facts.</li><li><b>Settle</b>Where they disagree, one focused question is asked.</li><li><b>Decide</b>Code applies the checklist, copies the quotes and adds the score.</li></ol>
+  <p class="muted">This is how each call is handled, not live progress. Only finished calls are counted above.</p>{% endif %}
+  {% for error in job.errors %}<p class="notice bad">{{ ui.icon("triangle-alert") }}{{ error }}</p>{% endfor %}
+  {% if job.done %}<ul class="job-results">{% for name, call_id, risk in job.done %}<li><a href="/calls/{{ name }}"><span class="num">{{ call_id }}</span>{{ ui.risk_badge(risk) }}<span>Open the findings</span>{{ ui.icon("chevron-right") }}</a></li>{% endfor %}</ul>{% endif %}
+  {% if job.finished %}<p><a class="button" href="/check">Check another call</a></p>{% endif %}
+</section>
 {% endblock %}

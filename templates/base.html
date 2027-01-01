@@ -1,27 +1,63 @@
-{# Shared page layout: menu, notices and heading. Every other page fills the "content" block. #}
+{# Shared page layout: sidebar, top bar, search box. Every other page fills the "content" block. #}
+{% import "_ui.html" as ui with context %}
+{% set pages = [("/", "home", "Audit overview", "gauge", "Which calls to open first"),
+                ("/problems", "problems", "Compliance insights", "chart-bar", "Which checks fail most"),
+                ("/agents", "agents", "Agent performance", "users", "What to coach, per agent"),
+                ("/check", "check", "Audit studio", "audio-lines", "Check a new call"),
+                ("/accuracy", "accuracy", "Model evaluation", "flask-conical", "How accurate is it")] %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   {% block head %}{% endblock %}
   <title>{% block title %}{% endblock %} | Call Quality Auditor</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css?v={{ version }}">
+  <script src="/static/js/theme.js?v={{ version }}"></script>
+  <script src="/static/js/app.js?v={{ version }}" defer></script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="/">Call Quality Auditor</a>
-    <nav>
-      {% for link, key, label in [("/", "home", "Where to look"), ("/problems", "problems", "Common problems"),
-                                  ("/agents", "agents", "Agents"), ("/check", "check", "Check a new call"),
-                                  ("/accuracy", "accuracy", "How accurate is it")] %}
-      <a href="{{ link }}" {% if active == key %}aria-current="page"{% endif %}>{{ label }}</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="Call Quality Auditor, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="label">Call Quality<br>Auditor</span>
+    </a>
+    <nav aria-label="Pages">
+      {% for link, key, label, symbol, hint in pages %}
+      <a href="{{ link }}" title="{{ label }}" {% if active == key or (key == "home" and active == "call") or (key == "check" and active == "job") %}aria-current="page"{% endif %}>
+        {{ ui.icon(symbol) }}<span class="label">{{ label }}</span></a>
       {% endfor %}
     </nav>
-  </header>
-  <main>
-    {% block content %}{% endblock %}
-  </main>
-  <footer>Tarangvan Bank and every call here are invented. The system advises. A person decides.</footer>
+    <p class="sidebar-note label">Tarangvan Bank and every call here are invented. The system advises. A person decides.</p>
+    <button class="ghost collapse" type="button" data-collapse aria-label="Collapse or expand the menu">{{ ui.icon("panel-left") }}<span class="label">Collapse</span></button>
+  </aside>
+  <div class="scrim" data-menu></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <button class="ghost icon-only menu" type="button" data-menu aria-label="Open the menu">{{ ui.icon("menu") }}</button>
+      <div class="crumb">{% block crumb %}{% for link, key, label, symbol, hint in pages if key == active %}<strong>{{ label }}</strong><span>{{ hint }}</span>{% endfor %}{% endblock %}</div>
+      <button class="search" type="button" data-search aria-label="Search calls and pages">{{ ui.icon("search") }}<span>Search calls</span><kbd>Ctrl K</kbd></button>
+      <button class="ghost icon-only" type="button" data-theme-toggle aria-label="Switch between dark and light">{{ ui.icon("sun") }}{{ ui.icon("moon") }}</button>
+      <a class="button primary" href="/check">{{ ui.icon("plus") }}<span>New audit</span></a>
+    </header>
+    <main id="main" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+    <footer>Tarangvan Bank and every call here are invented. The system advises. A person decides.</footer>
+  </div>
+
+  <dialog class="palette" id="palette" aria-label="Search">
+    <label class="palette-input">{{ ui.icon("search") }}<input type="text" placeholder="Call ID, agent, language or problem" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list"></label>
+    <ul id="palette-list" role="listbox">
+      {% for link, key, label, symbol, hint in pages %}<li role="option"><a href="{{ link }}" tabindex="-1">{{ ui.icon(symbol) }}<b>{{ label }}</b><span>{{ hint }}</span></a></li>{% endfor %}
+    </ul>
+    <p class="palette-keys"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>N</kbd> new audit</span><span><kbd>J</kbd><kbd>K</kbd> next or previous finding</span></p>
+  </dialog>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
 </body>
 </html>

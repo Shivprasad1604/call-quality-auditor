@@ -1,19 +1,35 @@
 {% extends "base.html" %}
-{% block title %}Agents{% endblock %}
+{% import "_ui.html" as ui with context %}
+{% block title %}Agent performance{% endblock %}
 {% block content %}
-<h1>Agents</h1>
-<p class="lead">What to talk about in the next coaching session. The counts come from code.</p>
+{% if rows %}
+<div class="page-head"><div><h1>What to coach next</h1>
+  <p class="lead">Problems per agent and check. Code does the counting. With only a few calls each, treat this as a place to start a conversation, not a ranking.</p></div></div>
+
+<section class="panel" aria-labelledby="heat">
+  <div class="panel-head"><div><h2 id="heat">Compliance heatmap</h2><p>Problem calls out of the calls where the check applies.</p></div>
+    <p class="ramp"><span>0%</span><i></i><span>100%</span></p></div>
+  <div class="scroll"><table class="heat">
+    <thead><tr><th>Agent</th>{% for i in items %}<th scope="col">{{ i.name }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in heat %}<tr><th scope="row"><a class="num" href="#agent-{{ row.agent }}">{{ row.agent }}</a></th>
+      {% for c in row.cells %}<td>{% if c.applies %}<a href="#agent-{{ row.agent }}" {% if c.count %}data-open="p-{{ row.agent }}-{{ c.id }}"{% endif %} class="num{% if c.share >= 80 %} deep{% endif %}" style="--v:{{ c.share }}" data-tip="{{ c.share }}% of calls" data-tip-note="Agent {{ row.agent }}, {{ c.name }}: {{ c.failed }} failed, {{ c.partial }} partly done, {{ c.unsure }} unclear">{{ c.count }}/{{ c.applies }}</a>{% else %}<span class="muted" data-tip="Does not apply" data-tip-note="No call of agent {{ row.agent }} needed {{ c.name }}">n/a</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<div class="profiles">
 {% for a in rows %}
-<section class="coach">
-  <h2>Agent {{ a.agent }}</h2>
-  <p class="meta">{{ a.calls }} calls checked, {{ a.high_risk }} high risk</p>
-  <p>{{ a.text }}</p>
-  {% if a.by_model %}<p class="meta">Wording by the small model. Code chose the topic and counted the calls.</p>{% endif %}
+<section class="panel profile" id="agent-{{ a.agent }}">
+  <header><span class="avatar num" aria-hidden="true">{{ a.agent[-3:] }}</span>
+    <div><h2>Agent {{ a.agent }}</h2><p><a href="/?agent={{ a.agent | urlencode }}">{{ a.calls }} calls checked</a>, {{ a.high_risk }} high risk</p></div>
+    <span class="pips" role="img" aria-label="{{ a.high_risk }} of {{ a.calls }} calls are high risk">{% for n in range(a.calls) %}<i class="{{ 'bad' if n < a.high_risk }}"></i>{% endfor %}</span></header>
+  <div class="note"><p>{{ a.text }}</p>
+    {% if a.by_model %}<small>{{ ui.icon("sparkles") }}Worded by the small model. Code chose the topic and counted the calls.</small>{% endif %}</div>
   {% if a.enough %}{% for p in a.problems %}
-  <h3>{{ p.name }}: {{ p.count }} of {{ p.applies }} calls</h3>
-  <ul>{% for name, r, i in p.examples %}<li><a href="/calls/{{ name }}#item-{{ i.item_id }}">{{ r.call.call_id }}</a>
-      {% if i.evidence %}line {{ i.evidence[0].turn }}: {{ i.evidence[0].text }}{% endif %}</li>{% endfor %}</ul>
+  <details class="issue" id="p-{{ a.agent }}-{{ p.id }}"><summary><span>{{ p.name }}</span><span class="num">{{ p.count }} of {{ p.applies }}</span>{{ ui.icon("chevron-down") }}</summary>
+    {% for name, r, i in p.examples %}<a class="quote" href="/calls/{{ name }}#item-{{ i.item_id }}"><span class="num">{{ r.call.call_id }}{% if i.evidence %}, line {{ i.evidence[0].turn }}{% endif %}</span>{{ i.evidence[0].text if i.evidence else i.reason }}</a>{% endfor %}</details>
   {% endfor %}{% endif %}
 </section>
-{% else %}<p class="empty">No agents to show yet. Checked calls need an agent ID.</p>{% endfor %}
+{% endfor %}
+</div>
+{% else %}<div class="empty">{{ ui.icon("users") }}<h1>No agents to show yet</h1><p>Checked calls need an agent ID to appear here.</p></div>{% endif %}
 {% endblock %}

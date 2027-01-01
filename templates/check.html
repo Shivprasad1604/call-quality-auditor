@@ -1,24 +1,39 @@
 {% extends "base.html" %}
-{% block title %}Check a new call{% endblock %}
+{% import "_ui.html" as ui with context %}
+{% block title %}Audit studio{% endblock %}
 {% block content %}
-<h1>Check a new call</h1>
+<div class="page-head"><div><h1>Audit a new call</h1>
+  <p class="lead">Add a transcript. The small model reads it here, and code decides the result.</p></div></div>
 {% if public %}
-<p class="notice">This public page is for viewing only, because it does not run the small model. To check a new call,
-  run the project on a computer with <code>docker compose up</code>.</p>
+<div class="empty">{{ ui.icon("archive") }}<h2>This public page is for viewing only</h2><p>It does not run the small model. To check a new call, run the project on a computer with <code>docker compose up</code>.</p><a class="button primary" href="/">See the saved results</a></div>
 {% else %}
-{% if error %}<p class="problem">{{ error }}</p>{% endif %}
-<form class="check" method="post" action="/check" enctype="multipart/form-data">
+{% if error %}<p class="notice bad" role="alert">{{ ui.icon("triangle-alert") }}{{ error }}</p>{% endif %}
+<form class="studio" method="post" action="/check" enctype="multipart/form-data" data-studio>
+  <div class="studio-main">
   {% if names %}
-  <input type="hidden" name="filename" value="{{ filename }}">
-  <label>Who is the agent? <select name="agent_name">{% for n in names %}<option>{{ n }}</option>{% endfor %}</select></label>
-  <label>Who is the customer? <select name="customer_name"><option value="">No customer in this call</option>{% for n in names %}<option {% if loop.index == 2 %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+  <div class="panel names"><h2>Who is speaking?</h2><p class="muted">The transcript uses names, so please match them.</p>
+    <input type="hidden" name="filename" value="{{ filename }}">
+    <label>Who is the agent? <select name="agent_name">{% for n in names %}<option>{{ n }}</option>{% endfor %}</select></label>
+    <label>Who is the customer? <select name="customer_name"><option value="">No customer in this call</option>{% for n in names %}<option {% if loop.index == 2 %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label></div>
   {% else %}
-  <label>Upload a transcript (JSON, CSV or TXT, up to 1 MB) <input type="file" name="file" accept=".json,.csv,.txt"></label>
+  <label class="drop" data-drop><input type="file" name="file" accept=".json,.csv,.txt">
+    {{ ui.icon("upload") }}<span><b>Drop a transcript here, or choose a file</b><small>JSON, CSV or TXT, up to 1 MB and 20 calls</small></span></label>
+  <div class="file" data-file hidden>{{ ui.icon("file-text") }}<span><b></b><small></small></span><button type="button" class="ghost icon-only" aria-label="Remove the file">{{ ui.icon("x") }}</button></div>
   {% endif %}
-  <label>{{ "The transcript" if names else "Or paste it here" }}
-    <textarea name="text" rows="14" placeholder="Agent: Good morning ...&#10;Customer: Hello ...">{{ text }}</textarea></label>
-  <button>Check this call</button>
+  <div class="editor panel flush">
+    <div class="editor-head"><label for="text">{{ "The transcript" if names else "Or paste the transcript" }}</label>{% if not names %}<button type="button" class="ghost" data-example>Use an invented example</button>{% endif %}</div>
+    <div class="editor-body"><pre class="gutter num" aria-hidden="true">1</pre><textarea id="text" name="text" rows="14" spellcheck="false" placeholder="Agent: Good morning, this call is recorded.&#10;Customer: Hello.">{{ text }}</textarea></div>
+    <div class="editor-foot" data-stats aria-live="polite">Start each line with Agent: or Customer:</div>
+  </div>
+  <div class="studio-go"><button class="button primary large">{{ ui.icon("audio-lines") }}Check this call</button>
+    <p class="muted">The check runs live on this computer. It takes about a minute with a graphics card and 5 minutes or more without one.</p></div>
+  </div>
+  <aside class="studio-side">
+    <h2>What gets checked</h2>
+    <ul class="checklist">{% for i in items %}<li><span>{{ i.name }}{% if i.critical %}<small>Critical</small>{% endif %}</span><b class="num">{{ i.weight }}</b></li>{% endfor %}</ul>
+    <p class="muted">The number is the weight in the score. Any critical failure makes the call high risk.</p>
+    <p class="muted">Use made-up transcripts only. Results stay on this computer.</p>
+  </aside>
 </form>
-<p class="meta">The check runs live on this computer. It takes about a minute with a graphics card and 5 minutes or more without one.</p>
 {% endif %}
 {% endblock %}

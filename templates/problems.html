@@ -1,19 +1,38 @@
 {% extends "base.html" %}
-{% block title %}Common problems{% endblock %}
+{% import "_ui.html" as ui with context %}
+{% block title %}Compliance insights{% endblock %}
 {% block content %}
-<h1>Common problems</h1>
 {% if total %}
-<p class="lead">How often each check failed, as a share of the calls where it applies. {{ total }} calls checked.</p>
-<div class="bars">
-  {% for row in rows %}
-  <div class="bar-row">
-    <a href="/?item={{ row.id }}">{{ row.name }}</a>
-    <div class="track"><div class="bar" style="width: {{ row.share }}%"></div></div>
-    <span><strong>{{ row.share }}%</strong> {{ row.failed + row.partial }} of {{ row.applies }} calls
-      <small>({{ row.failed }} failed, {{ row.partial }} partly done, {{ row.unsure }} unclear)</small></span>
+{% set by_share = rows | sort(attribute="share", reverse=true) | first %}
+<div class="page-head"><div><h1>What goes wrong most</h1>
+  <p class="lead">{{ rows[0].name }} caused problems in {{ rows[0].count }} of {{ rows[0].applies }} calls, the highest count.{% if by_share.id != rows[0].id %} {{ by_share.name }} has the highest rate: {{ by_share.count }} of the {{ by_share.applies }} calls where it applies.{% endif %}</p></div></div>
+
+<section class="panel" data-chart="share">
+  <div class="panel-head">
+    <ul class="legend"><li class="bad"><i></i>Failed</li><li class="warn"><i></i>Partly done</li><li class="unsure"><i></i>Needs a person</li></ul>
+    <div class="switch" role="group" aria-label="Show bars as"><button type="button" data-mode="share" aria-pressed="true">Share of calls</button><button type="button" data-mode="count" aria-pressed="false">Number of calls</button></div>
   </div>
+  <div class="ranked">
+  {% for row in rows %}
+  <details class="ranked-row" data-share="{{ row.share }}" data-count-value="{{ row.count }}" {% if loop.first %}open{% endif %}>
+    <summary>
+      <span class="ranked-name">{{ row.name }}{% if row.critical %}<small>Critical</small>{% endif %}</span>
+      <span class="ranked-track">
+        {% for key, tone, word in [("failed", "bad", "failed"), ("partial", "warn", "partly done"), ("unsure", "unsure", "need a person")] %}{% if row[key] %}
+        <i class="{{ tone }}" style="--share:{{ 100 * row[key] / row.applies }}%;--count:{{ 100 * row[key] / total }}%" data-tip="{{ row[key] }} {{ word }}" data-tip-note="{{ row.name }} applies to {{ row.applies }} of {{ total }} calls"></i>{% endif %}{% endfor %}
+      </span>
+      <span class="ranked-value"><b class="num">{{ row.share }}%</b><span class="num">{{ row.count }} of {{ row.applies }}</span></span>
+      {{ ui.icon("chevron-down") }}
+    </summary>
+    <div class="drill">
+      <p>{{ row.failed }} failed, {{ row.partial }} partly done, {{ row.unsure }} unclear. {{ total - row.applies }} of {{ total }} calls did not need this check.
+        <a href="/?item={{ row.id }}">Open these calls in the overview</a></p>
+      <ul>{% for name, r, i in row.examples %}<li><a href="/calls/{{ name }}#item-{{ i.item_id }}"><span class="num">{{ r.call.call_id }}</span>{{ ui.status_badge(i.status) }}<span class="drill-text">{{ i.evidence[0].text if i.evidence else i.reason }}</span></a></li>{% else %}<li class="muted">No problem found in this check.</li>{% endfor %}</ul>
+    </div>
+  </details>
   {% endfor %}
-</div>
-<p class="meta">Choose a check to see its calls.</p>
-{% else %}<p class="empty">No calls have been checked yet.</p>{% endif %}
+  </div>
+  <p class="muted foot">Failed and partly done count as problems. Calls where a check does not apply are left out of its percentage.</p>
+</section>
+{% else %}<div class="empty">{{ ui.icon("chart-bar") }}<h1>No calls have been checked yet</h1><p>Problems appear here after the first audit.</p><a class="button primary" href="/check">Start a new audit</a></div>{% endif %}
 {% endblock %}

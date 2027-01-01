@@ -35,9 +35,22 @@ def test_transcript_cannot_run_code_and_secrets_are_masked(site):
     assert "482107" not in html and "****" in html
 
 
+def test_only_our_own_scripts_may_run(site):
+    reply = site.get(link(site))
+    assert "script-src 'self'" in reply.headers["content-security-policy"]
+    assert reply.text.count("<script") == 2 and " onclick=" not in reply.text
+
+
+def test_search_lists_calls_and_masks_secrets(site):
+    reply = site.get("/search.json")
+    assert [row["id"] for row in reply.json()] == [web.get_results()[0].call.call_id]
+    assert reply.json()[0]["link"] == link(site) and "482107" not in reply.text
+
+
 def test_decision_is_saved_separately(site):
     before = storage.load_all(storage.LOCAL)[0].items
     site.post(link(site) + "/decision", data={"item_id": "C6", "status": "PASS", "note": "I listened again"})
+    assert ">Agree<" in site.get(link(site)).text
     assert "I listened again" in site.get(link(site)).text
     assert storage.load_all(storage.LOCAL)[0].items == before
 
@@ -49,7 +62,7 @@ def test_public_mode_refuses_changes_on_the_server(site, monkeypatch):
     assert site.post("/check", data={"text": "Agent: hello"}).status_code == 403
     assert site.post(path + "/decision", data={"item_id": "C6", "status": "PASS"}).status_code == 403
     assert "Viewing saved results from" in site.get("/").text
-    assert "<button>Agree" not in site.get(path).text
+    assert ">Agree<" not in site.get(path).text
 
 
 def test_live_check_without_a_model_says_so(site, monkeypatch):
@@ -79,3 +92,21 @@ def test_empty_dashboard(site, tmp_path, monkeypatch):
 def test_accuracy_page_uses_check_names_not_codes(site):
     text = site.get("/accuracy").text
     assert "<td>Verification</td>" in text and "<td>C2</td>" not in text
+
+
+def test_signature_strip_matches_the_transcript(site):
+    import views
+    result = web.get_results()[0]
+    bars = views.signal(result)
+    assert [b["turn"] for b in bars] == [t.turn for t in result.call.turns]
+    assert all(0 < b["height"] <= 100 for b in bars)
+    quoted = {e.turn for i in result.items if i.status in views.PROBLEMS for e in i.evidence}
+    assert {b["turn"] for b in bars if b["status"]} == quoted and quoted
+
+
+def test_overview_counts_every_call_once(site):
+    import views
+    results = web.get_results()
+    stats = views.overview(results)
+    assert sum(count for _, count in stats["counts"]) == len(results)
+    assert sum(len(band["calls"]) for band in stats["bands"]) + stats["not_scored"] == len(results)

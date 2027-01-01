@@ -1,43 +1,53 @@
 {% extends "base.html" %}
-{% block title %}How accurate is it{% endblock %}
+{% import "_ui.html" as ui with context %}
+{% block title %}Model evaluation{% endblock %}
+{% macro share(p, part, whole) %}<td class="cellbar" style="--w:{{ 100 * part / whole if whole else 0 }}%">{{ p.ratio(part, whole) }}</td>{% endmacro %}
+{% macro stat_rows(p, rows) %}{% for label, s in rows %}<tr><td>{{ label }}</td>{{ share(p, s.correct, s.examples) }}<td>{{ s.wrong }}</td><td>{{ s.unsure }}</td>
+  {{ share(p, s.problems_found, s.real_problems) }}<td>{{ p.ratio(s.problems_found, s.flagged) }}</td></tr>{% endfor %}{% endmacro %}
 {% block content %}
-<h1>How accurate is it</h1>
-<p class="lead">The system was compared with answers written before it ran. The test is small, so read these numbers as a
-  rough guide, not a promise.</p>
+<div class="page-head"><div><h1>How accurate is it</h1>
+  <p class="lead">The system was compared with answers written before it ran. The test is small, so read these numbers as a rough guide, not a promise.</p></div></div>
+{% if reports | length > 1 %}<div class="switch tabs" role="tablist" aria-label="Which calls">{% for p in reports %}<button type="button" role="tab" id="tab-{{ loop.index }}" aria-controls="report-{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-tab="report-{{ loop.index }}">{{ p.title.split(" (")[0] }}</button>{% endfor %}</div>{% endif %}
 {% for p in reports %}
 {% set o = p.main.overall %}
-<section class="report">
-  <h2>{{ p.title }}</h2>
-  <p class="meta">{{ p.main.calls }} calls, {{ o.examples }} decisions, run on {{ p.data.date[:10] }} with {{ p.data.model }}.
-    {{ p.data.labels_reviewed_by_human }} of {{ p.data.labels_total }} expected answers have been checked by a person{% if p.data.labels_reviewed_by_human < p.data.labels_total %}; the rest are AI proposals{% endif %}.</p>
-  <ul class="facts">
-    <li><strong>{{ p.ratio(o.correct, o.examples) }}</strong> decisions were right, {{ o.wrong }} were wrong, and {{ o.unsure }} had a clear answer but were left unsure for a person to check.</li>
-    <li><strong>{{ p.ratio(p.main.serious_in_queue, p.main.serious_calls) }}</strong> calls with a serious problem reached the review list.
-      {% if p.main.serious_missed %}Missed: {{ p.main.serious_missed | join(", ") }}.{% endif %}</li>
-    <li><strong>{{ p.ratio(p.main.good_marked_high_risk | length, p.main.good_calls) }}</strong> good calls were wrongly marked high risk,
-      {{ p.main.good_sent_to_review | length }} sent for review.</li>
-    <li><strong>{{ p.ratio(p.main.evidence_matched, p.main.evidence_checked) }}</strong> found problems pointed at an expected line.</li>
-    <li>Time per call: {% if p.data.used_cache %}not measured in this run, because it reused saved model answers{% else %}{{ p.main.seconds_median }} seconds typical, {{ p.main.seconds_slowest }} slowest, on {{ p.data.hardware }}{% endif %}.</li>
-    <li>Repeat check: {{ p.stability }}.</li>
-  </ul>
-  <div class="scroll"><table>
-    <tr><th>Check</th><th>Right</th><th>Wrong</th><th>Left unsure</th><th>Real problems found</th><th>Flags that were right</th></tr>
-    {% for id, s in p.main["items"].items() %}<tr><td>{{ names.get(id, id) }}</td><td>{{ p.ratio(s.correct, s.examples) }}</td><td>{{ s.wrong }}</td><td>{{ s.unsure }}</td>
-      <td>{{ p.ratio(s.problems_found, s.real_problems) }}</td><td>{{ p.ratio(s.problems_found, s.flagged) }}</td></tr>{% endfor %}
-    {% for language, s in p.main.languages.items() %}<tr><td>{{ language }} calls</td><td>{{ p.ratio(s.correct, s.examples) }}</td><td>{{ s.wrong }}</td><td>{{ s.unsure }}</td>
-      <td>{{ p.ratio(s.problems_found, s.real_problems) }}</td><td>{{ p.ratio(s.problems_found, s.flagged) }}</td></tr>{% endfor %}
-  </table></div>
+<section class="report" id="report-{{ loop.index }}" aria-labelledby="title-{{ loop.index }}">
+  <h2 id="title-{{ loop.index }}">{{ p.title }}</h2>
+  <p class="muted">{{ p.main.calls }} calls, {{ o.examples }} decisions, run on {{ p.data.date[:10] }} with {{ p.data.model }}.</p>
+  {% if p.data.labels_reviewed_by_human < p.data.labels_total %}<p class="notice">{{ ui.icon("info") }}<span>{{ p.data.labels_reviewed_by_human }} of {{ p.data.labels_total }} expected answers have been checked by a person. The rest are AI proposals.</span></p>{% endif %}
+  <div class="kpis">
+    <div class="kpi"><span>Right decisions</span><b class="num">{{ o.correct }}<em>/{{ o.examples }}</em></b><small>{{ o.wrong }} wrong, {{ o.unsure }} had a clear answer but were left unsure</small></div>
+    <div class="kpi"><span>Serious calls sent for review</span><b class="num">{{ p.main.serious_in_queue }}<em>/{{ p.main.serious_calls }}</em></b><small>{% if p.main.serious_missed %}Missed: {{ p.main.serious_missed | join(", ") }}{% else %}None missed{% endif %}</small></div>
+    <div class="kpi"><span>Good calls wrongly high risk</span><b class="num">{{ p.main.good_marked_high_risk | length }}<em>/{{ p.main.good_calls }}</em></b><small>{{ p.main.good_sent_to_review | length }} sent for review</small></div>
+    <div class="kpi"><span>Evidence on an expected line</span><b class="num">{{ p.main.evidence_matched }}<em>/{{ p.main.evidence_checked }}</em></b><small>of the problems it found</small></div>
+  </div>
+  <dl class="facts"><div><dt>{{ ui.icon("clock") }}Time per call</dt><dd>{% if p.data.used_cache %}Not measured in this run, because it reused saved model answers{% else %}{{ p.main.seconds_median }} seconds typical, {{ p.main.seconds_slowest }} slowest, on {{ p.data.hardware }}{% endif %}</dd></div>
+    <div><dt>{{ ui.icon("list-checks") }}Repeat check</dt><dd>{{ p.stability[0] | upper }}{{ p.stability[1:] }}</dd></div></dl>
+
   {% if p.modes | length > 1 %}
-  <h3>Does each part earn its place?</h3>
-  <div class="scroll"><table>
-    <tr><th>Version</th><th>Right</th><th>Wrong</th><th>Left unsure</th><th>Real problems found</th><th>Good calls marked high risk</th></tr>
-    {% for label, s, m in p.modes %}<tr><td>{{ label }}</td><td>{{ p.ratio(s.correct, s.examples) }}</td><td>{{ s.wrong }}</td><td>{{ s.unsure }}</td>
-      <td>{{ p.ratio(s.problems_found, s.real_problems) }}</td><td>{{ p.ratio(m.good_marked_high_risk | length, m.good_calls) }}</td></tr>{% endfor %}
-  </table></div>{% endif %}
-  <details><summary>See all {{ p.main.errors | length }} differences</summary>
-    <div class="scroll"><table><tr><th>Call</th><th>Check</th><th>Expected</th><th>System said</th><th>Why it was expected</th><th>System's reason</th></tr>
-    {% for e in p.main.errors %}<tr><td>{{ e.call_id }}</td><td>{{ names.get(e.item, e.item) }}</td><td>{{ e.expected }}</td><td>{{ e.answered }}</td><td>{{ e.label_reason }}</td><td>{{ e.system_reason }}</td></tr>{% endfor %}</table></div>
+  <div class="panel" data-compare>
+    <div class="panel-head"><div><h3>Does each part earn its place?</h3><p>The same calls, checked three ways.</p></div>
+      <div class="switch" role="group" aria-label="Measure"><button type="button" data-measure="0" aria-pressed="true">Right decisions</button><button type="button" data-measure="1" aria-pressed="false">Problems found</button><button type="button" data-measure="2" aria-pressed="false">Serious calls</button><button type="button" data-measure="3" aria-pressed="false">False alarms</button></div></div>
+    <div class="compare">{% for label, s, m in p.modes %}
+      {% set values = [(s.correct, s.examples), (s.problems_found, s.real_problems), (m.serious_in_queue, m.serious_calls), (m.good_marked_high_risk | length, m.good_calls)] %}
+      <div class="compare-row{% if loop.first %} main{% endif %}"><span>{{ label }}</span><span class="ranked-track"><i style="--w:{{ 100 * s.correct / s.examples }}%" data-widths="{% for a, b in values %}{{ (100 * a / b) if b else 0 }}{% if not loop.last %},{% endif %}{% endfor %}"></i></span>
+        <span class="num" data-texts="{% for a, b in values %}{{ p.ratio(a, b) }}{% if not loop.last %}|{% endif %}{% endfor %}">{{ p.ratio(s.correct, s.examples) }}</span></div>{% endfor %}</div>
+    <p class="muted foot" data-measure-note data-notes="Higher is better.|Problems in the answer key that were flagged. Higher is better.|Calls with a serious problem that reached the review list. Higher is better.|Good calls wrongly marked high risk. Lower is better.">Higher is better.</p>
+  </div>{% endif %}
+
+  <div class="panel flush"><div class="scroll"><table class="stats">
+    <thead><tr><th>Check</th><th>Right</th><th>Wrong</th><th>Left unsure</th><th>Real problems found</th><th>Flags that were right</th></tr></thead>
+    <tbody>{% set ns = namespace(rows=[]) %}{% for id, s in p.main["items"].items() %}{% set ns.rows = ns.rows + [(names.get(id, id), s)] %}{% endfor %}{{ stat_rows(p, ns.rows) }}</tbody>
+    <tbody><tr class="group"><th colspan="6" scope="rowgroup">By language</th></tr>{{ stat_rows(p, p.main.languages.items()) }}</tbody>
+  </table></div></div>
+
+  <details class="panel diffs"><summary>See all {{ p.main.errors | length }} differences{{ ui.icon("chevron-down") }}</summary>
+    <ul>{% for e in p.main.errors %}<li><p><b class="num">{{ e.call_id }}</b> {{ names.get(e.item, e.item) }}</p><p class="diff-pair"><span>Expected</span>{{ ui.status_badge(e.expected) }}<span>System said</span>{{ ui.status_badge(e.answered) }}</p>
+      <dl><dt>Why it was expected</dt><dd>{{ e.label_reason }}</dd><dt>The system's reason</dt><dd>{{ e.system_reason }}</dd></dl></li>{% endfor %}</ul>
   </details>
 </section>
-{% else %}<p class="empty">Accuracy has not been measured yet.</p>{% endfor %}
+{% else %}<div class="empty">{{ ui.icon("flask-conical") }}<h2>Accuracy has not been measured yet</h2></div>{% endfor %}
+<section class="limits"><h2>Before you trust these numbers</h2>
+  <ul><li>AI wrote the calls, the expected answers and the code. They may share the same blind spots.</li>
+    <li>All calls are invented. Real calls labelled by real quality analysts would be a stronger test.</li>
+    <li>A problem that both the word patterns and the small model miss looks like a clean call.</li></ul></section>
 {% endblock %}

@@ -1,3 +1,4 @@
 {% extends "base.html" %}
+{% import "_ui.html" as ui with context %}
 {% block title %}Something is not right{% endblock %}
-{% block content %}<h1>This did not work</h1><p class="problem">{{ message }}</p><p><a href="/">Go to the call list</a></p>{% endblock %}
+{% block content %}<div class="empty">{{ ui.icon("triangle-alert") }}<h1>This did not work</h1><p>{{ message }}</p><a class="button primary" href="/">Go to the audit overview</a></div>{% endblock %}

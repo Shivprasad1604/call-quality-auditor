@@ -18,8 +18,10 @@
 | 14 | The transcript goes first in every prompt, the question last | Question first | Ollama can reuse its work on the shared beginning, which makes later questions faster |
 | 15 | Ollama called with Python's standard library | The `ollama` package | One less dependency, and the request is visible |
 | 16 | JSON files, no database | SQLite, PostgreSQL | 30 calls. Easy to open and explain |
-| 17 | HTML forms and page refresh, no JavaScript | React | Only what I can explain. A browser rule also blocks all scripts |
+| 17 | HTML from Python, plus one small plain JavaScript file | React, a build step | My first rule was no JavaScript at all. I changed it on 1 January 2027 for the redesign, because search, the theme switch and the timeline need it. It has no framework and calculates no results. The pages still work without it, and a browser rule blocks any script that is not ours |
 | 18 | Uploads never use saved model answers | Use the cache | A live check must be live |
 | 19 | qwen3 4B Instruct | gemma3 4B, llama3.2 3B | On 5 dev calls (35 decisions) with both sources: qwen3 32 right, gemma3 31, llama3.2 26. gemma3 was also about nine times slower on this laptop. See `results/model_comparison.json` |
 | 20 | A model "no" cannot dismiss exact wording on critical items; the line becomes doubtful | Let the model overrule the pattern | A small model can talk itself out of an OTP request that is there in plain words |
 | 21 | Code picks the coaching topic, the model only words it | Let the model choose | It picked minor topics. A note with a number in it, or without the topic name, is replaced by a template |
+| 22 | Each call gets a signature strip: one bar per line, agent above, customer below, problems in colour | An audio waveform | There is no audio. The strip is drawn from the real transcript, and the page says that height means text length |
+| 23 | A recording notice matched by code is final, like a greeting | Let the model dispute it | It is a fixed phrase. The model kept rejecting "on a recorded line". Found by a live-model test, not by the test calls. It can only settle cases that were UNSURE |

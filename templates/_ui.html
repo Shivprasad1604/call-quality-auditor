@@ -1,0 +1,21 @@
+{# Small reusable pieces. Each macro is like a Python function that returns HTML. #}
+{% macro icon(name) %}<svg class="icon" aria-hidden="true"><use href="/static/icons.svg?v={{ version }}#{{ name }}"></use></svg>{% endmacro %}
+
+{% macro tone(risk) %}{{ {"High risk": "bad", "Needs review": "warn", "Low risk": "ok", "FAIL": "bad", "PARTIAL": "warn", "UNSURE": "unsure", "PASS": "ok", "NOT_APPLICABLE": "na"}.get(risk, "na") }}{% endmacro %}
+
+{% macro risk_badge(risk) %}<span class="badge {{ tone(risk) }}">{{ icon({"High risk": "octagon-alert", "Needs review": "triangle-alert", "Low risk": "circle-check"}.get(risk, "circle-help")) }}{{ risk }}</span>{% endmacro %}
+
+{% macro status_badge(status) %}<span class="badge {{ tone(status) }}">{{ icon({"FAIL": "circle-x", "PARTIAL": "circle-alert", "UNSURE": "circle-help", "PASS": "circle-check", "NOT_APPLICABLE": "circle-minus"}[status]) }}{{ WORDS[status] }}</span>{% endmacro %}
+
+{# The score as a thin meter. The lighter part is the range when some checks are unclear. #}
+{% macro meter(r) %}
+{% if r.score is none %}<span class="muted">Not scored</span>{% else %}
+<span class="meter {{ tone(r.risk) }}"><b class="num">{{ "%g" | format(r.score) }}</b>
+  <span class="meter-track"><i class="meter-range" style="--from:{{ r.score_low }}%;--to:{{ r.score_high }}%"></i><i class="meter-fill" style="--to:{{ r.score }}%"></i></span>
+  {% if r.score_low != r.score_high %}<small>{{ "%g" | format(r.score_low) }} to {{ "%g" | format(r.score_high) }}</small>{% endif %}</span>{% endif %}
+{% endmacro %}
+
+{# The signature strip: one bar per line, agent above the middle, customer below. #}
+{% macro strip(r) %}<span class="strip" role="img" aria-label="{{ r.call.turns | length }} lines">
+{%- for b in signal(r) %}<i class="{{ b.speaker }} {{ tone(b.status) if b.status }}" style="--h:{{ b.height }}%"></i>{% endfor -%}
+</span>{% endmacro %}
